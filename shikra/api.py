@@ -60,7 +60,7 @@ def catch(app) -> None:
 
 def _applications() -> dict[str, int]:
     """How many applications wait for you, are ready, or are out. Counted again only when one changed. `shut` are filled, and their window is closed."""
-    key = _in_window(), db.one("SELECT COUNT(*) AS n, MAX(updated_at) AS at, (SELECT MAX(form_at) FROM jobs) AS asked, (SELECT COUNT(*) FROM jobs WHERE status IN ('applied','interview','offer','rejected')) AS s FROM applications")
+    key = db.WRITTEN["applications"], _in_window(), db.one("SELECT COUNT(*) AS n, MAX(updated_at) AS at, (SELECT MAX(form_at) FROM jobs) AS asked, (SELECT COUNT(*) FROM jobs WHERE status IN ('applied','interview','offer','rejected')) AS s FROM applications")
     if _tally["key"] != key:
         out = {"waiting": 0, "ready": 0, "fill": 0, "shut": 0, "stopped": 0, "unconfirmed": 0, "sent": 0, "questions": 0}
         for app, job in _latest():

@@ -262,7 +262,7 @@ Read the terms of a site before you let a program use it. You are responsible fo
 ```
 shikra/            the program: search, score, projects, CV, answers, form filler, web app
 phone/             the Flutter app
-tests/             375 tests, with copies of the hiring systems' pages
+tests/             376 tests, with copies of the hiring systems' pages
 tools/practice.py  practice runs on real postings, for the numbers above
 tools/demo/        makes the demo with the invented applicant
 tools/desktop/     builds the Windows app

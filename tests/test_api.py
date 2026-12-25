@@ -1,4 +1,5 @@
 """The addresses the apps use, and what they refuse. Nothing goes to the network."""
+import itertools
 import sys
 import time
 import types
@@ -17,6 +18,7 @@ CITY = {"id": "city", "label": "City", "kind": "text", "required": True}
 WHY = {"id": "why", "label": "Why do you want to work here?", "kind": "long", "required": True}
 WEEKS = {"id": "weeks", "label": "Can you work all ten weeks of the program?", "kind": "yesno", "required": True, "options": ["Yes", "No"]}
 MAIL = {"id": "mail", "label": "Email", "kind": "email", "required": True}
+NUMBER = itertools.count(1)
 
 
 @pytest.fixture(scope="module")
@@ -37,7 +39,7 @@ def clean(folder):
 
 
 def add(form=(MAIL,), title="Software Engineer", company="Acme", site="greenhouse", key=None, place="Bengaluru, India", score=80, dupe="", **more):
-    key = key or f"a{time.time_ns()}"
+    key = key or f"api{next(NUMBER)}"  # not the time: on some computers its clock stands still for 15 milliseconds
     db.insert("jobs", {"id": key, "url": f"https://job-boards.greenhouse.test/{key}", "site": site, "source": "test", "title": title, "company": company, "location": place, "region": "India", "first_seen": now_iso(), "last_seen": now_iso(),
                        "read_state": "read", "description": "Python and SQL.", "skills": {"Python": 2.0, "SQL": 1.0}, "score": score, "verdict": "strong", "form": list(form), "form_at": now_iso(), "dupe_key": dupe, **more})  # fmt: skip
     return key
@@ -236,6 +238,19 @@ def test_autopilot_sends_only_what_is_sure(auto):
     said = work.autopilot(Quiet())
     asked = [db.one("SELECT job_id FROM applications WHERE id=?", (a,))["job_id"] for a, _ in auto.asked]
     assert asked == [sure] and said["sent"] == 1 and said["waiting"] == 1
+
+
+def test_two_changes_within_one_second_are_both_counted(web):
+    """The counts are kept until an application changes, and the time of a change is in whole seconds."""
+    one, two = (prepare.prepare(add([WHY], company=c))["id"] for c in ("Acme", "Beta"))
+    until = time.time() + 5
+    while time.time() % 1 > 0.3 and time.time() < until:
+        time.sleep(0.01)
+    said = []
+    for number in (one, two):
+        db.update("applications", number, {"state": "stopped", "why": "x", "updated_at": now_iso()})
+        said.append(web.get("/api/state").json()["applications"]["stopped"])
+    assert said == [1, 2]
 
 
 def test_autopilot_keeps_to_the_daily_limit(auto):

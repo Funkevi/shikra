@@ -1,4 +1,5 @@
 """The form filler and its engine, on copies of the ways job sites build forms. Nothing goes to the network."""
+import itertools
 import os
 import time
 from datetime import date
@@ -18,6 +19,7 @@ from .conftest import ME  # noqa: E402
 
 engine.ON_CONTEXT = sites.serve
 GREEN = "https://job-boards.greenhouse.test/acme/jobs/"
+NUMBER = itertools.count(1)
 
 
 @pytest.fixture(scope="module")
@@ -41,7 +43,7 @@ def clean(folder):
 
 def add(url, site, answers=(), form=(), title="Software Engineer", company="Acme", cv=True):
     """A job with an application that is ready but for what the test wants."""
-    key = f"t{time.time_ns()}"
+    key = f"form{next(NUMBER)}"
     db.insert("jobs", {"id": key, "url": url, "site": site, "source": "test", "title": title, "company": company, "location": "Bengaluru, India", "region": "India", "first_seen": now_iso(), "last_seen": now_iso(), "read_state": "read", "form": list(form), "form_at": now_iso()})
     file = config.DATA / "Asha_Testwala_Resume.pdf"
     file.write_bytes(b"%PDF-1.4 a CV for tests")

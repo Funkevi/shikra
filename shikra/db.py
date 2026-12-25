@@ -5,6 +5,7 @@ import json
 import re
 import sqlite3
 import threading
+from collections import Counter
 from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Any
@@ -74,6 +75,7 @@ CREATE TABLE IF NOT EXISTS answers (
 CREATE TABLE IF NOT EXISTS kv (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 """
 
+WRITTEN: Counter[str] = Counter()  # how often this program changed each table, always after the change. The times in them are whole seconds, too coarse to tell
 JSON_COLUMNS = {"roles", "skills", "fit", "form", "cv", "answers", "evidence"}
 
 
@@ -149,13 +151,16 @@ def update(table: str, key: Any, values: dict[str, Any]) -> None:
         raise ValueError(table)
     values = _pack(values)
     execute(f"UPDATE {table} SET {', '.join(f'{k}=:{k}' for k in values)} WHERE id=:_id", {**values, "_id": key})
+    WRITTEN[table] += 1
 
 
 def insert(table: str, values: dict[str, Any]) -> int:
     if table not in ("jobs", "applications"):
         raise ValueError(table)
     values = _pack(values)
-    return execute(f"INSERT INTO {table} ({', '.join(values)}) VALUES ({', '.join(':' + k for k in values)})", values)
+    made = execute(f"INSERT INTO {table} ({', '.join(values)}) VALUES ({', '.join(':' + k for k in values)})", values)
+    WRITTEN[table] += 1
+    return made
 
 
 def get(key: str, default: Any = None) -> Any:
