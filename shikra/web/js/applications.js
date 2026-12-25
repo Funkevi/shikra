@@ -24,7 +24,7 @@ export function Applications({ beat, now }) {
     ${now?.engine.problem && html`<${Note} tone="no">${now.engine.problem}</${Note}>`}
     ${part("Ready to send", "Every required question is answered from your facts or by you.", ready, html`<${Button} kind="main-act" icon="sent" disabled=${!chosen.length} onClick=${() => ask(true)}>Send ${plural(chosen.length, "application")}</${Button}>`)}
     ${part("Open in the Shikra window", "Read them over and press Submit there. Shikra notices when the site confirms.", open)}
-    ${part(shut.length === 1 ? "Did you send this one?" : "Did you send these?", "Their windows were closed before the site confirmed. Open one here and say whether you sent it, or fill it again.", shut)}
+    ${part(shut.length === 1 ? "Did you send this one?" : "Did you send these?", shut.length === 1 ? "Its window was closed before the site confirmed. Open it here and say so, or fill it again." : "Their windows were closed before the site confirmed. Open one here and say whether you sent it, or fill it again.", shut)}
     ${part("May have gone through", "The site never said so. Check your email, then open it here and say whether it was sent.", unsure)}
     ${part("Waiting for your answers", "", wait, html`<a class="btn" href=${to("questions")}>Answer them all</a>`)}
     ${part("Ready to fill", "Shikra fills these and you press Submit.", fill)}

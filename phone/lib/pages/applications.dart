@@ -42,7 +42,7 @@ class _ApplicationsState extends State<Applications> {
           ]),
         ],
         if (open.isNotEmpty) part('Open on your computer', 'Read them over and press Submit there. Shikra notices when the site confirms.', open),
-        if (shut.isNotEmpty) part(shut.length == 1 ? 'Did you send this one?' : 'Did you send these?', 'Their windows were closed before the site confirmed. Open one here and say whether you sent it, or fill it again.', shut),
+        if (shut.isNotEmpty) part(shut.length == 1 ? 'Did you send this one?' : 'Did you send these?', shut.length == 1 ? 'Its window was closed before the site confirmed. Open it here and say so, or fill it again.' : 'Their windows were closed before the site confirmed. Open one here and say whether you sent it, or fill it again.', shut),
         if (unsure.isNotEmpty) part('May have gone through', 'The site never said so. Check your email, then open it here and say whether it was sent.', unsure),
         if (wait.isNotEmpty) part('Waiting for your answers', '', wait, beside: OutlinedButton(onPressed: () => widget.go(2), child: const Text('Answer'))),
         if (fill.isNotEmpty) part('Ready to fill', 'Shikra fills these on your computer, and you press Submit there.', fill),
@@ -81,6 +81,7 @@ class _ApplicationsState extends State<Applications> {
               if (sent) Padding(padding: const EdgeInsets.only(top: 6), child: Mark(outcomes[a.s('status')] ?? 'Sent', tone: {'offer': Tone.ok, 'interview': Tone.blue}[a.s('status')] ?? Tone.quiet)),
             ]),
           ),
+          const SizedBox(width: 10),
           Text('${a.n('score')}', style: context.head.copyWith(fontSize: 19, color: context.tones.edge, fontFeatures: numbers)),
           PopupMenuButton<String>(
             tooltip: 'More', icon: Icon(Icons.more_vert, color: context.tones.slate), color: context.tones.card,
