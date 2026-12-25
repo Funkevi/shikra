@@ -1,0 +1,37 @@
+{
+ "version": "0.1.0",
+ "tasks": {},
+ "engine": {
+  "now": null,
+  "line": [],
+  "open": [],
+  "problem": ""
+ },
+ "applications": {
+  "waiting": 1,
+  "ready": 1,
+  "fill": 4,
+  "filled": 0,
+  "stopped": 0,
+  "unconfirmed": 0,
+  "sent": 0,
+  "questions": 13
+ },
+ "jobs": {
+  "fit": 136,
+  "strong": 56,
+  "stretch": 13,
+  "unread": 2130
+ },
+ "today": {
+  "sent": 0,
+  "cap": 15
+ },
+ "last_search": "2026-12-25T01:17:52+00:00",
+ "found": 16436,
+ "new": 2662,
+ "auto": false,
+ "person": "Asha",
+ "demo": true,
+ "ai": true
+}

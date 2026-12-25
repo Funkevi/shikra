@@ -1,0 +1,51 @@
+[
+ {
+  "key": "cv",
+  "title": "Your CV",
+  "done": true,
+  "words": "1 LaTeX CV found",
+  "to": "settings"
+ },
+ {
+  "key": "github",
+  "title": "Your GitHub",
+  "done": true,
+  "words": "33 projects read from Funkevi",
+  "to": "projects"
+ },
+ {
+  "key": "profile",
+  "title": "Facts that forms ask for",
+  "done": true,
+  "words": "All there",
+  "to": "you"
+ },
+ {
+  "key": "drafts",
+  "title": "Project descriptions to check",
+  "done": true,
+  "words": "None waiting",
+  "to": "projects"
+ },
+ {
+  "key": "latex",
+  "title": "LaTeX",
+  "done": true,
+  "words": "Found",
+  "to": "settings"
+ },
+ {
+  "key": "chrome",
+  "title": "Google Chrome",
+  "done": true,
+  "words": "Found",
+  "to": "settings"
+ },
+ {
+  "key": "search",
+  "title": "First search",
+  "done": true,
+  "words": "Done",
+  "to": "jobs"
+ }
+]

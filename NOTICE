@@ -1,0 +1,54 @@
+Shikra
+Copyright (c) 2026 Funkevi. MIT licence, see LICENSE.
+
+Shikra learnt from other open projects. The parts named below follow their code or their measurements, under the MIT licence
+that stands at the end of this file.
+
+  AIHawk, https://github.com/feder-cr/Jobs_Applier_AI_Agent
+  Copyright (c) 2026 feder-cr
+      shikra/apply/page.py        how the forms of the common applicant systems behave
+      shikra/sources/posting.py   which answer of a site means that a posting is closed
+      shikra/match.py             ranking titles by the words they share
+      shikra/sources/index.py     reads the index of live postings that AIHawk publishes at
+                                  https://huggingface.co/datasets/feder-cr/jobs
+
+  career-ops, https://github.com/career-ops-hq/career-ops
+  Copyright (c) 2026 Santiago Fernández de Valderrama
+      shikra/github.py            three levels of proof for a skill
+      shikra/guard.py             checks for hidden and planted text in postings
+      shikra/factcheck.py         a CV is compared with its sources before it is used
+
+  job-application-agent, https://github.com/vaibhavarora14/job-application-agent
+  Copyright (c) 2026
+      shikra/apply/run.py         an application counts as sent only when the site says so
+
+Ideas, and no code, came from:
+
+  Auto_job_applier_linkedIn, https://github.com/GodsScion/Auto_job_applier_linkedIn (stop before Submit)
+  job-autoapplier-ai, https://github.com/Hraghuwa/job-autoapplier-ai-latest (a bank of answers)
+  job-ops, https://github.com/DaKheera47/job-ops (a board of applications)
+
+The job boards, the remote boards and the list of skills grew from the author's own job-hunter, https://github.com/Funkevi/job-hunter
+
+Kept in this repository as they are:
+
+  Preact, https://preactjs.com, MIT licence        shikra/web/vendor/preact-LICENSE.txt
+  htm, https://github.com/developit/htm, Apache-2.0   shikra/web/vendor/htm-LICENSE.txt
+
+The Windows app carries further libraries. Their licences are in THIRD-PARTY-LICENSES.txt beside the program.
+
+------------------------------------------------------------------------------------------------------------------------------
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
+modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

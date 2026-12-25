@@ -1,0 +1,165 @@
+{
+ "total": 136,
+ "page": 1,
+ "pages": 23,
+ "items": [
+  {
+   "id": "22e34ddf7e8de098",
+   "title": "Intern – AI/ML and Agentic AI",
+   "company": "Avanade",
+   "location": "Bengaluru",
+   "region": "India",
+   "level": "Intern",
+   "roles": [
+    "AI / ML"
+   ],
+   "score": 91,
+   "verdict": "strong",
+   "posted_at": "2026-12-24T00:00:00+00:00",
+   "first_seen": "2026-12-25T01:16:58+00:00",
+   "status": "new",
+   "site": "workday",
+   "read_state": "read",
+   "way": "fill",
+   "also": [],
+   "app": {
+    "id": 4,
+    "state": "prepared"
+   }
+  },
+  {
+   "id": "d2cb087610816c10",
+   "title": "Algorithm Engineer Internship",
+   "company": "Outsight",
+   "location": "Worldwide / remote (unspecified location)",
+   "region": "Remote",
+   "level": "Intern",
+   "roles": [
+    "Software"
+   ],
+   "score": 91,
+   "verdict": "strong",
+   "posted_at": "2026-12-23T00:00:00+00:00",
+   "first_seen": "2026-12-25T01:16:58+00:00",
+   "status": "new",
+   "site": "other",
+   "read_state": "read",
+   "way": "fill",
+   "also": [],
+   "app": {
+    "id": 3,
+    "state": "prepared"
+   }
+  },
+  {
+   "id": "38f1b3b54a10e1fa",
+   "title": "Android Developer (0-1 yrs)",
+   "company": "MyFitFuel",
+   "location": "New Delhi, Delhi, India",
+   "region": "India",
+   "level": "Fresher",
+   "roles": [
+    "Software"
+   ],
+   "score": 90,
+   "verdict": "strong",
+   "posted_at": "2026-12-23T15:35:09+00:00",
+   "first_seen": "2026-12-25T01:16:58+00:00",
+   "status": "new",
+   "site": "trakstar",
+   "read_state": "read",
+   "way": "fill",
+   "also": [],
+   "app": {
+    "id": 5,
+    "state": "prepared"
+   }
+  },
+  {
+   "id": "3508beba921f29b9",
+   "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+   "company": "Canonical",
+   "location": "Home based - Worldwide",
+   "region": "Remote",
+   "level": "Fresher",
+   "roles": [
+    "DevOps / Cloud"
+   ],
+   "score": 90,
+   "verdict": "strong",
+   "posted_at": "2026-12-18T08:07:35+00:00",
+   "first_seen": "2026-12-25T01:16:58+00:00",
+   "status": "new",
+   "site": "greenhouse",
+   "read_state": "read",
+   "way": "send",
+   "also": [],
+   "app": {
+    "id": 6,
+    "state": "prepared"
+   }
+  },
+  {
+   "id": "13d5921aaac66ff4",
+   "title": "Software Engineer (Internship)",
+   "company": "Playzio",
+   "location": "Hyderabad, India",
+   "region": "India",
+   "level": "Intern",
+   "roles": [
+    "Software"
+   ],
+   "score": 89,
+   "verdict": "strong",
+   "posted_at": "2026-12-23T00:55:49+00:00",
+   "first_seen": "2026-12-25T01:16:58+00:00",
+   "status": "new",
+   "site": "trakstar",
+   "read_state": "read",
+   "way": "fill",
+   "also": [],
+   "app": {
+    "id": 7,
+    "state": "prepared"
+   }
+  },
+  {
+   "id": "82a25c6c6b3c51d7",
+   "title": "AI Builder Intern",
+   "company": "Unanet",
+   "location": "Remote",
+   "region": "Remote",
+   "level": "Intern",
+   "roles": [
+    "AI / ML"
+   ],
+   "score": 89,
+   "verdict": "strong",
+   "posted_at": "2026-12-18T12:03:52+00:00",
+   "first_seen": "2026-12-25T01:16:58+00:00",
+   "status": "new",
+   "site": "greenhouse",
+   "read_state": "read",
+   "way": "send",
+   "also": [],
+   "app": {
+    "id": 1,
+    "state": "prepared"
+   }
+  }
+ ],
+ "roles": [
+  "AI / ML",
+  "Data",
+  "DevOps / Cloud",
+  "QA / Testing",
+  "Security",
+  "Software"
+ ],
+ "levels": [
+  "Fresher",
+  "Intern",
+  "Junior",
+  "Not stated"
+ ]
+}

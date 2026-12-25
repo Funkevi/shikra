@@ -1,0 +1,1709 @@
+{
+ "user": "Funkevi",
+ "way": "gh",
+ "synced_at": "2026-12-25T02:34:23+00:00",
+ "items": [
+  {
+   "name": "mediscan",
+   "title": "MediScan",
+   "description": "Offline medical lab-report reader: Flutter (mobile, desktop, web) + on-device OCR + FastAPI/PostgreSQL backend",
+   "url": "https://github.com/Funkevi/mediscan",
+   "private": false,
+   "stars": 0,
+   "pushed_at": "2026-12-08T11:14:37Z",
+   "quality": 0.95,
+   "quality_why": [
+    "a full README",
+    "tests",
+    "checks that run on every push",
+    "a substantial amount of code",
+    "a description",
+    "measured results",
+    "pictures",
+    "recent work"
+   ],
+   "hidden": false,
+   "skills": [
+    {
+     "name": "CI/CD",
+     "level": 3,
+     "where": [
+      ".github/workflows/ci.yml",
+      "through GitHub Actions"
+     ]
+    },
+    {
+     "name": "Containers",
+     "level": 3,
+     "where": [
+      "through Docker"
+     ]
+    },
+    {
+     "name": "Dart",
+     "level": 3,
+     "where": [
+      "221 KB of Dart",
+      "through Flutter"
+     ]
+    },
+    {
+     "name": "Databases",
+     "level": 3,
+     "where": [
+      "through PostgreSQL"
+     ]
+    },
+    {
+     "name": "Deep Learning",
+     "level": 3,
+     "where": [
+      "backend/training/bone/fit_v1.py",
+      "through PyTorch"
+     ]
+    },
+    {
+     "name": "Docker",
+     "level": 3,
+     "where": [
+      "backend/Dockerfile",
+      "docker-compose.yml"
+     ]
+    },
+    {
+     "name": "FastAPI",
+     "level": 3,
+     "where": [
+      "backend/app/main.py",
+      "backend/tests/test_api.py"
+     ]
+    },
+    {
+     "name": "Flutter",
+     "level": 3,
+     "where": [
+      "app/lib/screens/xray_screen.dart",
+      "app/lib/screens/scan_screen.dart",
+      "app/lib/screens/result_screen.dart"
+     ]
+    },
+    {
+     "name": "Generative AI",
+     "level": 3,
+     "where": [
+      "through Prompt Engineering"
+     ]
+    },
+    {
+     "name": "Git",
+     "level": 3,
+     "where": [
+      "through GitHub Actions"
+     ]
+    },
+    {
+     "name": "GitHub Actions",
+     "level": 3,
+     "where": [
+      ".github/workflows/ci.yml"
+     ]
+    },
+    {
+     "name": "Machine Learning",
+     "level": 3,
+     "where": [
+      "through PyTorch",
+      "through Deep Learning"
+     ]
+    },
+    {
+     "name": "Multithreading",
+     "level": 3,
+     "where": [
+      "backend/app/xray.py",
+      "backend/app/dental.py",
+      "backend/app/bone.py"
+     ]
+    },
+    {
+     "name": "NumPy",
+     "level": 3,
+     "where": [
+      "backend/app/xray.py",
+      "backend/app/dental.py",
+      "backend/app/bone.py"
+     ]
+    },
+    {
+     "name": "ONNX",
+     "level": 3,
+     "where": [
+      "backend/app/dental.py",
+      "backend/app/bone.py"
+     ]
+    },
+    {
+     "name": "OOP",
+     "level": 3,
+     "where": [
+      "through Dart",
+      "through Flutter"
+     ]
+    },
+    {
+     "name": "PostgreSQL",
+     "level": 3,
+     "where": [
+      "docker-compose.yml"
+     ]
+    },
+    {
+     "name": "Prompt Engineering",
+     "level": 3,
+     "where": [
+      "backend/app/summarizer.py"
+     ]
+    },
+    {
+     "name": "PyTest",
+     "level": 3,
+     "where": [
+      "backend/tests/test_xray.py",
+      "backend/tests/test_api.py"
+     ]
+    },
+    {
+     "name": "PyTorch",
+     "level": 3,
+     "where": [
+      "backend/app/xray.py"
+     ]
+    },
+    {
+     "name": "Python",
+     "level": 3,
+     "where": [
+      "89 KB of Python",
+      "through PyTest",
+      "through PyTorch"
+     ]
+    },
+    {
+     "name": "REST APIs",
+     "level": 3,
+     "where": [
+      "app/lib/services/medicine_service.dart",
+      "backend/app/main.py",
+      "app/lib/services/api_client.dart"
+     ]
+    },
+    {
+     "name": "SQL",
+     "level": 3,
+     "where": [
+      "backend/app/main.py",
+      "backend/tests/test_api.py",
+      "through PostgreSQL"
+     ]
+    },
+    {
+     "name": "Unit Testing",
+     "level": 3,
+     "where": [
+      "app/test/report_parser_test.dart",
+      "app/test/radiology_explainer_test.dart",
+      "tests"
+     ]
+    },
+    {
+     "name": "Android",
+     "level": 2,
+     "where": [
+      "what the project says it is"
+     ]
+    },
+    {
+     "name": "Computer Vision",
+     "level": 2,
+     "where": [
+      "through OCR"
+     ]
+    },
+    {
+     "name": "Linux",
+     "level": 2,
+     "where": [
+      "what the project says it is"
+     ]
+    },
+    {
+     "name": "OCR",
+     "level": 2,
+     "where": [
+      "app/pubspec.yaml",
+      "backend/requirements.txt",
+      "what the project says it is"
+     ]
+    },
+    {
+     "name": "iOS",
+     "level": 2,
+     "where": [
+      "what the project says it is"
+     ]
+    },
+    {
+     "name": "C++",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Cryptography",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "GRC",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "IAM",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "LLMs",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Ollama",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    }
+   ],
+   "versions": [
+    {
+     "title": "MediScan – Lab Report Reader",
+     "bullets": [
+      "Flutter app that reads a blood report on the device with OCR and explains every value in plain words",
+      "FastAPI and PyTorch back end that screens X-rays with open models"
+     ],
+     "from": "main"
+    }
+   ],
+   "draft": null
+  },
+  {
+   "name": "nightjar",
+   "title": "Nightjar",
+   "description": "eBPF runtime threat detection for Linux and containers: kernel syscall telemetry, multi-event attack-chain rules, evaluated with Atomic Red Team",
+   "url": "https://github.com/Funkevi/nightjar",
+   "private": false,
+   "stars": 0,
+   "pushed_at": "2026-12-20T22:11:39Z",
+   "quality": 0.95,
+   "quality_why": [
+    "a full README",
+    "tests",
+    "checks that run on every push",
+    "a substantial amount of code",
+    "a description",
+    "measured results",
+    "pictures",
+    "recent work"
+   ],
+   "hidden": false,
+   "skills": [
+    {
+     "name": "Bash",
+     "level": 3,
+     "where": [
+      "11 KB of Bash"
+     ]
+    },
+    {
+     "name": "C",
+     "level": 3,
+     "where": [
+      "28 KB of C"
+     ]
+    },
+    {
+     "name": "CI/CD",
+     "level": 3,
+     "where": [
+      ".github/workflows/ci.yml",
+      "through GitHub Actions"
+     ]
+    },
+    {
+     "name": "Containers",
+     "level": 3,
+     "where": [
+      "through Docker",
+      "through Kubernetes"
+     ]
+    },
+    {
+     "name": "Docker",
+     "level": 3,
+     "where": [
+      "deploy/Dockerfile",
+      "lab/docker-compose.yml",
+      "lab/listener/Dockerfile"
+     ]
+    },
+    {
+     "name": "Git",
+     "level": 3,
+     "where": [
+      "through GitHub Actions"
+     ]
+    },
+    {
+     "name": "GitHub Actions",
+     "level": 3,
+     "where": [
+      ".github/workflows/ci.yml"
+     ]
+    },
+    {
+     "name": "Go",
+     "level": 3,
+     "where": [
+      "124 KB of Go"
+     ]
+    },
+    {
+     "name": "HTML",
+     "level": 3,
+     "where": [
+      "29 KB of HTML"
+     ]
+    },
+    {
+     "name": "Kubernetes",
+     "level": 3,
+     "where": [
+      "deploy/kubernetes/daemonset.yaml"
+     ]
+    },
+    {
+     "name": "Linux",
+     "level": 3,
+     "where": [
+      "through Bash",
+      "through eBPF"
+     ]
+    },
+    {
+     "name": "Multithreading",
+     "level": 3,
+     "where": [
+      "cmd/nightjar-console/main.go",
+      "internal/proctree/tree.go",
+      "internal/container/resolver.go"
+     ]
+    },
+    {
+     "name": "Operating Systems",
+     "level": 3,
+     "where": [
+      "through eBPF"
+     ]
+    },
+    {
+     "name": "Python",
+     "level": 3,
+     "where": [
+      "45 KB of Python"
+     ]
+    },
+    {
+     "name": "REST APIs",
+     "level": 3,
+     "where": [
+      "cmd/nightjar-console/main.go",
+      "internal/container/resolver.go"
+     ]
+    },
+    {
+     "name": "Unit Testing",
+     "level": 3,
+     "where": [
+      "internal/rules/engine_test.go",
+      "internal/proctree/tree_test.go",
+      "tests"
+     ]
+    },
+    {
+     "name": "eBPF",
+     "level": 3,
+     "where": [
+      "bpf/nightjar.bpf.c",
+      "internal/sensor/nightjar_x86_bpfel.go",
+      "internal/sensor/sensor.go"
+     ]
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "level": 2,
+     "where": [
+      "what the project says it is",
+      "README"
+     ]
+    },
+    {
+     "name": "Threat Detection",
+     "level": 2,
+     "where": [
+      "what the project says it is"
+     ]
+    },
+    {
+     "name": "Cryptography",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Nginx",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "PHP",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "PowerShell",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    }
+   ],
+   "versions": [
+    {
+     "title": "Nightjar – eBPF Threat Detection for Linux",
+     "bullets": [
+      "Wrote eBPF probes in C and a Go agent that link system calls into attack chains on Linux hosts and containers",
+      "Detected 25 of 25 lab attack scenarios on a real kernel, tested in GitHub Actions"
+     ],
+     "from": "main"
+    }
+   ],
+   "draft": null
+  },
+  {
+   "name": "vigil",
+   "title": "Vigil",
+   "description": "Supply-chain attack detector for npm and PyPI: AST static analysis, gVisor sandbox detonation with honeytokens, typosquatting and dependency-confusion detection, Sigstore/SLSA provenance, SBOM (CycloneDX/SPDX) and a web UI.",
+   "url": "https://github.com/Funkevi/vigil",
+   "private": false,
+   "stars": 0,
+   "pushed_at": "2026-12-20T22:39:08Z",
+   "quality": 0.95,
+   "quality_why": [
+    "a full README",
+    "tests",
+    "checks that run on every push",
+    "a substantial amount of code",
+    "a description",
+    "measured results",
+    "pictures",
+    "recent work"
+   ],
+   "hidden": false,
+   "skills": [
+    {
+     "name": "CI/CD",
+     "level": 3,
+     "where": [
+      ".github/workflows/tests.yml",
+      "through GitHub Actions"
+     ]
+    },
+    {
+     "name": "CSS",
+     "level": 3,
+     "where": [
+      "41 KB of CSS"
+     ]
+    },
+    {
+     "name": "Containers",
+     "level": 3,
+     "where": [
+      "through Docker"
+     ]
+    },
+    {
+     "name": "Cryptography",
+     "level": 3,
+     "where": [
+      "sandbox/detonate.py",
+      "vigil/analysis/provenance.py"
+     ]
+    },
+    {
+     "name": "Docker",
+     "level": 3,
+     "where": [
+      "Dockerfile",
+      "docker-compose.sandbox.yml",
+      "docker-compose.yml"
+     ]
+    },
+    {
+     "name": "FastAPI",
+     "level": 3,
+     "where": [
+      "vigil/server/app.py"
+     ]
+    },
+    {
+     "name": "Git",
+     "level": 3,
+     "where": [
+      "through GitHub Actions"
+     ]
+    },
+    {
+     "name": "GitHub Actions",
+     "level": 3,
+     "where": [
+      ".github/workflows/tests.yml"
+     ]
+    },
+    {
+     "name": "JavaScript",
+     "level": 3,
+     "where": [
+      "through TypeScript",
+      "through React"
+     ]
+    },
+    {
+     "name": "Multithreading",
+     "level": 3,
+     "where": [
+      "sandbox/detonate.py",
+      "vigil/analysis/provenance.py"
+     ]
+    },
+    {
+     "name": "Playwright",
+     "level": 3,
+     "where": [
+      "scripts/record_demo.py"
+     ]
+    },
+    {
+     "name": "Python",
+     "level": 3,
+     "where": [
+      "481 KB of Python",
+      "through FastAPI"
+     ]
+    },
+    {
+     "name": "REST APIs",
+     "level": 3,
+     "where": [
+      "vigil/server/app.py",
+      "through FastAPI"
+     ]
+    },
+    {
+     "name": "React",
+     "level": 3,
+     "where": [
+      "web/src/pages/ResultPage.tsx",
+      "web/src/pages/Home.tsx",
+      "web/src/components/ui.tsx"
+     ]
+    },
+    {
+     "name": "Test Automation",
+     "level": 3,
+     "where": [
+      "through Playwright"
+     ]
+    },
+    {
+     "name": "TypeScript",
+     "level": 3,
+     "where": [
+      "159 KB of TypeScript"
+     ]
+    },
+    {
+     "name": "Unit Testing",
+     "level": 3,
+     "where": [
+      "tests"
+     ]
+    },
+    {
+     "name": "WebSockets",
+     "level": 3,
+     "where": [
+      "vigil/analysis/static/js_ast.py",
+      "vigil/analysis/static/python_ast.py"
+     ]
+    },
+    {
+     "name": "AWS",
+     "level": 2,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Malware Analysis",
+     "level": 2,
+     "where": [
+      "what the project says it is"
+     ]
+    },
+    {
+     "name": "Networking",
+     "level": 2,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Observability",
+     "level": 2,
+     "where": [
+      "what the project says it is",
+      "README"
+     ]
+    },
+    {
+     "name": "Supply-Chain Security",
+     "level": 2,
+     "where": [
+      "what the project says it is",
+      "README"
+     ]
+    },
+    {
+     "name": "Threat Intelligence",
+     "level": 2,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Vite",
+     "level": 2,
+     "where": [
+      "web/package.json"
+     ]
+    },
+    {
+     "name": "Linux",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Network Security",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Node.js",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "PowerShell",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "SQLite",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Vulnerability Management",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    }
+   ],
+   "versions": [
+    {
+     "title": "Vigil – Supply-Chain Attack Detector for npm and PyPI",
+     "bullets": [
+      "Reads a package's code and runs it in a gVisor sandbox, behind a FastAPI service and a React front end in TypeScript",
+      "Caught 78.4% of 596 real malicious packages with 2.0% false alarms"
+     ],
+     "from": "main"
+    }
+   ],
+   "draft": null
+  },
+  {
+   "name": "canopysense",
+   "title": "CanopySense",
+   "description": "Compare satellite images of a forest before and after a fire to see how the canopy changed. Windows research preview.",
+   "url": "https://github.com/Funkevi/canopysense",
+   "private": false,
+   "stars": 0,
+   "pushed_at": "2026-12-24T23:18:33Z",
+   "quality": 0.87,
+   "quality_why": [
+    "a full README",
+    "tests",
+    "a substantial amount of code",
+    "a description",
+    "measured results",
+    "pictures",
+    "recent work"
+   ],
+   "hidden": false,
+   "skills": [
+    {
+     "name": ".NET",
+     "level": 3,
+     "where": [
+      "packaging/windows/Launcher.cs",
+      "through WPF"
+     ]
+    },
+    {
+     "name": "C#",
+     "level": 3,
+     "where": [
+      "through WPF",
+      "through .NET"
+     ]
+    },
+    {
+     "name": "Databases",
+     "level": 3,
+     "where": [
+      "through SQLite"
+     ]
+    },
+    {
+     "name": "Geospatial",
+     "level": 3,
+     "where": [
+      "src/geoai/measure.py",
+      "scripts/cover.py",
+      "src/geoai/fetch.py"
+     ]
+    },
+    {
+     "name": "HTML",
+     "level": 3,
+     "where": [
+      "10 KB of HTML"
+     ]
+    },
+    {
+     "name": "JavaScript",
+     "level": 3,
+     "where": [
+      "24 KB of JavaScript",
+      "through Node.js"
+     ]
+    },
+    {
+     "name": "Node.js",
+     "level": 3,
+     "where": [
+      "tests/matrix.mjs",
+      "tests/browser.mjs"
+     ]
+    },
+    {
+     "name": "NumPy",
+     "level": 3,
+     "where": [
+      "src/geoai/measure.py",
+      "src/geoai/fetch.py"
+     ]
+    },
+    {
+     "name": "OOP",
+     "level": 3,
+     "where": [
+      "through WPF",
+      "through .NET"
+     ]
+    },
+    {
+     "name": "PowerShell",
+     "level": 3,
+     "where": [
+      "6 KB of PowerShell"
+     ]
+    },
+    {
+     "name": "Python",
+     "level": 3,
+     "where": [
+      "65 KB of Python",
+      "through NumPy"
+     ]
+    },
+    {
+     "name": "SQL",
+     "level": 3,
+     "where": [
+      "src/geoai/app.py",
+      "through SQLite"
+     ]
+    },
+    {
+     "name": "SQLite",
+     "level": 3,
+     "where": [
+      "src/geoai/app.py"
+     ]
+    },
+    {
+     "name": "Unit Testing",
+     "level": 3,
+     "where": [
+      "tests"
+     ]
+    },
+    {
+     "name": "WPF",
+     "level": 3,
+     "where": [
+      "packaging/windows/Launcher.cs"
+     ]
+    },
+    {
+     "name": "Bootstrap",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "CSS",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Git",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    }
+   ],
+   "versions": [],
+   "draft": null
+  },
+  {
+   "name": "floodsense",
+   "title": "FloodSense",
+   "description": "Compare satellite images from before and after a flood to see which roads and buildings need closer inspection. Windows research preview.",
+   "url": "https://github.com/Funkevi/floodsense",
+   "private": false,
+   "stars": 0,
+   "pushed_at": "2026-12-24T23:18:33Z",
+   "quality": 0.87,
+   "quality_why": [
+    "a full README",
+    "tests",
+    "a substantial amount of code",
+    "a description",
+    "measured results",
+    "pictures",
+    "recent work"
+   ],
+   "hidden": false,
+   "skills": [
+    {
+     "name": ".NET",
+     "level": 3,
+     "where": [
+      "packaging/windows/Launch.cs",
+      "through WPF"
+     ]
+    },
+    {
+     "name": "C#",
+     "level": 3,
+     "where": [
+      "4 KB of C#",
+      "through WPF",
+      "through .NET"
+     ]
+    },
+    {
+     "name": "CSS",
+     "level": 3,
+     "where": [
+      "4 KB of CSS"
+     ]
+    },
+    {
+     "name": "Databases",
+     "level": 3,
+     "where": [
+      "through SQLite"
+     ]
+    },
+    {
+     "name": "Geospatial",
+     "level": 3,
+     "where": [
+      "src/geoai/pilot.py",
+      "src/geoai/research.py",
+      "src/geoai/network.py"
+     ]
+    },
+    {
+     "name": "HTML",
+     "level": 3,
+     "where": [
+      "5 KB of HTML"
+     ]
+    },
+    {
+     "name": "JavaScript",
+     "level": 3,
+     "where": [
+      "17 KB of JavaScript",
+      "through Node.js"
+     ]
+    },
+    {
+     "name": "Node.js",
+     "level": 3,
+     "where": [
+      "tests/matrix.mjs"
+     ]
+    },
+    {
+     "name": "NumPy",
+     "level": 3,
+     "where": [
+      "src/geoai/research.py"
+     ]
+    },
+    {
+     "name": "OOP",
+     "level": 3,
+     "where": [
+      "through C#",
+      "through WPF",
+      "through .NET"
+     ]
+    },
+    {
+     "name": "PowerShell",
+     "level": 3,
+     "where": [
+      "8 KB of PowerShell"
+     ]
+    },
+    {
+     "name": "Python",
+     "level": 3,
+     "where": [
+      "66 KB of Python",
+      "through NumPy"
+     ]
+    },
+    {
+     "name": "SQL",
+     "level": 3,
+     "where": [
+      "src/geoai/service.py",
+      "through SQLite"
+     ]
+    },
+    {
+     "name": "SQLite",
+     "level": 3,
+     "where": [
+      "src/geoai/service.py"
+     ]
+    },
+    {
+     "name": "Unit Testing",
+     "level": 3,
+     "where": [
+      "tests/test_pilot.py",
+      "tests"
+     ]
+    },
+    {
+     "name": "WPF",
+     "level": 3,
+     "where": [
+      "packaging/windows/Launch.cs"
+     ]
+    },
+    {
+     "name": "Git",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Test Automation",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    }
+   ],
+   "versions": [],
+   "draft": null
+  },
+  {
+   "name": "geomeasure",
+   "title": "GeoMeasure",
+   "description": "Compare two elevation surveys to measure where the ground rose or fell. Windows research preview.",
+   "url": "https://github.com/Funkevi/geomeasure",
+   "private": false,
+   "stars": 0,
+   "pushed_at": "2026-12-24T23:18:32Z",
+   "quality": 0.87,
+   "quality_why": [
+    "a full README",
+    "tests",
+    "a substantial amount of code",
+    "a description",
+    "measured results",
+    "pictures",
+    "recent work"
+   ],
+   "hidden": false,
+   "skills": [
+    {
+     "name": ".NET",
+     "level": 3,
+     "where": [
+      "packaging/windows/Entry.cs",
+      "through WPF"
+     ]
+    },
+    {
+     "name": "C#",
+     "level": 3,
+     "where": [
+      "through WPF",
+      "through .NET"
+     ]
+    },
+    {
+     "name": "Databases",
+     "level": 3,
+     "where": [
+      "through SQLite"
+     ]
+    },
+    {
+     "name": "Geospatial",
+     "level": 3,
+     "where": [
+      "tests/area_check.py",
+      "src/pilot.py"
+     ]
+    },
+    {
+     "name": "HTML",
+     "level": 3,
+     "where": [
+      "26 KB of HTML"
+     ]
+    },
+    {
+     "name": "JavaScript",
+     "level": 3,
+     "where": [
+      "10 KB of JavaScript",
+      "through Node.js"
+     ]
+    },
+    {
+     "name": "Node.js",
+     "level": 3,
+     "where": [
+      "tests/matrix.mjs"
+     ]
+    },
+    {
+     "name": "NumPy",
+     "level": 3,
+     "where": [
+      "src/pilot.py"
+     ]
+    },
+    {
+     "name": "OOP",
+     "level": 3,
+     "where": [
+      "through WPF",
+      "through .NET"
+     ]
+    },
+    {
+     "name": "PowerShell",
+     "level": 3,
+     "where": [
+      "8 KB of PowerShell"
+     ]
+    },
+    {
+     "name": "Python",
+     "level": 3,
+     "where": [
+      "82 KB of Python",
+      "through NumPy"
+     ]
+    },
+    {
+     "name": "SQL",
+     "level": 3,
+     "where": [
+      "through SQLite"
+     ]
+    },
+    {
+     "name": "SQLite",
+     "level": 3,
+     "where": [
+      "tests/area_check.py",
+      "tests/lifecycle.py",
+      "tests/resilience.py"
+     ]
+    },
+    {
+     "name": "Unit Testing",
+     "level": 3,
+     "where": [
+      "tests"
+     ]
+    },
+    {
+     "name": "WPF",
+     "level": 3,
+     "where": [
+      "packaging/windows/Entry.cs"
+     ]
+    },
+    {
+     "name": "CSS",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Git",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    }
+   ],
+   "versions": [],
+   "draft": null
+  },
+  {
+   "name": "geowatch",
+   "title": "Windows",
+   "description": "Automatic satellite monitoring for deforestation and illegal mining, with live alerts for cyclones, floods, earthquakes and fires. Web app + Android app.",
+   "url": "https://github.com/Funkevi/geowatch",
+   "private": false,
+   "stars": 0,
+   "pushed_at": "2026-12-09T03:23:04Z",
+   "quality": 0.87,
+   "quality_why": [
+    "a full README",
+    "tests",
+    "a substantial amount of code",
+    "a description",
+    "measured results",
+    "pictures",
+    "recent work"
+   ],
+   "hidden": false,
+   "skills": [
+    {
+     "name": "Android",
+     "level": 3,
+     "where": [
+      "android/app/src/main/java/app/geowatch/MainActivity.java",
+      "android/app/src/main/java/app/geowatch/SetupActivity.java",
+      "android/app/src/main/java/app/geowatch/Ui.java"
+     ]
+    },
+    {
+     "name": "Databases",
+     "level": 3,
+     "where": [
+      "through SQLite"
+     ]
+    },
+    {
+     "name": "FastAPI",
+     "level": 3,
+     "where": [
+      "geowatch/api.py"
+     ]
+    },
+    {
+     "name": "Geospatial",
+     "level": 3,
+     "where": [
+      "geowatch/detect.py",
+      "tests/test_detect.py"
+     ]
+    },
+    {
+     "name": "HTML",
+     "level": 3,
+     "where": [
+      "74 KB of HTML"
+     ]
+    },
+    {
+     "name": "Java",
+     "level": 3,
+     "where": [
+      "37 KB of Java"
+     ]
+    },
+    {
+     "name": "Multithreading",
+     "level": 3,
+     "where": [
+      "geowatch/api.py"
+     ]
+    },
+    {
+     "name": "NumPy",
+     "level": 3,
+     "where": [
+      "geowatch/detect.py",
+      "tests/test_detect.py"
+     ]
+    },
+    {
+     "name": "OOP",
+     "level": 3,
+     "where": [
+      "through Java"
+     ]
+    },
+    {
+     "name": "Python",
+     "level": 3,
+     "where": [
+      "104 KB of Python",
+      "through FastAPI",
+      "through NumPy"
+     ]
+    },
+    {
+     "name": "REST APIs",
+     "level": 3,
+     "where": [
+      "geowatch/api.py",
+      "geowatch/area_watch.py",
+      "geowatch/feeds.py"
+     ]
+    },
+    {
+     "name": "SQL",
+     "level": 3,
+     "where": [
+      "geowatch/store.py",
+      "through SQLite"
+     ]
+    },
+    {
+     "name": "SQLite",
+     "level": 3,
+     "where": [
+      "geowatch/store.py"
+     ]
+    },
+    {
+     "name": "Statistics",
+     "level": 3,
+     "where": [
+      "geowatch/detect.py"
+     ]
+    },
+    {
+     "name": "Unit Testing",
+     "level": 3,
+     "where": [
+      "tests"
+     ]
+    },
+    {
+     "name": "Claude API",
+     "level": 2,
+     "where": [
+      "requirements.txt",
+      "README"
+     ]
+    },
+    {
+     "name": "Generative AI",
+     "level": 2,
+     "where": [
+      "through Claude API"
+     ]
+    },
+    {
+     "name": "LLMs",
+     "level": 2,
+     "where": [
+      "through Claude API"
+     ]
+    },
+    {
+     "name": "PWA",
+     "level": 2,
+     "where": [
+      "what the project says it is",
+      "README"
+     ]
+    },
+    {
+     "name": "PyTest",
+     "level": 2,
+     "where": [
+      "requirements.txt"
+     ]
+    },
+    {
+     "name": "CSS",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Git",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "JavaScript",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Linux",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Network Security",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Time Series",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "iOS",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    }
+   ],
+   "versions": [
+    {
+     "title": "GeoWatch – Satellite Monitoring",
+     "bullets": [
+      "Compares Sentinel-2 images in Python to map cleared forest and new mines, with live hazard alerts on the web and Android"
+     ],
+     "from": "main"
+    }
+   ],
+   "draft": null
+  },
+  {
+   "name": "pqc-migrate",
+   "title": "pqc-migrate",
+   "description": "Post-quantum crypto migration toolkit: scan code, certs, TLS & SSH for quantum-vulnerable crypto; hybrid X25519+ML-KEM-768 channel; real-world benchmarks. Pure Go.",
+   "url": "https://github.com/Funkevi/pqc-migrate",
+   "private": false,
+   "stars": 0,
+   "pushed_at": "2026-12-19T09:06:40Z",
+   "quality": 0.87,
+   "quality_why": [
+    "a full README",
+    "tests",
+    "a substantial amount of code",
+    "a description",
+    "measured results",
+    "pictures",
+    "recent work"
+   ],
+   "hidden": false,
+   "skills": [
+    {
+     "name": "Cryptography",
+     "level": 3,
+     "where": [
+      "internal/pqhs/pqhs.go",
+      "internal/scan/certs.go",
+      "internal/scan/scan_test.go"
+     ]
+    },
+    {
+     "name": "Go",
+     "level": 3,
+     "where": [
+      "191 KB of Go"
+     ]
+    },
+    {
+     "name": "HTML",
+     "level": 3,
+     "where": [
+      "447 KB of HTML"
+     ]
+    },
+    {
+     "name": "Multithreading",
+     "level": 3,
+     "where": [
+      "internal/pqhs/pqhs.go",
+      "internal/scan/codescan.go",
+      "cmd/pqscan/main.go"
+     ]
+    },
+    {
+     "name": "Python",
+     "level": 3,
+     "where": [
+      "13 KB of Python"
+     ]
+    },
+    {
+     "name": "Terraform",
+     "level": 3,
+     "where": [
+      "examples/vulnerable-app/config/main.tf"
+     ]
+    },
+    {
+     "name": "Unit Testing",
+     "level": 3,
+     "where": [
+      "internal/scan/scan_test.go",
+      "internal/pqhs/pqhs_test.go",
+      "internal/bench/pqhs.go"
+     ]
+    },
+    {
+     "name": "Data Structures & Algorithms",
+     "level": 2,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "GRC",
+     "level": 2,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Git",
+     "level": 2,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Application Security",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "C",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "C#",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "C++",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Dart",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "IAM",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Java",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "JavaScript",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Kotlin",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Nginx",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "PHP",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Ruby",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Rust",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Scala",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "Swift",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    },
+    {
+     "name": "TypeScript",
+     "level": 1,
+     "where": [
+      "README"
+     ]
+    }
+   ],
+   "versions": [
+    {
+     "title": "pqc-migrate – Post-Quantum Migration Toolkit",
+     "bullets": [
+      "Scanner in Go that finds quantum-vulnerable keys in code, certificates, TLS and SSH, with a hybrid ML-KEM channel"
+     ],
+     "from": "main"
+    }
+   ],
+   "draft": null
+  }
+ ],
+ "skipped": [],
+ "private": false
+}

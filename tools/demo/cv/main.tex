@@ -1,0 +1,89 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tikz}
+\usepackage{graphicx}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\footnotesize Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\addtolength{\oddsidemargin}{-0.5in}\addtolength{\textwidth}{1in}\addtolength{\topmargin}{-.6in}\addtolength{\textheight}{1.3in}
+\setlength{\tabcolsep}{0in}\raggedright
+\titleformat{\section}{\large\scshape\raggedright}{}{0em}{}[\titlerule]
+\newcommand{\resumeItem}[1]{\item\small{#1}}
+\newcommand{\resumeSubheading}[4]{\item\begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}\textbf{#1} & #2 \\ \textit{\small#3} & \textit{\small #4} \\\end{tabular*}}
+\newcommand{\resumeProjectHeading}[2]{\item\begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}\small#1 & #2 \\\end{tabular*}}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+\begin{document}
+\begin{center}
+  \textbf{\Huge \scshape Asha Testwala} \\ \vspace{2pt}
+  \small +91 90000 00000 $|$ \href{mailto:asha@example.com}{asha@example.com} $|$ \href{https://linkedin.com/in/example}{linkedin.com/in/example} $|$ \href{https://github.com/Funkevi}{github.com/Funkevi}
+\end{center}
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading{Example University}{Bengaluru, India}{Bachelor of Technology in Computer Science Engineering}{Aug 2023 -- May 2027}
+\resumeSubHeadingListEnd
+\section{Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading{Security Intern}{Jun 2025 -- Jul 2025}{Example Telecom}{Bengaluru, India}
+  \resumeItemListStart
+    \resumeItem{Tested web applications with \textbf{Burp Suite} and wrote up what to change}
+    \resumeItem{Watched live events in \textbf{Elastic} dashboards and traced suspicious ones in \textbf{Wireshark}}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+\section{Projects}
+\resumeSubHeadingListStart
+  \resumeProjectHeading{\textbf{Taintwall -- Prompt-Injection Firewall for LLM Agents}}{\href{https://github.com/Funkevi/taintwall}{GitHub}}
+  \resumeItemListStart
+    \resumeItem{Built a firewall between an AI agent and its tools in \textbf{Python}, with taint tracking and an \textbf{ML} detector, that also runs as an \textbf{MCP} proxy}
+    \resumeItem{Cut attack success from \textbf{97.6\%} to \textbf{6.4\%} over \textbf{23,164} AgentDojo episodes while \textbf{95.9\%} of normal tasks still work}
+  \resumeItemListEnd
+  \resumeProjectHeading{\textbf{Veilsight -- Malware Detection in Encrypted Traffic}}{\href{https://github.com/Funkevi/veilsight}{GitHub}}
+  \resumeItemListStart
+    \resumeItem{Finds command-and-control channels in \textbf{Zeek} logs without decrypting them, with gradient boosting and Isolation Forest in \textbf{scikit-learn}}
+    \resumeItem{Explains each alert with \textbf{SHAP}, maps it to \textbf{MITRE ATT\&CK} and sends it to \textbf{Elasticsearch} and \textbf{Grafana}}
+  \resumeItemListEnd
+  \resumeProjectHeading{\textbf{Nightjar -- eBPF Threat Detection for Linux}}{\href{https://github.com/Funkevi/nightjar}{GitHub}}
+  \resumeItemListStart
+    \resumeItem{Wrote \textbf{eBPF} probes in \textbf{C} and a \textbf{Go} agent that link system calls into attack chains on \textbf{Linux} hosts and containers}
+    \resumeItem{Detected \textbf{25 of 25} lab attack scenarios on a real kernel, tested in \textbf{GitHub Actions}}
+  \resumeItemListEnd
+  \resumeProjectHeading{\textbf{Vigil -- Supply-Chain Attack Detector for npm and PyPI}}{\href{https://github.com/Funkevi/vigil}{GitHub}}
+  \resumeItemListStart
+    \resumeItem{Reads a package's code and runs it in a \textbf{gVisor} sandbox, behind a \textbf{FastAPI} service and a \textbf{React} front end in \textbf{TypeScript}}
+    \resumeItem{Caught \textbf{78.4\%} of \textbf{596} real malicious packages with \textbf{2.0\%} false alarms}
+  \resumeItemListEnd
+  \resumeProjectHeading{\textbf{VisionOps -- Object Detection on Kubernetes}}{\href{https://github.com/Funkevi/visionops}{GitHub}}
+  \resumeItemListStart
+    \resumeItem{Counts people and vehicles with \textbf{YOLOv8}, one autoscaled \textbf{Kubernetes} worker for each camera, with \textbf{Redis} leases and \textbf{PostgreSQL}}
+    \resumeItem{Built and deployed with \textbf{Jenkins}, \textbf{Docker} and \textbf{Helm}, with a \textbf{Flutter} dashboard}
+  \resumeItemListEnd
+  \resumeProjectHeading{\textbf{MediScan -- Lab Report Reader}}{\href{https://github.com/Funkevi/mediscan}{GitHub}}
+  \resumeItemListStart
+    \resumeItem{\textbf{Flutter} app that reads a blood report on the device with \textbf{OCR} and explains every value in plain words}
+    \resumeItem{\textbf{FastAPI} and \textbf{PyTorch} back end that screens X-rays with open models}
+  \resumeItemListEnd
+  \resumeProjectHeading{\textbf{GeoWatch -- Satellite Monitoring}}{\href{https://github.com/Funkevi/geowatch}{GitHub}}
+  \resumeItemListStart
+    \resumeItem{Compares \textbf{Sentinel-2} images in \textbf{Python} to map cleared forest and new mines, with live hazard alerts on the web and \textbf{Android}}
+  \resumeItemListEnd
+  \resumeProjectHeading{\textbf{pqc-migrate -- Post-Quantum Migration Toolkit}}{\href{https://github.com/Funkevi/pqc-migrate}{GitHub}}
+  \resumeItemListStart
+    \resumeItem{Scanner in \textbf{Go} that finds quantum-vulnerable keys in code, certificates, \textbf{TLS} and \textbf{SSH}, with a hybrid ML-KEM channel}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+    \textbf{Languages:} Python, Go, TypeScript, JavaScript, Dart, C, Java, SQL \\[0.05cm]
+    \textbf{Frameworks:} FastAPI, React, Flutter, PyTorch, scikit-learn, OpenCV \\[0.05cm]
+    \textbf{Cloud and data:} Docker, Kubernetes, Helm, Jenkins, GitHub Actions, PostgreSQL, Redis, Elasticsearch \\[0.05cm]
+    \textbf{Security:} Burp Suite, Wireshark, eBPF, MITRE ATT\&CK, Linux \\[0.05cm]
+  }}
+\end{itemize}
+\end{document}

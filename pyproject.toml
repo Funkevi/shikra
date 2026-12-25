@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shikra"
+version = "0.1.0"
+description = "Finds jobs, picks your best GitHub projects for each one, and fills in the application. Nothing is sent without your yes."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.25",
+    "beautifulsoup4>=4.15",
+    "cryptography>=51",
+    "duckdb>=2.0",
+    "fastapi>=0.168",
+    "httpx>=0.29",
+    "keyring>=25.7",
+    "mcp>=2.4",
+    "pillow>=13",
+    "playwright>=1.66",
+    "pypdf>=7.4",
+    "pypdfium2>=5.16",
+    "segno>=1.6",
+    "uvicorn>=0.58",
+]
+
+[project.optional-dependencies]
+desktop = ["pystray>=0.19", "pywebview>=6.2"]
+build = ["pyinstaller>=6.22"]
+test = ["pytest>=9"]
+
+[project.scripts]
+shikra = "shikra.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/Funkevi/shikra"
+
+[tool.setuptools.packages.find]
+include = ["shikra*"]
+
+[tool.setuptools.package-data]
+shikra = ["*.json", "apply/*.js", "web/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

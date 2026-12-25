@@ -1,0 +1,1180 @@
+{
+ "id": "82a25c6c6b3c51d7",
+ "url": "https://job-boards.greenhouse.io/unanet/jobs/8236374003",
+ "site": "greenhouse",
+ "source": "Index",
+ "company": "Unanet",
+ "title": "AI Builder Intern",
+ "location": "Remote",
+ "region": "Remote",
+ "roles": [
+  "AI / ML"
+ ],
+ "level": "Intern",
+ "min_years": null,
+ "posted_at": "2026-12-18T12:03:52+00:00",
+ "first_seen": "2026-12-25T01:16:58+00:00",
+ "description": "At Unanet, our AI teams are exploring how artificial intelligence can make everyday work easier, more efficient, and more impactful. As an AI Intern, you’ll spend time with two different teams, working alongside experienced team members and contributing to projects that address real business challenges.\n\nYou’ll see how different parts of a software company operate, learn how teams identify opportunities to use AI, and put your skills into practice by building and improving AI-powered solutions. ",
+ "read_state": "read",
+ "read_at": "2026-12-25T02:30:41+00:00",
+ "score": 89,
+ "verdict": "strong",
+ "fit": {
+  "points": {
+   "skills": 40.0,
+   "level": 20.0,
+   "role": 20.0,
+   "place": 5.0,
+   "fresh": 4.0
+  },
+  "have": [
+   {
+    "name": "MCP",
+    "weight": 1.15,
+    "where": "in the code of taintwall"
+   },
+   {
+    "name": "Python",
+    "weight": 1.0,
+    "where": "in the code of mediscan, nightjar"
+   },
+   {
+    "name": "JavaScript",
+    "weight": 1.0,
+    "where": "in the code of vigil, canopysense"
+   },
+   {
+    "name": "TypeScript",
+    "weight": 1.0,
+    "where": "in the code of vigil"
+   },
+   {
+    "name": "Claude API",
+    "weight": 1.0,
+    "where": "in the code of taintwall, geowatch"
+   },
+   {
+    "name": "AI Agents",
+    "weight": 1.0,
+    "where": "in the code of taintwall"
+   },
+   {
+    "name": "LLMs",
+    "weight": 1.0,
+    "where": "in the code of taintwall, geowatch"
+   }
+  ],
+  "near": [],
+  "missing": [],
+  "gates": [],
+  "warnings": [
+   {
+    "kind": "place",
+    "text": "It says remote, but not from where. Check that it is open to India.",
+    "quote": ""
+   }
+  ],
+  "reasons": [
+   "You have 7 of the 7 skills it names: MCP, Python, JavaScript, TypeScript, Claude API, AI Agents.",
+   "It is an internship."
+  ],
+  "level_quote": "",
+  "batch": []
+ },
+ "status": "new",
+ "notes": "",
+ "way": "send",
+ "asks": 17,
+ "app": {
+  "id": 1,
+  "job_id": "82a25c6c6b3c51d7",
+  "state": "prepared",
+  "why": "",
+  "letter": "",
+  "created_at": "2026-12-25T02:34:56+00:00",
+  "updated_at": "2026-12-25T02:36:37+00:00",
+  "submitted_at": null,
+  "answers": [
+   {
+    "id": "first_name",
+    "label": "First Name",
+    "kind": "text",
+    "required": true,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "first_name",
+    "value": "Asha",
+    "state": "fact",
+    "source": "your profile"
+   },
+   {
+    "id": "last_name",
+    "label": "Last Name",
+    "kind": "text",
+    "required": true,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "last_name",
+    "value": "Testwala",
+    "state": "fact",
+    "source": "your profile"
+   },
+   {
+    "id": "preferred_name",
+    "label": "Preferred First Name",
+    "kind": "text",
+    "required": true,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "preferred_name",
+    "value": "Asha",
+    "state": "fact",
+    "source": "your profile"
+   },
+   {
+    "id": "email",
+    "label": "Email",
+    "kind": "email",
+    "required": true,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "email",
+    "value": "asha@example.com",
+    "state": "fact",
+    "source": "your profile"
+   },
+   {
+    "id": "phone",
+    "label": "Phone",
+    "kind": "phone",
+    "required": true,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "phone",
+    "value": "+91 90000 00000",
+    "state": "fact",
+    "source": "your profile"
+   },
+   {
+    "id": "resume",
+    "label": "Resume/CV",
+    "kind": "file",
+    "required": true,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "resume",
+    "value": "cv",
+    "state": "fact",
+    "source": "the CV made for this job"
+   },
+   {
+    "id": "cover_letter",
+    "label": "Cover Letter",
+    "kind": "file",
+    "required": false,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "cover_letter",
+    "value": "",
+    "state": "skip",
+    "source": "optional"
+   },
+   {
+    "id": "question_35716121003",
+    "label": "LinkedIn Profile",
+    "kind": "text",
+    "required": false,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "linkedin",
+    "value": "https://linkedin.com/in/example",
+    "state": "fact",
+    "source": "your profile"
+   },
+   {
+    "id": "question_35716122003",
+    "label": "Are you able to commit to the full 10-week program starting June 7th, 2027 and ending August 13th, 2027?",
+    "kind": "yesno",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "help": "",
+    "part": "",
+    "intent": "dates_ok",
+    "value": "Yes",
+    "state": "saved",
+    "source": "you",
+    "yours": true
+   },
+   {
+    "id": "question_35716123003",
+    "label": "Are you a rising junior or senior?",
+    "kind": "yesno",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "help": "",
+    "part": "",
+    "intent": "rising",
+    "value": "No",
+    "state": "saved",
+    "source": "you",
+    "yours": true
+   },
+   {
+    "id": "candidate-location",
+    "label": "Location (City)",
+    "kind": "text",
+    "required": true,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "city",
+    "value": "Bengaluru, Karnataka, India",
+    "state": "fact",
+    "source": "your profile"
+   },
+   {
+    "id": "school--0",
+    "label": "School",
+    "kind": "choice",
+    "required": true,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "school",
+    "value": "Example University",
+    "state": "fact",
+    "source": "your profile"
+   },
+   {
+    "id": "degree--0",
+    "label": "Degree",
+    "kind": "choice",
+    "required": true,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "degree",
+    "value": "Bachelor of Technology",
+    "state": "fact",
+    "source": "your profile"
+   },
+   {
+    "id": "discipline--0",
+    "label": "Discipline",
+    "kind": "choice",
+    "required": true,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "field",
+    "value": "Computer Science Engineering Aug 2023 – May 2027",
+    "state": "fact",
+    "source": "your profile"
+   },
+   {
+    "id": "veteran_status",
+    "label": "VeteranStatus",
+    "kind": "choice",
+    "required": false,
+    "options": [
+     "I don't wish to answer",
+     "I identify as one or more of the classifications of a protected veteran",
+     "I am not a protected veteran"
+    ],
+    "help": "",
+    "part": "voluntary",
+    "intent": "voluntary",
+    "value": "I don't wish to answer",
+    "state": "decline",
+    "source": "you have not chosen to share this"
+   },
+   {
+    "id": "race",
+    "label": "Race",
+    "kind": "choice",
+    "required": false,
+    "options": [
+     "Decline To Self Identify",
+     "Two or More Races",
+     "Native Hawaiian or Other Pacific Islander",
+     "White",
+     "Hispanic or Latino",
+     "Black or African American",
+     "Asian",
+     "American Indian or Alaskan Native"
+    ],
+    "help": "",
+    "part": "voluntary",
+    "intent": "voluntary",
+    "value": "Decline To Self Identify",
+    "state": "decline",
+    "source": "you have not chosen to share this"
+   },
+   {
+    "id": "gender",
+    "label": "Gender",
+    "kind": "choice",
+    "required": false,
+    "options": [
+     "Decline To Self Identify",
+     "Female",
+     "Male"
+    ],
+    "help": "",
+    "part": "voluntary",
+    "intent": "voluntary",
+    "value": "Decline To Self Identify",
+    "state": "decline",
+    "source": "you have not chosen to share this"
+   }
+  ],
+  "cv": {
+   "name": "Asha_Testwala_Resume.pdf",
+   "base": "main",
+   "projects": [
+    {
+     "repo": "taintwall",
+     "title": "Taintwall – Prompt-Injection Firewall for LLM Agents",
+     "from": "main",
+     "why": "Shows 5 skills this job asks for: MCP, Python, Claude API, AI Agents, LLMs.",
+     "shows": [
+      "MCP",
+      "Python",
+      "Claude API",
+      "AI Agents",
+      "LLMs"
+     ],
+     "bullets": [
+      "Built a firewall between an AI agent and its tools in Python, with taint tracking and an ML detector, that also runs as an MCP proxy",
+      "Cut attack success from 97.6% to 6.4% over 23,164 AgentDojo episodes while 95.9% of normal tasks still work"
+     ],
+     "left_out": []
+    },
+    {
+     "repo": "veilsight",
+     "title": "Veilsight – Malware Detection in Encrypted Traffic",
+     "from": "main",
+     "why": "Shows 1 skill this job asks for: Python.",
+     "shows": [
+      "Python"
+     ],
+     "bullets": [
+      "Finds command-and-control channels in Zeek logs without decrypting them, with gradient boosting and Isolation Forest in scikit-learn",
+      "Explains each alert with SHAP, maps it to MITRE ATT&CK and sends it to Elasticsearch and Grafana"
+     ],
+     "left_out": []
+    },
+    {
+     "repo": "mediscan",
+     "title": "MediScan – Lab Report Reader",
+     "from": "main",
+     "why": "Shows 1 skill this job asks for: Python.",
+     "shows": [
+      "Python"
+     ],
+     "bullets": [
+      "Flutter app that reads a blood report on the device with OCR and explains every value in plain words",
+      "FastAPI and PyTorch back end that screens X-rays with open models"
+     ],
+     "left_out": []
+    },
+    {
+     "repo": "pqc-migrate",
+     "title": "pqc-migrate – Post-Quantum Migration Toolkit",
+     "from": "main",
+     "why": "Shows 1 skill this job asks for: Python.",
+     "shows": [
+      "Python"
+     ],
+     "bullets": [
+      "Scanner in Go that finds quantum-vulnerable keys in code, certificates, TLS and SSH, with a hybrid ML-KEM channel"
+     ],
+     "left_out": []
+    },
+    {
+     "repo": "visionops",
+     "title": "VisionOps – Object Detection on Kubernetes",
+     "from": "main",
+     "why": "Shows 1 skill this job asks for: Python.",
+     "shows": [
+      "Python"
+     ],
+     "bullets": [
+      "Counts people and vehicles with YOLOv8, one autoscaled Kubernetes worker for each camera, with Redis leases and PostgreSQL",
+      "Built and deployed with Jenkins, Docker and Helm, with a Flutter dashboard"
+     ],
+     "left_out": []
+    },
+    {
+     "repo": "vigil",
+     "title": "Vigil – Supply-Chain Attack Detector for npm and PyPI",
+     "from": "main",
+     "why": "Shows 3 skills this job asks for: Python, JavaScript, TypeScript.",
+     "shows": [
+      "Python",
+      "JavaScript",
+      "TypeScript"
+     ],
+     "bullets": [
+      "Reads a package's code and runs it in a gVisor sandbox, behind a FastAPI service and a React front end in TypeScript",
+      "Caught 78.4% of 596 real malicious packages with 2.0% false alarms"
+     ],
+     "left_out": []
+    }
+   ],
+   "dropped": [
+    "Nightjar – eBPF Threat Detection for Linux",
+    "GeoWatch – Satellite Monitoring"
+   ],
+   "skills_first": [
+    "TypeScript",
+    "JavaScript"
+   ],
+   "skills_added": [],
+   "suggested": [
+    {
+     "name": "Claude API",
+     "projects": [
+      "taintwall"
+     ]
+    }
+   ],
+   "pages": 1,
+   "full": 0.95,
+   "checks": [
+    {
+     "ok": true,
+     "text": "1 page"
+    },
+    {
+     "ok": true,
+     "text": "Name and email can be read by a program"
+    },
+    {
+     "ok": true,
+     "text": "Phone number can be read by a program"
+    },
+    {
+     "ok": true,
+     "text": "All project titles can be read by a program"
+    },
+    {
+     "ok": true,
+     "text": "Page numbers are complete"
+    }
+   ],
+   "made_at": "2026-12-25T02:34:56+00:00",
+   "seconds": 3.9,
+   "pinned": [],
+   "there": true
+  },
+  "evidence": {},
+  "readiness": {
+   "known": true,
+   "ready": true,
+   "waits": [],
+   "count": {
+    "total": 17,
+    "ready": 17,
+    "draft": 0,
+    "consent": 0,
+    "needs": 0
+   },
+   "cv": true
+  },
+  "way": "send",
+  "draftable": 0,
+  "no_ai": ""
+ },
+ "practice": {
+  "id": 8,
+  "job_id": "82a25c6c6b3c51d7",
+  "state": "practice",
+  "why": "17 of 18 boxes filled.",
+  "letter": "",
+  "created_at": "2026-12-25T03:06:32+00:00",
+  "updated_at": "2026-12-25T03:06:51+00:00",
+  "submitted_at": null,
+  "answers": [
+   {
+    "id": "first_name",
+    "label": "First Name",
+    "kind": "text",
+    "required": true,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "first_name",
+    "value": "Asha",
+    "state": "fact",
+    "source": "your profile",
+    "in": true,
+    "note": ""
+   },
+   {
+    "id": "last_name",
+    "label": "Last Name",
+    "kind": "text",
+    "required": true,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "last_name",
+    "value": "Testwala",
+    "state": "fact",
+    "source": "your profile",
+    "in": true,
+    "note": ""
+   },
+   {
+    "id": "preferred_name",
+    "label": "Preferred First Name",
+    "kind": "text",
+    "required": true,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "preferred_name",
+    "value": "Asha",
+    "state": "fact",
+    "source": "your profile",
+    "in": true,
+    "note": ""
+   },
+   {
+    "id": "email",
+    "label": "Email",
+    "kind": "email",
+    "required": true,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "email",
+    "value": "asha@example.com",
+    "state": "fact",
+    "source": "your profile",
+    "in": true,
+    "note": ""
+   },
+   {
+    "id": "phone",
+    "label": "Phone",
+    "kind": "phone",
+    "required": true,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "phone",
+    "value": "+91 90000 00000",
+    "state": "fact",
+    "source": "your profile",
+    "in": true,
+    "note": ""
+   },
+   {
+    "id": "resume",
+    "label": "Resume/CV",
+    "kind": "file",
+    "required": true,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "resume",
+    "value": "cv",
+    "state": "fact",
+    "source": "the CV made for this job",
+    "in": true,
+    "note": "the upload was held back, since nothing may leave the page in a practice run"
+   },
+   {
+    "id": "cover_letter",
+    "label": "Cover Letter",
+    "kind": "file",
+    "required": false,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "cover_letter",
+    "value": "",
+    "state": "skip",
+    "source": "optional",
+    "in": false,
+    "note": ""
+   },
+   {
+    "id": "question_35716121003",
+    "label": "LinkedIn Profile",
+    "kind": "text",
+    "required": false,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "linkedin",
+    "value": "https://linkedin.com/in/example",
+    "state": "fact",
+    "source": "your profile",
+    "in": true,
+    "note": ""
+   },
+   {
+    "id": "question_35716122003",
+    "label": "Are you able to commit to the full 10-week program starting June 7th, 2027 and ending August 13th, 2027?",
+    "kind": "yesno",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "help": "",
+    "part": "",
+    "intent": "dates_ok",
+    "value": "Yes",
+    "state": "saved",
+    "source": "you",
+    "yours": true,
+    "in": true,
+    "note": ""
+   },
+   {
+    "id": "question_35716123003",
+    "label": "Are you a rising junior or senior?",
+    "kind": "yesno",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "help": "",
+    "part": "",
+    "intent": "rising",
+    "value": "No",
+    "state": "saved",
+    "source": "you",
+    "yours": true,
+    "in": true,
+    "note": ""
+   },
+   {
+    "id": "candidate-location",
+    "label": "Location (City)",
+    "kind": "choice",
+    "required": true,
+    "options": [],
+    "help": "",
+    "part": "",
+    "intent": "city",
+    "value": "Bengaluru, Karnataka, India",
+    "state": "fact",
+    "source": "your profile",
+    "in": true,
+    "note": ""
+   },
+   {
+    "id": "school--0",
+    "label": "School",
+    "kind": "choice",
+    "required": true,
+    "options": [
+     "Aalborg University",
+     "Aalto University",
+     "Aarhus University",
+     "Abertay University",
+     "Aberystwyth University",
+     "Abilene Christian University",
+     "Abo Akademi University",
+     "Abraham Baldwin Agricultural College",
+     "Abu Dhabi University",
+     "Academy of Art University",
+     "Acadia University",
+     "Acharya Nagarjuna University",
+     "Acupuncture and Integrative Medicine College - Berkeley",
+     "Adams State University",
+     "Adelphi University",
+     "Adrian College",
+     "Adventist University of Health Sciences",
+     "Agnes Scott College",
+     "AIB College of Business",
+     "Ain Shams University",
+     "Airlangga University",
+     "Ajou University",
+     "Alabama A&M University",
+     "Alabama State University",
+     "Alaska Pacific University",
+     "Al Azhar University",
+     "Albany College of Pharmacy and Health Sciences",
+     "Albany State University",
+     "Albertus Magnus College",
+     "Albion College",
+     "Albright College",
+     "Alcorn State University",
+     "Alderson Broaddus University",
+     "Alexandria University",
+     "Alexandru Ioan Cuza University",
+     "Al-Farabi Kazakh National University",
+     "Alfred University",
+     "Alice Lloyd College",
+     "Al-Imam Mohamed Ibn Saud Islamic University",
+     "Allegheny College",
+     "Allen College",
+     "Allen University",
+     "Alliant International University",
+     "Alma College",
+     "Alpen-Adria-Universität Klagenfurt",
+     "Alvernia University",
+     "Alverno College",
+     "Amberton University",
+     "American Academy of Art",
+     "American Indian College of the Assemblies of God",
+     "American InterContinental University",
+     "American International College",
+     "American Jewish University",
+     "American Public University System",
+     "American University",
+     "American University in Bulgaria",
+     "American University in Cairo",
+     "American University of Beirut",
+     "American University of Beirut (AUB)",
+     "American University of Paris"
+    ],
+    "help": "",
+    "part": "",
+    "intent": "school",
+    "value": "Other",
+    "state": "fact",
+    "source": "your profile",
+    "in": true,
+    "note": "its list does not have your college"
+   },
+   {
+    "id": "degree--0",
+    "label": "Degree",
+    "kind": "choice",
+    "required": true,
+    "options": [
+     "Associate's Degree",
+     "Bachelor's Degree",
+     "Doctor of Medicine (M.D.)",
+     "Doctor of Philosophy (Ph.D.)",
+     "Engineer's Degree",
+     "High School",
+     "Juris Doctor (J.D.)",
+     "Master of Business Administration (M.B.A.)",
+     "Master's Degree",
+     "Other"
+    ],
+    "help": "",
+    "part": "",
+    "intent": "degree",
+    "value": "Bachelor's Degree",
+    "state": "fact",
+    "source": "your profile",
+    "in": true,
+    "note": ""
+   },
+   {
+    "id": "discipline--0",
+    "label": "Discipline",
+    "kind": "choice",
+    "required": true,
+    "options": [
+     "Accounting",
+     "African Studies",
+     "Agriculture",
+     "Anthropology",
+     "Applied Health Services",
+     "Architecture",
+     "Art",
+     "Asian Studies",
+     "Biology",
+     "Business",
+     "Business Administration",
+     "Chemistry",
+     "Classical Languages",
+     "Communications & Film",
+     "Computer Science",
+     "Dentistry",
+     "Developing Nations",
+     "Discipline Unknown",
+     "Earth Sciences",
+     "Economics",
+     "Education",
+     "Electronics",
+     "Engineering",
+     "English Studies",
+     "Environmental Studies",
+     "European Studies",
+     "Fashion",
+     "Finance",
+     "Fine Arts",
+     "General Studies",
+     "Health Services",
+     "History",
+     "Humanities",
+     "Human Resources Management",
+     "Industrial Arts & Carpentry",
+     "Information Systems",
+     "International Relations",
+     "Journalism",
+     "Languages",
+     "Latin American Studies",
+     "Law",
+     "Linguistics",
+     "Manufacturing & Mechanics",
+     "Mathematics",
+     "Medicine",
+     "Middle Eastern Studies",
+     "Naval Science",
+     "North American Studies",
+     "Nuclear Technics",
+     "Operations Research & Strategy",
+     "Organizational Theory",
+     "Other",
+     "Philosophy",
+     "Physical Education",
+     "Physical Sciences",
+     "Physics",
+     "Political Science",
+     "Psychology",
+     "Public Policy",
+     "Public Service"
+    ],
+    "help": "",
+    "part": "",
+    "intent": "field",
+    "value": "Computer Science",
+    "state": "fact",
+    "source": "your profile",
+    "in": true,
+    "note": ""
+   },
+   {
+    "id": "veteran_status",
+    "label": "VeteranStatus",
+    "kind": "choice",
+    "required": false,
+    "options": [
+     "I don't wish to answer",
+     "I identify as one or more of the classifications of a protected veteran",
+     "I am not a protected veteran"
+    ],
+    "help": "",
+    "part": "voluntary",
+    "intent": "voluntary",
+    "value": "I don't wish to answer",
+    "state": "decline",
+    "source": "you have not chosen to share this",
+    "in": true,
+    "note": ""
+   },
+   {
+    "id": "race",
+    "label": "Race",
+    "kind": "choice",
+    "required": false,
+    "options": [
+     "Decline To Self Identify",
+     "Two or More Races",
+     "Native Hawaiian or Other Pacific Islander",
+     "White",
+     "Hispanic or Latino",
+     "Black or African American",
+     "Asian",
+     "American Indian or Alaskan Native"
+    ],
+    "help": "",
+    "part": "voluntary",
+    "intent": "voluntary",
+    "value": "Decline To Self Identify",
+    "state": "decline",
+    "source": "you have not chosen to share this"
+   },
+   {
+    "id": "gender",
+    "label": "Gender",
+    "kind": "choice",
+    "required": false,
+    "options": [
+     "Decline To Self Identify",
+     "Female",
+     "Male"
+    ],
+    "help": "",
+    "part": "voluntary",
+    "intent": "voluntary",
+    "value": "Decline To Self Identify",
+    "state": "decline",
+    "source": "you have not chosen to share this",
+    "in": true,
+    "note": ""
+   },
+   {
+    "id": "country",
+    "label": "Country",
+    "kind": "choice",
+    "required": true,
+    "options": [
+     "United States +1",
+     "Afghanistan +93",
+     "Åland Islands +358",
+     "Albania +355",
+     "Algeria +213",
+     "American Samoa +1",
+     "Andorra +376",
+     "Angola +244",
+     "Anguilla +1",
+     "Antigua & Barbuda +1",
+     "Argentina +54",
+     "Armenia +374",
+     "Aruba +297",
+     "Ascension Island +247",
+     "Australia +61",
+     "Austria +43",
+     "Azerbaijan +994",
+     "Bahamas +1",
+     "Bahrain +973",
+     "Bangladesh +880",
+     "Barbados +1",
+     "Belarus +375",
+     "Belgium +32",
+     "Belize +501",
+     "Benin +229",
+     "Bermuda +1",
+     "Bhutan +975",
+     "Bolivia +591",
+     "Bosnia & Herzegovina +387",
+     "Botswana +267",
+     "Brazil +55",
+     "British Indian Ocean Territory +246",
+     "British Virgin Islands +1",
+     "Brunei +673",
+     "Bulgaria +359",
+     "Burkina Faso +226",
+     "Burundi +257",
+     "Cambodia +855",
+     "Cameroon +237",
+     "Canada +1",
+     "Cape Verde +238",
+     "Caribbean Netherlands +599",
+     "Cayman Islands +1",
+     "Central African Republic +236",
+     "Chad +235",
+     "Chile +56",
+     "China +86",
+     "Christmas Island +61",
+     "Cocos (Keeling) Islands +61",
+     "Colombia +57",
+     "Comoros +269",
+     "Congo - Brazzaville +242",
+     "Congo - Kinshasa +243",
+     "Cook Islands +682",
+     "Costa Rica +506",
+     "Côte d’Ivoire +225",
+     "Croatia +385",
+     "Cuba +53",
+     "Curaçao +599",
+     "Cyprus +357"
+    ],
+    "value": "India +91",
+    "state": "fact",
+    "source": "your profile",
+    "intent": "country",
+    "in": true,
+    "note": ""
+   },
+   {
+    "id": "hispanic_ethnicity",
+    "label": "Are you Hispanic/Latino?",
+    "kind": "choice",
+    "required": false,
+    "options": [
+     "Yes",
+     "No",
+     "Decline To Self Identify"
+    ],
+    "value": "Decline To Self Identify",
+    "state": "decline",
+    "source": "you have not chosen to share this",
+    "intent": "voluntary",
+    "in": true,
+    "note": ""
+   }
+  ],
+  "cv": {
+   "name": "Asha_Testwala_Resume.pdf",
+   "base": "main",
+   "projects": [
+    {
+     "repo": "taintwall",
+     "title": "Taintwall – Prompt-Injection Firewall for LLM Agents",
+     "from": "main",
+     "why": "Shows 5 skills this job asks for: MCP, Python, Claude API, AI Agents, LLMs.",
+     "shows": [
+      "MCP",
+      "Python",
+      "Claude API",
+      "AI Agents",
+      "LLMs"
+     ],
+     "bullets": [
+      "Built a firewall between an AI agent and its tools in Python, with taint tracking and an ML detector, that also runs as an MCP proxy",
+      "Cut attack success from 97.6% to 6.4% over 23,164 AgentDojo episodes while 95.9% of normal tasks still work"
+     ],
+     "left_out": []
+    },
+    {
+     "repo": "veilsight",
+     "title": "Veilsight – Malware Detection in Encrypted Traffic",
+     "from": "main",
+     "why": "Shows 1 skill this job asks for: Python.",
+     "shows": [
+      "Python"
+     ],
+     "bullets": [
+      "Finds command-and-control channels in Zeek logs without decrypting them, with gradient boosting and Isolation Forest in scikit-learn",
+      "Explains each alert with SHAP, maps it to MITRE ATT&CK and sends it to Elasticsearch and Grafana"
+     ],
+     "left_out": []
+    },
+    {
+     "repo": "mediscan",
+     "title": "MediScan – Lab Report Reader",
+     "from": "main",
+     "why": "Shows 1 skill this job asks for: Python.",
+     "shows": [
+      "Python"
+     ],
+     "bullets": [
+      "Flutter app that reads a blood report on the device with OCR and explains every value in plain words",
+      "FastAPI and PyTorch back end that screens X-rays with open models"
+     ],
+     "left_out": []
+    },
+    {
+     "repo": "pqc-migrate",
+     "title": "pqc-migrate – Post-Quantum Migration Toolkit",
+     "from": "main",
+     "why": "Shows 1 skill this job asks for: Python.",
+     "shows": [
+      "Python"
+     ],
+     "bullets": [
+      "Scanner in Go that finds quantum-vulnerable keys in code, certificates, TLS and SSH, with a hybrid ML-KEM channel"
+     ],
+     "left_out": []
+    },
+    {
+     "repo": "visionops",
+     "title": "VisionOps – Object Detection on Kubernetes",
+     "from": "main",
+     "why": "Shows 1 skill this job asks for: Python.",
+     "shows": [
+      "Python"
+     ],
+     "bullets": [
+      "Counts people and vehicles with YOLOv8, one autoscaled Kubernetes worker for each camera, with Redis leases and PostgreSQL",
+      "Built and deployed with Jenkins, Docker and Helm, with a Flutter dashboard"
+     ],
+     "left_out": []
+    },
+    {
+     "repo": "vigil",
+     "title": "Vigil – Supply-Chain Attack Detector for npm and PyPI",
+     "from": "main",
+     "why": "Shows 3 skills this job asks for: Python, JavaScript, TypeScript.",
+     "shows": [
+      "Python",
+      "JavaScript",
+      "TypeScript"
+     ],
+     "bullets": [
+      "Reads a package's code and runs it in a gVisor sandbox, behind a FastAPI service and a React front end in TypeScript",
+      "Caught 78.4% of 596 real malicious packages with 2.0% false alarms"
+     ],
+     "left_out": []
+    }
+   ],
+   "dropped": [
+    "Nightjar – eBPF Threat Detection for Linux",
+    "GeoWatch – Satellite Monitoring"
+   ],
+   "skills_first": [
+    "TypeScript",
+    "JavaScript"
+   ],
+   "skills_added": [],
+   "suggested": [
+    {
+     "name": "Claude API",
+     "projects": [
+      "taintwall"
+     ]
+    }
+   ],
+   "pages": 1,
+   "full": 0.95,
+   "checks": [
+    {
+     "ok": true,
+     "text": "1 page"
+    },
+    {
+     "ok": true,
+     "text": "Name and email can be read by a program"
+    },
+    {
+     "ok": true,
+     "text": "Phone number can be read by a program"
+    },
+    {
+     "ok": true,
+     "text": "All project titles can be read by a program"
+    },
+    {
+     "ok": true,
+     "text": "Page numbers are complete"
+    }
+   ],
+   "made_at": "2026-12-25T02:34:56+00:00",
+   "seconds": 3.9,
+   "pinned": [],
+   "there": true
+  },
+  "evidence": {
+   "form_at": 0.464,
+   "url": "https://job-boards.greenhouse.io/unanet/jobs/8236374003",
+   "filled": "filled.png"
+  },
+  "readiness": {
+   "known": true,
+   "ready": true,
+   "waits": [],
+   "count": {
+    "total": 19,
+    "ready": 19,
+    "draft": 0,
+    "consent": 0,
+    "needs": 0
+   },
+   "cv": true
+  },
+  "way": "send",
+  "draftable": 0,
+  "no_ai": ""
+ },
+ "sent_before": [],
+ "also": []
+}

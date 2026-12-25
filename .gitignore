@@ -1,0 +1,12 @@
+# Your details, CVs, answers, browser logins and applications live here. Never commit it.
+/data/
+data-folder.txt
+
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.tests/
+build/
+dist/

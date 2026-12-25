@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" role="img" aria-label="How Shikra works: postings, your GitHub and your CVs go in; it searches, scores, picks projects, writes the CV and answers; you look it over; it fills the company's form. You use it by web, Windows, phone or an AI assistant.">
+<style>
+  .bg { fill: #f3f9ff } .card { fill: #fff; stroke: #c3dcfb } .step { fill: #fff; stroke: #a3c9f8 } .frame { fill: #dcecff; stroke: #c3dcfb } .maybe { fill: none; stroke: #4c6696; stroke-dasharray: 5 4 }
+  .you { fill: #ff8a1f } text { font-family: "Segoe UI", system-ui, -apple-system, "Noto Sans", Helvetica, Arial, sans-serif }
+  .t { font-size: 15px; font-weight: 600; fill: #12285c } .s { font-size: 12.5px; fill: #3f5b94 } .h { font-size: 12px; font-weight: 600; letter-spacing: .06em; fill: #1259d8 }
+  .a { fill: none; stroke: #e55f00; stroke-width: 1.8 } .dash { stroke-dasharray: 4 4 } marker path { fill: #e55f00 }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0f2252 } .card, .step { fill: #17306e; stroke: #3f6bc6 } .frame { fill: #1b3f94; stroke: #3358a5 } .maybe { stroke: #adc5f0 } .you { fill: #ff9d3f; stroke: none }
+    .t { fill: #f2f7ff } .s { fill: #c3d6f9 } .h { fill: #a6d0ff } .a { stroke: #ff9d3f } marker path { fill: #ff9d3f }
+  }
+  .on { fill: #0f2352 }
+</style>
+<defs><marker id="e" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8z"/></marker><marker id="s" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M8 0 0 4 8 8z"/></marker></defs>
+<rect class="bg" width="1000" height="640" rx="16"/>
+<text class="h" x="20" y="40">WHAT GOES IN</text>
+<rect class="card" x="20" y="58" width="200" height="78" rx="9"/>
+<text class="t" x="33" y="82">Live job index</text>
+<text class="s" x="33" y="101">AIHawk&#x27;s public list of</text>
+<text class="s" x="33" y="117">postings, read from afar</text>
+<path class="a" d="M220 97H252" marker-end="url(#e)"/>
+<rect class="card" x="20" y="176" width="200" height="78" rx="9"/>
+<text class="t" x="33" y="200">Company job boards</text>
+<text class="s" x="33" y="219">112 employers&#x27; own pages</text>
+<text class="s" x="33" y="235">and 5 remote-job boards</text>
+<path class="a" d="M220 215H252" marker-end="url(#e)"/>
+<rect class="card" x="20" y="294" width="200" height="78" rx="9"/>
+<text class="t" x="33" y="318">Your GitHub</text>
+<text class="s" x="33" y="337">READMEs, code, languages,</text>
+<text class="s" x="33" y="353">commits</text>
+<path class="a" d="M220 333H252" marker-end="url(#e)"/>
+<rect class="card" x="20" y="412" width="200" height="78" rx="9"/>
+<text class="t" x="33" y="436">You</text>
+<text class="s" x="33" y="455">your CVs in LaTeX, your</text>
+<text class="s" x="33" y="471">details, your past answers</text>
+<path class="a" d="M220 451H252" marker-end="url(#e)"/>
+<rect class="frame" x="260" y="58" width="480" height="452" rx="14"/>
+<text class="h" x="260" y="40">SHIKRA, ON YOUR COMPUTER</text>
+<rect class="step" x="276" y="78" width="134" height="82" rx="9"/>
+<text class="t" x="289" y="102">Search</text>
+<text class="s" x="289" y="121">reads each new</text>
+<text class="s" x="289" y="137">posting in full</text>
+<path class="a" d="M412 119.0H429" marker-end="url(#e)"/>
+<rect class="step" x="433" y="78" width="134" height="82" rx="9"/>
+<text class="t" x="446" y="102">Sort out</text>
+<text class="s" x="446" y="121">scams, closed, too</text>
+<text class="s" x="446" y="137">senior, too far</text>
+<path class="a" d="M569 119.0H586" marker-end="url(#e)"/>
+<rect class="step" x="590" y="78" width="134" height="82" rx="9"/>
+<text class="t" x="603" y="102">Score</text>
+<text class="s" x="603" y="121">what you can show</text>
+<text class="s" x="603" y="137">for what is asked</text>
+<path class="a" d="M657.0 161V190H343.0V215" marker-end="url(#e)"/>
+<rect class="step" x="276" y="220" width="134" height="82" rx="9"/>
+<text class="t" x="289" y="244">Pick projects</text>
+<text class="s" x="289" y="263">the best of your</text>
+<text class="s" x="289" y="279">repos for this job</text>
+<path class="a" d="M412 261.0H429" marker-end="url(#e)"/>
+<rect class="step" x="433" y="220" width="134" height="82" rx="9"/>
+<text class="t" x="446" y="244">Write the CV</text>
+<text class="s" x="446" y="263">each line checked</text>
+<text class="s" x="446" y="279">with its source</text>
+<path class="a" d="M569 261.0H586" marker-end="url(#e)"/>
+<rect class="step" x="590" y="220" width="134" height="82" rx="9"/>
+<text class="t" x="603" y="244">Answer</text>
+<text class="s" x="603" y="263">facts, your saved</text>
+<text class="s" x="603" y="279">answers, or a gap</text>
+<path class="a" d="M657.0 303V332H343.0V357" marker-end="url(#e)"/>
+<rect class="you" x="276" y="362" width="134" height="82" rx="9"/>
+<text class="t on" x="289" y="386">You look it over</text>
+<text class="s on" x="289" y="405">change it, approve</text>
+<text class="s on" x="289" y="421">it or drop it</text>
+<path class="a" d="M412 403.0H429" marker-end="url(#e)"/>
+<rect class="step" x="433" y="362" width="134" height="82" rx="9"/>
+<text class="t" x="446" y="386">Fill the form</text>
+<text class="s" x="446" y="405">on the company&#x27;s</text>
+<text class="s" x="446" y="421">page, in Chrome</text>
+<path class="a" d="M569 403.0H586" marker-end="url(#e)"/>
+<rect class="step" x="590" y="362" width="134" height="82" rx="9"/>
+<text class="t" x="603" y="386">Submit</text>
+<text class="s" x="603" y="405">by you, or after</text>
+<text class="s" x="603" y="421">your yes</text>
+<text class="s" x="276" y="478">What the site answered is kept, with a picture, as proof.</text>
+<rect class="card" x="260" y="540" width="480" height="62" rx="9"/>
+<text class="t" x="273" y="564">One SQLite file on your disk</text>
+<text class="s" x="273" y="583">No account, no cloud. Keys are in the Windows Credential Manager.</text>
+<path class="a" d="M500 512V536" marker-end="url(#e)" marker-start="url(#s)"/>
+<text class="h" x="780" y="40">WAYS TO USE IT</text>
+<rect class="card" x="780" y="58" width="200" height="78" rx="9"/>
+<text class="t" x="793" y="82">Web app</text>
+<text class="s" x="793" y="101">in your browser, open to</text>
+<text class="s" x="793" y="117">this computer only</text>
+<path class="a" d="M748 97H776" marker-end="url(#e)" marker-start="url(#s)"/>
+<rect class="card" x="780" y="176" width="200" height="78" rx="9"/>
+<text class="t" x="793" y="200">Windows app</text>
+<text class="s" x="793" y="219">its own window, and a</text>
+<text class="s" x="793" y="235">place in the tray</text>
+<path class="a" d="M748 215H776" marker-end="url(#e)" marker-start="url(#s)"/>
+<rect class="card" x="780" y="294" width="200" height="78" rx="9"/>
+<text class="t" x="793" y="318">Phone app</text>
+<text class="s" x="793" y="337">paired by a QR code,</text>
+<text class="s" x="793" y="353">encrypted, same Wi-Fi</text>
+<path class="a" d="M748 333H776" marker-end="url(#e)" marker-start="url(#s)"/>
+<rect class="card" x="780" y="412" width="200" height="78" rx="9"/>
+<text class="t" x="793" y="436">AI assistants</text>
+<text class="s" x="793" y="455">over MCP: they look and</text>
+<text class="s" x="793" y="471">prepare, never send</text>
+<path class="a" d="M748 451H776" marker-end="url(#e)" marker-start="url(#s)"/>
+<rect class="maybe" x="780" y="540" width="200" height="62" rx="9"/>
+<text class="t" x="793" y="564">Claude (off by default)</text>
+<text class="s" x="793" y="583">drafts for you to read</text>
+<path class="a dash" d="M745 500 772 536" marker-end="url(#e)" marker-start="url(#s)"/>
+</svg>

@@ -1,0 +1,70 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tikz}
+\usepackage{graphicx}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\footnotesize Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\addtolength{\oddsidemargin}{-0.5in}\addtolength{\textwidth}{1in}\addtolength{\topmargin}{-.6in}\addtolength{\textheight}{1.3in}
+\setlength{\tabcolsep}{0in}\raggedright
+\titleformat{\section}{\large\scshape\raggedright}{}{0em}{}[\titlerule]
+\newcommand{\resumeItem}[1]{\item\small{#1}}
+\newcommand{\resumeSubheading}[4]{\item\begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}\textbf{#1} & #2 \\ \textit{\small#3} & \textit{\small #4} \\\end{tabular*}}
+\newcommand{\resumeProjectHeading}[2]{\item\begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}\small#1 & #2 \\\end{tabular*}}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=north east,xshift=-1cm,yshift=-1cm] at (current page.north east) {\includegraphics[width=1.6cm]{photo.png}};
+\end{tikzpicture}
+\begin{center}
+  \textbf{\Huge \scshape Asha Testwala} \\ \vspace{2pt}
+  \small +91 90000 00000 $|$ \href{mailto:asha@example.com}{asha@example.com} $|$ \href{https://linkedin.com/in/example}{linkedin.com/in/example} $|$ \href{https://github.com/example}{github.com/example}
+\end{center}
+\begin{center}\small Security-minded student looking for a SOC or detection role\end{center}
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading{Example University}{Bengaluru, India}{Bachelor of Technology in Computer Science Engineering}{Aug 2023 -- May 2027}
+\resumeSubHeadingListEnd
+\section{Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading{Security Intern}{Jun 2025 -- Jul 2025}{Example Telecom}{New Delhi, India}
+  \resumeItemListStart
+    \resumeItem{Studied firewall rules across \textbf{12} sites and wrote up what to change}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+\section{Projects}
+\resumeSubHeadingListStart
+  \resumeProjectHeading{\textbf{Portwatch -- Network Scanner Detector}}{\href{https://github.com/example/portwatch}{GitHub}}
+  \resumeItemListStart
+    \resumeItem{Detects port scans from \textbf{NetFlow} records within \textbf{30 seconds} using a \textbf{Go} service and \textbf{threat detection} rules}
+    \resumeItem{Checked it on \textbf{4} public captures and measured \textbf{91\%} recall}
+  \resumeItemListEnd
+  \resumeProjectHeading{\textbf{Ledgerly -- Expense Tracker}}{\href{https://github.com/example/ledgerly}{GitHub}}
+  \resumeItemListStart
+    \resumeItem{Built a \textbf{FastAPI} and \textbf{PostgreSQL} service with a \textbf{React} front end for shared expenses}
+    \resumeItem{Cut the monthly report from \textbf{9 s} to \textbf{0.8 s} with one index and a rewritten \textbf{SQL} query}
+    \resumeItem{Packaged it with \textbf{Docker} and tested it with \textbf{PyTest} in \textbf{GitHub Actions}}
+  \resumeItemListEnd
+  \resumeProjectHeading{\textbf{Leafcheck -- Plant Disease Classifier}}{\href{https://github.com/example/leafcheck}{GitHub}}
+  \resumeItemListStart
+    \resumeItem{Trained a \textbf{PyTorch} image classifier on a public data set of leaves}
+    \resumeItem{Served it with \textbf{Flask} and a small web page}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+    \textbf{Security:} SIEM, Threat Detection, Network Security, Wireshark \\[0.05cm]
+    \textbf{Languages:} Python, Go, SQL, Bash \\[0.05cm]
+    \textbf{Frameworks:} React, FastAPI, Flask, PyTorch \\[0.05cm]
+    \textbf{Tools:} Git, Docker, GitHub Actions, PostgreSQL, Linux \\[0.05cm]
+  }}
+\end{itemize}
+\end{document}

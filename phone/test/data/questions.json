@@ -1,0 +1,339 @@
+[
+ {
+  "key": "describe your experience with linux and open source|long|",
+  "label": "Describe your experience with Linux and open source",
+  "kind": "long",
+  "options": [],
+  "state": "needs",
+  "value": "",
+  "source": "What you can show: Linux (in the code of nightjar, mediscan).",
+  "help": "",
+  "own": false,
+  "asked": [
+   {
+    "app": 6,
+    "id": "question_71441337",
+    "job": "3508beba921f29b9",
+    "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+    "company": "Canonical"
+   }
+  ]
+ },
+ {
+  "key": "describe your best personal software project outside of curriculum or work|long|",
+  "label": "Describe your best personal software project, outside of curriculum or work",
+  "kind": "long",
+  "options": [],
+  "state": "needs",
+  "value": "",
+  "source": "Only you know this. The projects chosen for this job may help.",
+  "help": "",
+  "own": false,
+  "asked": [
+   {
+    "app": 6,
+    "id": "question_71441338",
+    "job": "3508beba921f29b9",
+    "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+    "company": "Canonical"
+   }
+  ]
+ },
+ {
+  "key": "describe any significant leadership or organizational team responsibility that you took on during your education|long|",
+  "label": "Describe any significant leadership or organizational / team responsibility that you took on during your education",
+  "kind": "long",
+  "options": [],
+  "state": "needs",
+  "value": "",
+  "source": "Only you know this. The projects chosen for this job may help.",
+  "help": "",
+  "own": false,
+  "asked": [
+   {
+    "app": 6,
+    "id": "question_71441339",
+    "job": "3508beba921f29b9",
+    "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+    "company": "Canonical"
+   }
+  ]
+ },
+ {
+  "key": "which areas of engineering are most interesting to you choose up to three|many|AI/ML/Cloud/Commercial systems/Community/Consulting engineering/Containers/Data science/Databases/Devops/Distributed Systems/Distro/Embedded Linux/Golang/Graphics/Hardware/IoT/Kernel/Kubernetes/Python/Robotics/SAAS/Silicon enablement and drivers/Storage/Ubuntu Core/Ubuntu Desktop/Ubuntu Server/Virtualisation/Web back-end/Web front-end",
+  "label": "Which areas of engineering are most interesting to you? (Choose up to three)",
+  "kind": "many",
+  "options": [
+   "Ubuntu Desktop",
+   "Ubuntu Server",
+   "Ubuntu Core",
+   "Community",
+   "Embedded Linux",
+   "Commercial systems",
+   "Data science",
+   "AI/ML",
+   "Cloud",
+   "Containers",
+   "Distributed Systems",
+   "Virtualisation",
+   "Storage",
+   "Kubernetes",
+   "IoT",
+   "Robotics",
+   "Python",
+   "Golang",
+   "Kernel",
+   "Silicon enablement and drivers",
+   "Distro",
+   "Graphics",
+   "Consulting engineering",
+   "Hardware",
+   "SAAS",
+   "Devops",
+   "Web front-end",
+   "Web back-end",
+   "Databases"
+  ],
+  "state": "needs",
+  "value": "",
+  "source": "Only you know this. The projects chosen for this job may help.",
+  "help": "",
+  "own": false,
+  "asked": [
+   {
+    "app": 6,
+    "id": "question_71441340[]",
+    "job": "3508beba921f29b9",
+    "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+    "company": "Canonical"
+   }
+  ]
+ },
+ {
+  "key": "how did you perform in mathematics at high school|choice|Cannot recall/Not a strength/Top 0.01% in the region/Top 0.1% in the region/Top 1% in the region/Top 10% at school/Top 20% at school/Top 5% at school/Top 50% at school",
+  "label": "How did you perform in mathematics at high school?",
+  "kind": "choice",
+  "options": [
+   "Cannot recall",
+   "Not a strength",
+   "Top 50% at school",
+   "Top 20% at school",
+   "Top 10% at school",
+   "Top 5% at school",
+   "Top 1% in the region",
+   "Top 0.1% in the region",
+   "Top 0.01% in the region"
+  ],
+  "state": "needs",
+  "value": "",
+  "source": "Only you know this. The projects chosen for this job may help.",
+  "help": "",
+  "own": false,
+  "asked": [
+   {
+    "app": 6,
+    "id": "question_71441342",
+    "job": "3508beba921f29b9",
+    "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+    "company": "Canonical"
+   }
+  ]
+ },
+ {
+  "key": "how did you perform in your native language at high school|choice|Cannot recall/Not a strength/Top 0.01% in the region/Top 0.1% in the region/Top 1% in the region/Top 10% at school/Top 20% at school/Top 5% at school/Top 50% at school",
+  "label": "How did you perform in your native language at high school?",
+  "kind": "choice",
+  "options": [
+   "Cannot recall",
+   "Not a strength",
+   "Top 50% at school",
+   "Top 20% at school",
+   "Top 10% at school",
+   "Top 5% at school",
+   "Top 1% in the region",
+   "Top 0.1% in the region",
+   "Top 0.01% in the region"
+  ],
+  "state": "needs",
+  "value": "",
+  "source": "Only you know this. The projects chosen for this job may help.",
+  "help": "",
+  "own": false,
+  "asked": [
+   {
+    "app": 6,
+    "id": "question_71441343",
+    "job": "3508beba921f29b9",
+    "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+    "company": "Canonical"
+   }
+  ]
+ },
+ {
+  "key": "please share your rationale or evidence for the high school performance selections above make reference to provincial state or nation wide scoring systems rankings or recognition awards or to competitive or selective college entrance results such as sat or act scores jamb matriculation results ib re|long|",
+  "label": "Please share your rationale or evidence for the high school performance selections above. Make reference to provincial, state or nation-wide scoring systems, rankings, or recognition awards, or to competitive or selective college entrance results such as SAT or ACT scores, JAMB, matriculation results, IB results etc. We recognise every system is different but we will ask you to justify your selections above.",
+  "kind": "long",
+  "options": [],
+  "state": "needs",
+  "value": "",
+  "source": "Only you know this. The projects chosen for this job may help.",
+  "help": "",
+  "own": false,
+  "asked": [
+   {
+    "app": 6,
+    "id": "question_71441344",
+    "job": "3508beba921f29b9",
+    "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+    "company": "Canonical"
+   }
+  ]
+ },
+ {
+  "key": "what was your bachelor s university degree result or expected result if you have not yet graduated please include the grading system to help us understand your result e g 85 out of 100 2 1 grading system first class 2 1 2 2 third class or gpa score of 3 8 4 0 predicted we have hired outstanding indi|long|",
+  "label": "What was your bachelor's university degree result, or expected result if you have not yet graduated? Please include the grading system to help us understand your result e.g. ‘85 out of 100’, ‘2:1 (Grading system: first class, 2:1, 2:2, third class)’ or ‘GPA score of 3.8/4.0 (predicted)’. We have hired outstanding individuals who did not attend or complete university. If this describes you, please continue with your application and enter ‘no degree’.",
+  "kind": "long",
+  "options": [],
+  "state": "needs",
+  "value": "",
+  "source": "Only you know this. The projects chosen for this job may help.",
+  "help": "Universities around the world score degrees in different ways. Please indicate your result, or expected result if you are close to graduation, along with information about the grading system.",
+  "own": false,
+  "asked": [
+   {
+    "app": 6,
+    "id": "question_71441345",
+    "job": "3508beba921f29b9",
+    "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+    "company": "Canonical"
+   }
+  ]
+ },
+ {
+  "key": "which programming languages do you feel most confident using choose up to three|many|Bash/C/C++/Golang/Java/JavaScript/Python/Rust",
+  "label": "Which programming languages do you feel most confident using (Choose up to three)?",
+  "kind": "many",
+  "options": [
+   "Python",
+   "JavaScript",
+   "Golang",
+   "C",
+   "C++",
+   "Rust",
+   "Java",
+   "Bash"
+  ],
+  "state": "draft",
+  "value": [
+   "Python",
+   "JavaScript",
+   "Java",
+   "C",
+   "C++",
+   "Bash"
+  ],
+  "source": "the languages in your projects, most used first",
+  "help": "",
+  "own": false,
+  "asked": [
+   {
+    "app": 6,
+    "id": "question_71441341[]",
+    "job": "3508beba921f29b9",
+    "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+    "company": "Canonical"
+   }
+  ]
+ },
+ {
+  "key": "we require all colleagues to meet in person 2 4 times a year at internal company events lasting between 1 2 weeks we try to pick new and interesting locations that will likely require international travel and entry requirement visas and vaccinations are you willing and able to commit to this|yesno|No/Yes",
+  "label": "We require all colleagues to meet in person 2-4 times a year, at internal company events lasting between 1-2 weeks. We try to pick new and interesting locations that will likely require international travel and entry requirement visas and vaccinations. Are you willing and able to commit to this?",
+  "kind": "yesno",
+  "options": [
+   "Yes",
+   "No"
+  ],
+  "state": "draft",
+  "value": "Yes",
+  "source": "This is not a usual wording (commit), so read it. Your profile.",
+  "help": "Please note that if you require any accommodation for travel that relates to a physical disability, do let us know during your hiring process and we will be happy to discuss your requirements further.",
+  "own": false,
+  "asked": [
+   {
+    "app": 6,
+    "id": "question_71441349",
+    "job": "3508beba921f29b9",
+    "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+    "company": "Canonical"
+   }
+  ]
+ },
+ {
+  "key": "during this application process i agree to use only my own words i understand that plagiarism the use of ai or other generated content will disqualify my application|yesno|No/Yes|canonical",
+  "label": "During this application process I agree to use only my own words. I understand that plagiarism, the use of AI or other generated content will disqualify my application.",
+  "kind": "yesno",
+  "options": [
+   "Yes",
+   "No"
+  ],
+  "state": "consent",
+  "value": "",
+  "source": "Only you can agree to this.",
+  "help": "",
+  "own": true,
+  "asked": [
+   {
+    "app": 6,
+    "id": "question_71441335",
+    "job": "3508beba921f29b9",
+    "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+    "company": "Canonical"
+   }
+  ]
+ },
+ {
+  "key": "please confirm that your first university degree bachelor or undergrad completed or is expected to complete in 2026 or 2027|yesno|No/Yes|canonical",
+  "label": "Please confirm that your first university degree (bachelor or undergrad) completed, or is expected to complete, in 2026 or 2027.",
+  "kind": "yesno",
+  "options": [
+   "Yes",
+   "No"
+  ],
+  "state": "consent",
+  "value": "",
+  "source": "Only you can agree to this.",
+  "help": "This fast-track process is only for graduates who completed their first degree in 2026 or 2027.",
+  "own": true,
+  "asked": [
+   {
+    "app": 6,
+    "id": "question_71441336",
+    "job": "3508beba921f29b9",
+    "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+    "company": "Canonical"
+   }
+  ]
+ },
+ {
+  "key": "please confirm that you have read and agree to {company} recruitment privacy notice and privacy policy|choice|Acknowledge/Confirm|canonical",
+  "label": "Please confirm that you have read and agree to Canonical's Recruitment Privacy Notice and Privacy Policy.",
+  "kind": "choice",
+  "options": [
+   "Acknowledge/Confirm"
+  ],
+  "state": "consent",
+  "value": "",
+  "source": "Only you can agree to this.",
+  "help": "Recruitment Privacy Notice Privacy Policy",
+  "own": true,
+  "asked": [
+   {
+    "app": 6,
+    "id": "question_71441350",
+    "job": "3508beba921f29b9",
+    "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+    "company": "Canonical"
+   }
+  ]
+ }
+]

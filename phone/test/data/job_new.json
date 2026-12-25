@@ -1,0 +1,88 @@
+{
+ "id": "123d7c8268f06207",
+ "url": "https://careers.opentext.com/us/en/job/54687",
+ "site": "other",
+ "source": "Index",
+ "company": "OpenText",
+ "title": "Associate Cloud Applications Consultant",
+ "location": "Hyderabad, Telangana, IND",
+ "region": "India",
+ "roles": [
+  "DevOps / Cloud"
+ ],
+ "level": "Fresher",
+ "min_years": 0,
+ "posted_at": "2026-12-24T05:16:21+00:00",
+ "first_seen": "2026-12-25T01:16:58+00:00",
+ "description": "OPENTEXT - THE INFORMATION COMPANY OpenText is a global leader in information management, where innovation, creativity, and collaboration are the key components of our corporate culture. As a member of our team, you will have the opportunity to partner with the most highly regarded companies in the world, tackle complex issues, and contribute to projects that shape the future of digital transformation. AI-First. Future-Driven. Human-Centered. At OpenText, AI is at the heart of everything we do—p",
+ "read_state": "read",
+ "read_at": "2026-12-25T01:17:52+00:00",
+ "score": 88,
+ "verdict": "strong",
+ "fit": {
+  "points": {
+   "skills": 33.9,
+   "level": 19.0,
+   "role": 20.0,
+   "place": 10.0,
+   "fresh": 5.0
+  },
+  "have": [
+   {
+    "name": "Python",
+    "weight": 0.632,
+    "where": "in the code of mediscan, nightjar"
+   },
+   {
+    "name": "SQL",
+    "weight": 0.632,
+    "where": "in the code of mediscan, canopysense"
+   },
+   {
+    "name": "Java",
+    "weight": 0.632,
+    "where": "in the code of geowatch"
+   },
+   {
+    "name": "Data Visualization",
+    "weight": 0.193,
+    "where": "in the code of veilsight, ANN-Streamflow-Forecasting-"
+   },
+   {
+    "name": "Data Structures & Algorithms",
+    "weight": 0.193,
+    "where": "named by pqc-migrate"
+   }
+  ],
+  "near": [],
+  "missing": [
+   {
+    "name": "Excel",
+    "weight": 0.193,
+    "must": false
+   }
+  ],
+  "gates": [],
+  "warnings": [
+   {
+    "kind": "student",
+    "text": "It looks full-time and you graduate in about 5 months. Say so when you apply.",
+    "quote": ""
+   }
+  ],
+  "reasons": [
+   "You have 5 of the 6 skills it names: Python, SQL, Java, Data Visualization, Data Structures & Algorithms.",
+   "It is for people starting out."
+  ],
+  "level_quote": "What you need to succeed 0–2 years of experience in eDiscovery processing and/or production operations.",
+  "batch": []
+ },
+ "status": "new",
+ "notes": "",
+ "way": "fill",
+ "asks": null,
+ "app": null,
+ "practice": null,
+ "sent_before": [],
+ "also": []
+}
