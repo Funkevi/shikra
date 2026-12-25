@@ -12,10 +12,10 @@
 ![ai key](https://img.shields.io/badge/AI%20key-not%20needed-ff8a1f)
 [![license](https://img.shields.io/badge/license-MIT-3f5b94)](LICENSE)
 
-<a href="docs/shikra-demo.mp4"><img src="docs/img/demo.gif" width="900" alt="Shikra scoring a job, choosing GitHub projects for the CV, answering the form's questions and filling in a real application form without sending it" /></a>
+<img src="docs/img/demo.gif" width="900" alt="Shikra scoring a job, choosing GitHub projects for the CV, answering the form's questions and filling in a real application form without sending it" />
 
 <sub>Real postings, real application forms and real GitHub projects. The applicant, Asha Testwala, is made up, and nothing was sent.
-<a href="docs/shikra-demo.mp4">Watch the whole video.</a></sub>
+<a href="https://github.com/Funkevi/shikra/raw/main/docs/shikra-demo.mp4"><b>Download the whole video</b></a> (mp4, 83 seconds, 9 MB, no sound).</sub>
 
 </div>
 
