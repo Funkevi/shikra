@@ -18,7 +18,6 @@ from .conftest import ME  # noqa: E402
 
 engine.ON_CONTEXT = sites.serve
 GREEN = "https://job-boards.greenhouse.test/acme/jobs/"
-ADDED = []
 
 
 @pytest.fixture(scope="module")
@@ -30,9 +29,8 @@ def eng(folder):
     yield made
     made.shut()
     config.write_json(config.SETTINGS_FILE, was)
-    for key in ADDED:  # the pages that are tested after this read every application there is
-        db.execute("DELETE FROM applications WHERE job_id=?", (key,))
-        db.execute("DELETE FROM jobs WHERE id=?", (key,))
+    db.execute("DELETE FROM applications WHERE job_id IN (SELECT id FROM jobs WHERE source='test')")  # they hold only what these tests needed
+    db.execute("DELETE FROM jobs WHERE source='test'")
 
 
 @pytest.fixture(autouse=True)
@@ -44,7 +42,6 @@ def clean(folder):
 def add(url, site, answers=(), form=(), title="Software Engineer", company="Acme", cv=True):
     """A job with an application that is ready but for what the test wants."""
     key = f"t{time.time_ns()}"
-    ADDED.append(key)
     db.insert("jobs", {"id": key, "url": url, "site": site, "source": "test", "title": title, "company": company, "location": "Bengaluru, India", "region": "India", "first_seen": now_iso(), "last_seen": now_iso(), "read_state": "read", "form": list(form), "form_at": now_iso()})
     file = config.DATA / "Asha_Testwala_Resume.pdf"
     file.write_bytes(b"%PDF-1.4 a CV for tests")
@@ -168,7 +165,7 @@ def test_a_site_that_never_says_so(eng, impatient, monkeypatch):
 
 def test_from_the_press_on_it_may_have_gone(eng, monkeypatch):
     """It is written down before the press, so that Shikra may even be closed while the site takes its time."""
-    seen, wait = [], run.Application.wait_for_word
+    seen, wait, before = [], run.Application.wait_for_word, api._applications()["unconfirmed"]
 
     def look(self):
         seen.append((db.one("SELECT state FROM applications WHERE id=?", (self.id,))["state"], next(a["state"] for a, _ in api._latest() if a["id"] == self.id), api._applications()["unconfirmed"]))
@@ -180,7 +177,7 @@ def test_from_the_press_on_it_may_have_gone(eng, monkeypatch):
         app_id = add(url, "personio")
         eng.ask(app_id, "send")
         assert finish(eng, app_id)["state"] == "submitted"
-    assert seen == [("unconfirmed", "sending", 0)]  # the pages do not raise the alarm while it is on its way
+    assert seen == [("unconfirmed", "sending", before)]  # the pages do not raise the alarm while it is on its way
 
 
 def test_your_word_counts_more_than_a_closed_window(eng, monkeypatch):

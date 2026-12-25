@@ -22,6 +22,8 @@ def panel(folder):
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
     was, config.PORT = config.PORT, port
+    db.execute("DELETE FROM applications")  # the pages show all there is, and other tests leave some behind
+    db.execute("DELETE FROM jobs")
     config.write_json(config.PROFILE_FILE, ME)
     settings = config.read_json(config.SETTINGS_FILE, {})
     form = [{"id": "why", "label": "Why do you want to work here?", "kind": "long", "required": True}]

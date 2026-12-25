@@ -122,7 +122,7 @@ def main() -> None:
     print(f"\n{len(opened)} of {len(done)} postings opened a form. {total['in']} of {total['had']} answers went in. {total['yours']} of {total['required']} required questions wait for the applicant.")
     if said.out:
         said.out.parent.mkdir(parents=True, exist_ok=True)
-        said.out.write_text(json.dumps({"date": time.strftime("%Y-%m-%d"), "postings": len(done), "forms": len(opened), **total, "runs": [{k: v for k, v in r.items() if k != "url"} for r in sorted(done, key=lambda r: r["site"])]}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        said.out.write_text(json.dumps({"date": time.strftime("%Y-%m-%d"), "postings": len(done), "forms": len(opened), **total, "runs": [{k: v for k, v in r.items() if k != "url"} for r in sorted(done, key=lambda r: r["site"])]}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

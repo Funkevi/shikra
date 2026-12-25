@@ -19,7 +19,7 @@
    "required_in": 3,
    "yours": 1,
    "missed": [],
-   "seconds": 15.8
+   "seconds": 18.4
   },
   {
    "site": "ashby",
@@ -31,7 +31,7 @@
    "required_in": 6,
    "yours": 1,
    "missed": [],
-   "seconds": 19.2
+   "seconds": 16.3
   },
   {
    "site": "ashby",
@@ -43,7 +43,7 @@
    "required_in": 9,
    "yours": 4,
    "missed": [],
-   "seconds": 16.2
+   "seconds": 16.1
   },
   {
    "site": "ashby",
@@ -55,7 +55,7 @@
    "required_in": 6,
    "yours": 0,
    "missed": [],
-   "seconds": 14.2
+   "seconds": 13.2
   },
   {
    "site": "ashby",
@@ -67,7 +67,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 17.7
+   "seconds": 14.2
   },
   {
    "site": "ashby",
@@ -91,7 +91,7 @@
    "required_in": 7,
    "yours": 2,
    "missed": [],
-   "seconds": 18.7
+   "seconds": 18.0
   },
   {
    "site": "ashby",
@@ -103,7 +103,7 @@
    "required_in": 11,
    "yours": 3,
    "missed": [],
-   "seconds": 21.0
+   "seconds": 20.5
   },
   {
    "site": "ashby",
@@ -115,7 +115,7 @@
    "required_in": 7,
    "yours": 4,
    "missed": [],
-   "seconds": 19.0
+   "seconds": 14.5
   },
   {
    "site": "ashby",
@@ -127,7 +127,7 @@
    "required_in": 12,
    "yours": 2,
    "missed": [],
-   "seconds": 20.0
+   "seconds": 16.7
   },
   {
    "site": "ashby",
@@ -139,7 +139,7 @@
    "required_in": 6,
    "yours": 1,
    "missed": [],
-   "seconds": 16.5
+   "seconds": 14.7
   },
   {
    "site": "ashby",
@@ -151,7 +151,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 20.3
+   "seconds": 13.4
   },
   {
    "site": "ashby",
@@ -163,7 +163,7 @@
    "required_in": 7,
    "yours": 3,
    "missed": [],
-   "seconds": 21.5
+   "seconds": 19.9
   },
   {
    "site": "bamboohr",
@@ -175,7 +175,7 @@
    "required_in": 9,
    "yours": 0,
    "missed": [],
-   "seconds": 26.6
+   "seconds": 24.2
   },
   {
    "site": "bamboohr",
@@ -187,7 +187,7 @@
    "required_in": 10,
    "yours": 3,
    "missed": [],
-   "seconds": 23.7
+   "seconds": 23.1
   },
   {
    "site": "bamboohr",
@@ -199,7 +199,7 @@
    "required_in": 6,
    "yours": 0,
    "missed": [],
-   "seconds": 26.8
+   "seconds": 25.8
   },
   {
    "site": "bamboohr",
@@ -211,7 +211,7 @@
    "required_in": 5,
    "yours": 0,
    "missed": [],
-   "seconds": 25.7
+   "seconds": 26.0
   },
   {
    "site": "bamboohr",
@@ -223,7 +223,7 @@
    "required_in": 10,
    "yours": 3,
    "missed": [],
-   "seconds": 22.3
+   "seconds": 22.6
   },
   {
    "site": "bamboohr",
@@ -235,7 +235,7 @@
    "required_in": 8,
    "yours": 6,
    "missed": [],
-   "seconds": 24.8
+   "seconds": 21.4
   },
   {
    "site": "bamboohr",
@@ -247,7 +247,7 @@
    "required_in": 9,
    "yours": 0,
    "missed": [],
-   "seconds": 29.4
+   "seconds": 28.8
   },
   {
    "site": "bamboohr",
@@ -259,7 +259,7 @@
    "required_in": 10,
    "yours": 2,
    "missed": [],
-   "seconds": 21.7
+   "seconds": 22.2
   },
   {
    "site": "bamboohr",
@@ -271,7 +271,7 @@
    "required_in": 9,
    "yours": 0,
    "missed": [],
-   "seconds": 28.7
+   "seconds": 27.1
   },
   {
    "site": "bamboohr",
@@ -283,7 +283,7 @@
    "required_in": 13,
    "yours": 4,
    "missed": [],
-   "seconds": 30.1
+   "seconds": 27.1
   },
   {
    "site": "breezy",
@@ -307,7 +307,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 16.0
+   "seconds": 15.8
   },
   {
    "site": "eightfold",
@@ -319,7 +319,7 @@
    "required_in": 0,
    "yours": 0,
    "missed": [],
-   "seconds": 23.8
+   "seconds": 23.5
   },
   {
    "site": "eightfold",
@@ -331,7 +331,7 @@
    "required_in": 0,
    "yours": 0,
    "missed": [],
-   "seconds": 24.6
+   "seconds": 23.4
   },
   {
    "site": "eightfold",
@@ -343,7 +343,7 @@
    "required_in": 0,
    "yours": 0,
    "missed": [],
-   "seconds": 20.7
+   "seconds": 21.9
   },
   {
    "site": "eightfold",
@@ -357,7 +357,7 @@
    "missed": [
     "Resume: the page does not show the file"
    ],
-   "seconds": 120.7
+   "seconds": 121.6
   },
   {
    "site": "freshteam",
@@ -369,7 +369,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 17.6
+   "seconds": 18.4
   },
   {
    "site": "freshteam",
@@ -381,7 +381,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 17.5
+   "seconds": 17.4
   },
   {
    "site": "freshteam",
@@ -393,7 +393,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 17.7
+   "seconds": 17.2
   },
   {
    "site": "freshteam",
@@ -405,7 +405,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 19.2
+   "seconds": 16.9
   },
   {
    "site": "greenhouse",
@@ -417,7 +417,7 @@
    "required_in": 8,
    "yours": 2,
    "missed": [],
-   "seconds": 22.0
+   "seconds": 21.2
   },
   {
    "site": "greenhouse",
@@ -429,7 +429,7 @@
    "required_in": 9,
    "yours": 0,
    "missed": [],
-   "seconds": 21.4
+   "seconds": 21.1
   },
   {
    "site": "greenhouse",
@@ -441,7 +441,7 @@
    "required_in": 12,
    "yours": 1,
    "missed": [],
-   "seconds": 28.9
+   "seconds": 27.9
   },
   {
    "site": "greenhouse",
@@ -465,7 +465,7 @@
    "required_in": 9,
    "yours": 10,
    "missed": [],
-   "seconds": 25.5
+   "seconds": 26.2
   },
   {
    "site": "greenhouse",
@@ -489,7 +489,7 @@
    "required_in": 11,
    "yours": 7,
    "missed": [],
-   "seconds": 15.9
+   "seconds": 14.9
   },
   {
    "site": "greenhouse",
@@ -501,7 +501,7 @@
    "required_in": 8,
    "yours": 4,
    "missed": [],
-   "seconds": 43.6
+   "seconds": 43.9
   },
   {
    "site": "greenhouse",
@@ -513,7 +513,7 @@
    "required_in": 0,
    "yours": 0,
    "missed": [],
-   "seconds": 28.6
+   "seconds": 27.7
   },
   {
    "site": "greenhouse",
@@ -525,7 +525,7 @@
    "required_in": 0,
    "yours": 0,
    "missed": [],
-   "seconds": 13.0
+   "seconds": 12.2
   },
   {
    "site": "greenhouse",
@@ -537,7 +537,7 @@
    "required_in": 7,
    "yours": 2,
    "missed": [],
-   "seconds": 15.9
+   "seconds": 15.3
   },
   {
    "site": "greenhouse",
@@ -549,7 +549,7 @@
    "required_in": 11,
    "yours": 1,
    "missed": [],
-   "seconds": 28.9
+   "seconds": 28.0
   },
   {
    "site": "jazzhr",
@@ -561,7 +561,7 @@
    "required_in": 5,
    "yours": 0,
    "missed": [],
-   "seconds": 26.2
+   "seconds": 26.6
   },
   {
    "site": "jazzhr",
@@ -573,7 +573,7 @@
    "required_in": 5,
    "yours": 0,
    "missed": [],
-   "seconds": 27.0
+   "seconds": 26.9
   },
   {
    "site": "jazzhr",
@@ -585,7 +585,7 @@
    "required_in": 10,
    "yours": 6,
    "missed": [],
-   "seconds": 28.1
+   "seconds": 27.6
   },
   {
    "site": "jazzhr",
@@ -597,7 +597,7 @@
    "required_in": 7,
    "yours": 4,
    "missed": [],
-   "seconds": 21.1
+   "seconds": 20.5
   },
   {
    "site": "jazzhr",
@@ -609,7 +609,7 @@
    "required_in": 8,
    "yours": 1,
    "missed": [],
-   "seconds": 26.5
+   "seconds": 27.1
   },
   {
    "site": "jazzhr",
@@ -621,7 +621,7 @@
    "required_in": 8,
    "yours": 8,
    "missed": [],
-   "seconds": 21.0
+   "seconds": 19.5
   },
   {
    "site": "jazzhr",
@@ -633,7 +633,7 @@
    "required_in": 9,
    "yours": 4,
    "missed": [],
-   "seconds": 21.4
+   "seconds": 21.6
   },
   {
    "site": "jazzhr",
@@ -645,7 +645,7 @@
    "required_in": 11,
    "yours": 4,
    "missed": [],
-   "seconds": 21.3
+   "seconds": 21.1
   },
   {
    "site": "jazzhr",
@@ -657,7 +657,7 @@
    "required_in": 5,
    "yours": 0,
    "missed": [],
-   "seconds": 22.6
+   "seconds": 21.4
   },
   {
    "site": "jazzhr",
@@ -669,7 +669,7 @@
    "required_in": 9,
    "yours": 0,
    "missed": [],
-   "seconds": 27.8
+   "seconds": 27.3
   },
   {
    "site": "jazzhr",
@@ -681,115 +681,7 @@
    "required_in": 5,
    "yours": 0,
    "missed": [],
-   "seconds": 27.5
-  },
-  {
-   "site": "keka",
-   "outcome": "filled",
-   "boxes": 19,
-   "had": 12,
-   "in": 12,
-   "required": 5,
-   "required_in": 5,
-   "yours": 0,
-   "missed": [],
-   "seconds": 19.3
-  },
-  {
-   "site": "keka",
-   "outcome": "filled",
-   "boxes": 13,
-   "had": 9,
-   "in": 9,
-   "required": 11,
-   "required_in": 8,
-   "yours": 3,
-   "missed": [],
-   "seconds": 18.4
-  },
-  {
-   "site": "keka",
-   "outcome": "filled",
-   "boxes": 22,
-   "had": 15,
-   "in": 15,
-   "required": 13,
-   "required_in": 13,
-   "yours": 0,
-   "missed": [],
-   "seconds": 20.1
-  },
-  {
-   "site": "keka",
-   "outcome": "filled",
-   "boxes": 19,
-   "had": 13,
-   "in": 13,
-   "required": 10,
-   "required_in": 10,
-   "yours": 0,
-   "missed": [],
-   "seconds": 20.5
-  },
-  {
-   "site": "keka",
-   "outcome": "filled",
-   "boxes": 27,
-   "had": 15,
-   "in": 15,
-   "required": 13,
-   "required_in": 12,
-   "yours": 1,
-   "missed": [],
-   "seconds": 21.6
-  },
-  {
-   "site": "keka",
-   "outcome": "filled",
-   "boxes": 16,
-   "had": 11,
-   "in": 11,
-   "required": 4,
-   "required_in": 4,
-   "yours": 0,
-   "missed": [],
-   "seconds": 18.9
-  },
-  {
-   "site": "keka",
-   "outcome": "filled",
-   "boxes": 13,
-   "had": 9,
-   "in": 9,
-   "required": 7,
-   "required_in": 7,
-   "yours": 0,
-   "missed": [],
-   "seconds": 17.8
-  },
-  {
-   "site": "keka",
-   "outcome": "filled",
-   "boxes": 20,
-   "had": 12,
-   "in": 12,
-   "required": 4,
-   "required_in": 4,
-   "yours": 0,
-   "missed": [],
-   "seconds": 19.6
-  },
-  {
-   "site": "keka",
-   "outcome": "filled",
-   "boxes": 21,
-   "had": 12,
-   "in": 12,
-   "required": 7,
-   "required_in": 5,
-   "yours": 2,
-   "missed": [],
-   "seconds": 19.9
+   "seconds": 23.8
   },
   {
    "site": "keka",
@@ -806,14 +698,98 @@
   {
    "site": "keka",
    "outcome": "filled",
-   "boxes": 18,
-   "had": 12,
-   "in": 12,
-   "required": 5,
-   "required_in": 5,
+   "boxes": 13,
+   "had": 9,
+   "in": 9,
+   "required": 11,
+   "required_in": 8,
+   "yours": 3,
+   "missed": [],
+   "seconds": 18.9
+  },
+  {
+   "site": "keka",
+   "outcome": "filled",
+   "boxes": 22,
+   "had": 15,
+   "in": 15,
+   "required": 13,
+   "required_in": 13,
    "yours": 0,
    "missed": [],
-   "seconds": 19.2
+   "seconds": 18.6
+  },
+  {
+   "site": "keka",
+   "outcome": "filled",
+   "boxes": 19,
+   "had": 13,
+   "in": 13,
+   "required": 10,
+   "required_in": 10,
+   "yours": 0,
+   "missed": [],
+   "seconds": 19.5
+  },
+  {
+   "site": "keka",
+   "outcome": "filled",
+   "boxes": 27,
+   "had": 15,
+   "in": 15,
+   "required": 13,
+   "required_in": 12,
+   "yours": 1,
+   "missed": [],
+   "seconds": 19.0
+  },
+  {
+   "site": "keka",
+   "outcome": "filled",
+   "boxes": 16,
+   "had": 11,
+   "in": 11,
+   "required": 4,
+   "required_in": 4,
+   "yours": 0,
+   "missed": [],
+   "seconds": 18.6
+  },
+  {
+   "site": "keka",
+   "outcome": "filled",
+   "boxes": 13,
+   "had": 9,
+   "in": 9,
+   "required": 7,
+   "required_in": 7,
+   "yours": 0,
+   "missed": [],
+   "seconds": 18.0
+  },
+  {
+   "site": "keka",
+   "outcome": "filled",
+   "boxes": 20,
+   "had": 12,
+   "in": 12,
+   "required": 4,
+   "required_in": 4,
+   "yours": 0,
+   "missed": [],
+   "seconds": 18.6
+  },
+  {
+   "site": "keka",
+   "outcome": "filled",
+   "boxes": 21,
+   "had": 12,
+   "in": 12,
+   "required": 7,
+   "required_in": 5,
+   "yours": 2,
+   "missed": [],
+   "seconds": 19.0
   },
   {
    "site": "keka",
@@ -825,7 +801,31 @@
    "required_in": 5,
    "yours": 0,
    "missed": [],
-   "seconds": 19.3
+   "seconds": 18.4
+  },
+  {
+   "site": "keka",
+   "outcome": "filled",
+   "boxes": 18,
+   "had": 12,
+   "in": 12,
+   "required": 5,
+   "required_in": 5,
+   "yours": 0,
+   "missed": [],
+   "seconds": 19.7
+  },
+  {
+   "site": "keka",
+   "outcome": "filled",
+   "boxes": 19,
+   "had": 12,
+   "in": 12,
+   "required": 5,
+   "required_in": 5,
+   "yours": 0,
+   "missed": [],
+   "seconds": 18.4
   },
   {
    "site": "lever",
@@ -848,7 +848,7 @@
    "required_in": 10,
    "yours": 10,
    "missed": [],
-   "seconds": 37.8
+   "seconds": 29.7
   },
   {
    "site": "lever",
@@ -860,7 +860,7 @@
    "required_in": 3,
    "yours": 0,
    "missed": [],
-   "seconds": 19.4
+   "seconds": 20.2
   },
   {
    "site": "lever",
@@ -872,7 +872,7 @@
    "required_in": 9,
    "yours": 6,
    "missed": [],
-   "seconds": 21.2
+   "seconds": 24.4
   },
   {
    "site": "lever",
@@ -884,7 +884,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 22.3
+   "seconds": 19.9
   },
   {
    "site": "lever",
@@ -896,7 +896,7 @@
    "required_in": 12,
    "yours": 2,
    "missed": [],
-   "seconds": 21.0
+   "seconds": 24.0
   },
   {
    "site": "lever",
@@ -908,7 +908,7 @@
    "required_in": 11,
    "yours": 6,
    "missed": [],
-   "seconds": 25.0
+   "seconds": 27.1
   },
   {
    "site": "lever",
@@ -920,7 +920,7 @@
    "required_in": 9,
    "yours": 0,
    "missed": [],
-   "seconds": 21.9
+   "seconds": 20.2
   },
   {
    "site": "lever",
@@ -932,7 +932,7 @@
    "required_in": 9,
    "yours": 0,
    "missed": [],
-   "seconds": 33.9
+   "seconds": 21.3
   },
   {
    "site": "lever",
@@ -944,7 +944,7 @@
    "required_in": 3,
    "yours": 0,
    "missed": [],
-   "seconds": 19.9
+   "seconds": 20.1
   },
   {
    "site": "lever",
@@ -956,7 +956,7 @@
    "required_in": 3,
    "yours": 0,
    "missed": [],
-   "seconds": 25.6
+   "seconds": 18.8
   },
   {
    "site": "lever",
@@ -968,7 +968,7 @@
    "required_in": 12,
    "yours": 12,
    "missed": [],
-   "seconds": 40.4
+   "seconds": 31.4
   },
   {
    "site": "manatal",
@@ -980,7 +980,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 19.7
+   "seconds": 19.1
   },
   {
    "site": "manatal",
@@ -992,7 +992,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 18.7
+   "seconds": 19.0
   },
   {
    "site": "manatal",
@@ -1004,7 +1004,7 @@
    "required_in": 8,
    "yours": 12,
    "missed": [],
-   "seconds": 20.4
+   "seconds": 19.4
   },
   {
    "site": "manatal",
@@ -1027,7 +1027,7 @@
    "required_in": 8,
    "yours": 0,
    "missed": [],
-   "seconds": 22.1
+   "seconds": 20.0
   },
   {
    "site": "manatal",
@@ -1039,7 +1039,7 @@
    "required_in": 8,
    "yours": 0,
    "missed": [],
-   "seconds": 21.3
+   "seconds": 19.6
   },
   {
    "site": "manatal",
@@ -1051,7 +1051,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 18.3
+   "seconds": 17.5
   },
   {
    "site": "manatal",
@@ -1063,7 +1063,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 21.1
+   "seconds": 18.4
   },
   {
    "site": "manatal",
@@ -1075,7 +1075,7 @@
    "required_in": 11,
    "yours": 1,
    "missed": [],
-   "seconds": 20.5
+   "seconds": 19.2
   },
   {
    "site": "manatal",
@@ -1087,7 +1087,7 @@
    "required_in": 11,
    "yours": 1,
    "missed": [],
-   "seconds": 21.1
+   "seconds": 19.9
   },
   {
    "site": "manatal",
@@ -1099,7 +1099,7 @@
    "required_in": 5,
    "yours": 0,
    "missed": [],
-   "seconds": 22.8
+   "seconds": 18.5
   },
   {
    "site": "manatal",
@@ -1111,7 +1111,7 @@
    "required_in": 5,
    "yours": 0,
    "missed": [],
-   "seconds": 20.8
+   "seconds": 19.1
   },
   {
    "site": "other",
@@ -1123,7 +1123,7 @@
    "required_in": 11,
    "yours": 1,
    "missed": [],
-   "seconds": 25.9
+   "seconds": 24.5
   },
   {
    "site": "other",
@@ -1135,7 +1135,7 @@
    "required_in": 6,
    "yours": 1,
    "missed": [],
-   "seconds": 30.2
+   "seconds": 29.1
   },
   {
    "site": "other",
@@ -1147,7 +1147,7 @@
    "required_in": 5,
    "yours": 1,
    "missed": [],
-   "seconds": 34.7
+   "seconds": 34.6
   },
   {
    "site": "teamtailor",
@@ -1161,7 +1161,7 @@
    "missed": [
     "Address: its list has no “12 Test Road, Bengaluru”"
    ],
-   "seconds": 35.3
+   "seconds": 34.7
   },
   {
    "site": "trakstar",
@@ -1173,7 +1173,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 22.1
+   "seconds": 20.4
   },
   {
    "site": "trakstar",
@@ -1185,7 +1185,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 20.6
+   "seconds": 20.4
   },
   {
    "site": "trakstar",
@@ -1197,7 +1197,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 23.1
+   "seconds": 20.4
   },
   {
    "site": "trakstar",
@@ -1221,7 +1221,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 20.9
+   "seconds": 20.0
   },
   {
    "site": "trakstar",
@@ -1233,7 +1233,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 22.2
+   "seconds": 20.5
   },
   {
    "site": "trakstar",
@@ -1267,7 +1267,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 21.1
+   "seconds": 19.9
   },
   {
    "site": "trakstar",
@@ -1279,7 +1279,7 @@
    "required_in": 4,
    "yours": 0,
    "missed": [],
-   "seconds": 20.9
+   "seconds": 19.6
   },
   {
    "site": "workable",
@@ -1291,7 +1291,7 @@
    "required_in": 16,
    "yours": 8,
    "missed": [],
-   "seconds": 32.4
+   "seconds": 31.6
   },
   {
    "site": "workable",
@@ -1303,7 +1303,7 @@
    "required_in": 12,
    "yours": 4,
    "missed": [],
-   "seconds": 26.8
+   "seconds": 26.3
   },
   {
    "site": "workable",
@@ -1315,7 +1315,7 @@
    "required_in": 6,
    "yours": 0,
    "missed": [],
-   "seconds": 17.7
+   "seconds": 16.5
   },
   {
    "site": "workable",
@@ -1327,7 +1327,7 @@
    "required_in": 7,
    "yours": 0,
    "missed": [],
-   "seconds": 17.2
+   "seconds": 16.4
   },
   {
    "site": "workable",
@@ -1339,7 +1339,7 @@
    "required_in": 0,
    "yours": 0,
    "missed": [],
-   "seconds": 31.5
+   "seconds": 31.2
   },
   {
    "site": "workable",
@@ -1363,7 +1363,7 @@
    "required_in": 10,
    "yours": 2,
    "missed": [],
-   "seconds": 18.5
+   "seconds": 18.0
   },
   {
    "site": "workable",
@@ -1375,7 +1375,7 @@
    "required_in": 10,
    "yours": 2,
    "missed": [],
-   "seconds": 24.2
+   "seconds": 23.1
   },
   {
    "site": "workable",
@@ -1387,7 +1387,7 @@
    "required_in": 7,
    "yours": 0,
    "missed": [],
-   "seconds": 16.4
+   "seconds": 15.8
   },
   {
    "site": "workable",
@@ -1399,7 +1399,7 @@
    "required_in": 7,
    "yours": 0,
    "missed": [],
-   "seconds": 17.0
+   "seconds": 16.1
   },
   {
    "site": "workable",
@@ -1411,7 +1411,7 @@
    "required_in": 12,
    "yours": 0,
    "missed": [],
-   "seconds": 18.9
+   "seconds": 17.4
   },
   {
    "site": "workable",
@@ -1423,7 +1423,7 @@
    "required_in": 3,
    "yours": 0,
    "missed": [],
-   "seconds": 17.4
+   "seconds": 17.5
   },
   {
    "site": "zoho",
@@ -1457,7 +1457,7 @@
    "required_in": 19,
    "yours": 7,
    "missed": [],
-   "seconds": 36.8
+   "seconds": 37.0
   },
   {
    "site": "zoho",
@@ -1469,7 +1469,7 @@
    "required_in": 8,
    "yours": 1,
    "missed": [],
-   "seconds": 22.8
+   "seconds": 23.3
   },
   {
    "site": "zoho",
@@ -1481,7 +1481,7 @@
    "required_in": 7,
    "yours": 14,
    "missed": [],
-   "seconds": 25.9
+   "seconds": 23.1
   },
   {
    "site": "zoho",
@@ -1493,7 +1493,7 @@
    "required_in": 9,
    "yours": 2,
    "missed": [],
-   "seconds": 26.2
+   "seconds": 25.5
   },
   {
    "site": "zoho",
@@ -1505,7 +1505,7 @@
    "required_in": 11,
    "yours": 2,
    "missed": [],
-   "seconds": 31.0
+   "seconds": 36.6
   },
   {
    "site": "zoho",
@@ -1517,7 +1517,7 @@
    "required_in": 3,
    "yours": 0,
    "missed": [],
-   "seconds": 18.8
+   "seconds": 17.9
   },
   {
    "site": "zoho",
@@ -1529,7 +1529,7 @@
    "required_in": 3,
    "yours": 0,
    "missed": [],
-   "seconds": 17.5
+   "seconds": 17.2
   },
   {
    "site": "zoho",
@@ -1541,7 +1541,7 @@
    "required_in": 10,
    "yours": 2,
    "missed": [],
-   "seconds": 36.4
+   "seconds": 36.0
   },
   {
    "site": "zoho",
@@ -1553,7 +1553,7 @@
    "required_in": 10,
    "yours": 1,
    "missed": [],
-   "seconds": 21.7
+   "seconds": 21.5
   },
   {
    "site": "zoho",
@@ -1565,7 +1565,7 @@
    "required_in": 1,
    "yours": 0,
    "missed": [],
-   "seconds": 33.1
+   "seconds": 40.7
   }
  ]
 }

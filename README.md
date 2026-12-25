@@ -141,10 +141,10 @@ Get `Shikra-0.1.0-windows-x64.zip` from the [latest release](https://github.com/
 
 With Python 3.12 or newer:
 
-```
+```powershell
 git clone https://github.com/Funkevi/shikra
 cd shikra
-start.bat
+.\start.bat
 ```
 
 The first start sets up a Python environment in the folder and takes a few minutes. For the web app in your browser instead of a window, run `.venv\Scripts\shikra`.
@@ -174,7 +174,7 @@ It uses Claude Opus 5.6 (or Sonnet 5.6), billed to your own API account. Opus 5.
 
 ### AI assistants over MCP (optional)
 
-```
+```powershell
 .venv\Scripts\shikra mcp
 ```
 
@@ -216,12 +216,12 @@ Tools: `jobs`, `job`, `prepare_application`, `open_questions`, `leave_draft`. Th
 
 **What is left to you.** Shikra leaves a required question open when no fact of yours answers it. On 60 of the 118 forms there was none, and on 89 at most two.
 
-**Sending.** Never tried on an employer. It was tested on copies of the forms, among them one that refuses the application, one with a CAPTCHA, one that loses the CV and one that never confirms. Shikra calls an application sent only when the page says so in its own words.
+**Sending.** Never tried on an employer. It was tested on copies of the forms, among them one that refuses the application, one with a CAPTCHA, one that loses the CV, one whose server takes its time and one that never confirms. Shikra calls an application sent only when the page says so in its own words. Between the press on Submit and that word it counts as "may have gone through", even if Shikra is closed in that moment, and it is not offered again until you have said what became of it.
 
 **Try it yourself**, with postings from your own search:
 
-```
-python tools/practice.py --unseen 3 --seed 11     # three postings of each hiring system
+```powershell
+.venv\Scripts\python tools/practice.py --unseen 3 --seed 11   # three postings of each hiring system
 ```
 
 ## Rules it keeps
@@ -229,7 +229,7 @@ python tools/practice.py --unseen 3 --seed 11     # three postings of each hirin
 - **It does not invent.** An answer is a fact of yours, a reply you gave before, or a gap you fill. Drafts are marked and need your yes.
 - **It does not claim.** "Sent" needs the employer's own confirmation. Anything else is called unconfirmed.
 - **It does not pretend.** It uses the Chrome you have, solves no CAPTCHA, makes no account and hides nothing about itself. It stops there and hands you the window.
-- **It does not flood.** At most 15 applications a day and 2 to one employer in 90 days, and never the same job twice. You can change the limits.
+- **It does not flood.** At most 15 applications a day and 2 to one employer in 90 days, and never the same job twice: one that may have gone through counts as sent until you say otherwise. You can change the limits.
 - **Personal questions are yours.** Gender, disability, community and the like are answered with "prefer not to say", unless you choose to answer.
 - **Agreements are yours.** Contracts, NDAs, arbitration and declarations wait for you.
 - **Postings are read, never obeyed.** Text that tries to instruct AI tools is shown to you as a warning.
@@ -248,7 +248,7 @@ The web app answers only to this computer and checks a token on every request. T
 - **Sending was tested on copies of the forms, not on employers.** Filling was tested on real ones.
 - Made for India and remote work, for internships and first jobs. Another country can be set, but was not tried.
 - Forms in English. LaTeX CVs in the template named above.
-- Tried on Windows 11 only. Nothing should stop the web app on macOS or Linux, and nobody has tried.
+- Used on Windows 11 only. The tests of the web app and the form filler pass on Linux too. Nobody has tried macOS.
 - The iOS project of the phone app has never been built. The Android app sends no notifications.
 - Workday, Oracle, SuccessFactors, iCIMS and most large employers want an account for every company. Shikra opens the page and waits until you have signed in. What it does behind a Workday sign-in is untested.
 - SmartRecruiters and some others ask every visitor for a proof that a person is there, and a few turn a program's window away altogether. Then the CV and answers are ready for you to use by hand.
@@ -262,18 +262,18 @@ Read the terms of a site before you let a program use it. You are responsible fo
 ```
 shikra/            the program: search, score, projects, CV, answers, form filler, web app
 phone/             the Flutter app
-tests/             364 tests, with copies of the hiring systems' pages
+tests/             375 tests, with copies of the hiring systems' pages
 tools/practice.py  practice runs on real postings, for the numbers above
 tools/demo/        makes the demo with the invented applicant
 tools/desktop/     builds the Windows app
 docs/              pictures, video and measurements
 ```
 
-```
-.venv\Scripts\python -m pip install -e ".[desktop,test]"
-.venv\Scripts\python -m pytest            # no network needed; test_apply.py and test_panel.py drive Chrome
-cd phone && flutter test                  # 24 tests, five of them talk to a real server
-python tools/desktop/build.py --zip       # needs ".[build]" too
+```powershell
+.venv\Scripts\python -m pip install -e ".[desktop,test,build]"
+.venv\Scripts\python -m pytest                       # no network needed; test_apply.py and test_panel.py drive Chrome
+.venv\Scripts\python tools/desktop/build.py --zip    # the Windows app, into dist
+flutter test                                         # in the folder phone: 25 tests, five of them talk to a real server
 ```
 
 ## Credits and license
