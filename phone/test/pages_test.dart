@@ -198,6 +198,27 @@ void main() {
     await end(t);
   });
 
+  testWidgets('one that may have gone through is not offered again', (t) async {
+    await open(t);
+    final ready = Map<String, dynamic>.from(wire.applications.firstWhere((a) => a['ready'] == true && a['way'] == 'send'));
+    wire.applications = [{...ready, 'state': 'unconfirmed', 'why': 'The site never said that it arrived.'}, {...ready, 'id': 901, 'state': 'filled', 'open': false}];
+    await page(t, 'Applications');
+    expect(find.text('May have gone through'), findsOneWidget);
+    expect(find.text('Did you send this one?'), findsOneWidget);
+    expect(find.textContaining('Send '), findsNothing);
+    final job = data('job_ready');
+    wire.job = {...job, 'app': {...job['app'] as Map, 'state': 'unconfirmed', 'why': 'The site never said that it arrived.'}};
+    openJob(t.element(find.byType(Home)), 'x');
+    await settle(t);
+    expect(find.text('Send it'), findsNothing);
+    expect(find.text('Fill it for me'), findsNothing);
+    await t.tap(find.text('It was not sent'));
+    await settle(t);
+    expect(wire.asked.single.$2, endsWith('/mark'));
+    expect(wire.asked.single.$3, {'state': 'prepared'});
+    await end(t);
+  });
+
   testWidgets('a picture opens at the form, and two taps bring it closer', (t) async {
     await open(t, size: const Size(400, 800));
     wire.picture = tall;

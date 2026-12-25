@@ -22,6 +22,7 @@ class Today extends StatelessWidget {
       if (a.n('questions') > 0) (a.n('questions'), a.n('questions') == 1 ? 'Question waits for you' : 'Questions wait for you', 'One answer serves every form that asks.', 'Answer', () => go(2), a.n('ready') == 0),
       if (a.n('fill') > 0) (a.n('fill'), a.n('fill') == 1 ? 'Application is ready to fill' : 'Applications are ready to fill', 'Shikra fills it on your computer, and you press Submit there.', 'Open', () => go(3), false),
       if (a.n('stopped') > 0) (a.n('stopped'), a.n('stopped') == 1 ? 'Application stopped' : 'Applications stopped', 'Each says why.', 'Look', () => go(3), false),
+      if (a.n('shut') > 0) (a.n('shut'), a.n('shut') == 1 ? 'Form was filled, and its window is closed' : 'Forms were filled, and their windows are closed', 'Say whether you sent it, or fill it again.', 'Look', () => go(3), false),
       if (a.n('unconfirmed') > 0) (a.n('unconfirmed'), 'May have gone through', 'The site never said so. Check your email.', 'Look', () => go(3), false),
     ];
     return Load('/jobs?show=fit&size=6', told: true, builder: (context, best, _) {
@@ -73,7 +74,7 @@ class _Count extends StatelessWidget {
   }
 }
 
-const states = {'prepared': (Tone.blue, 'Prepared'), 'filled': (Tone.eye, 'Open on your computer'), 'submitted': (Tone.ok, 'Sent'), 'unconfirmed': (Tone.eye, 'Not confirmed'), 'stopped': (Tone.no, 'Stopped')};
+const states = {'prepared': (Tone.blue, 'Prepared'), 'filled': (Tone.eye, 'Filled'), 'submitted': (Tone.ok, 'Sent'), 'unconfirmed': (Tone.eye, 'Not confirmed'), 'stopped': (Tone.no, 'Stopped')};
 
 /// One job in a list.
 class JobRow extends StatelessWidget {

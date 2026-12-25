@@ -486,10 +486,14 @@ NAMES = """(e, [name, start, end]) => {
   return [whole, rest.filter(x => x.includes(end) || /\\u2026|\\.\\.\\./.test(x)).length]; }"""
 
 
+def _at_once(box: Box, script: str, arg: Any = None) -> Any:
+    """Asks an upload something. `e` is null when the page has just taken it away. Locator.evaluate would wait for it, in vain, and then the whole form would be given up."""
+    return box.at().evaluate_all(f"(all, arg) => ({script})(all[0] || null, arg)", arg)
+
+
 def file_names(box: Box, name: str) -> tuple[bool, int]:
     """Whether the page itself shows this file's name, and how many names it shows that begin alike and are cut short. That a box holds the file says little: many pages upload it with a script, and that can fail."""
-    told = [name, name[:10], Path(name).suffix]
-    whole, cut = box.at().evaluate(NAMES, told) if box.at().count() else box.frame.evaluate(f"told => ({NAMES})(null, told)", told)
+    whole, cut = _at_once(box, NAMES, [name, name[:10], Path(name).suffix])
     return whole, cut
 
 
@@ -509,7 +513,7 @@ def redrawn(box: Box, at: int) -> bool:
 
 def folded(box: Box) -> bool:
     """Whether an upload lies in a part of the page that is not open yet. Only the box itself being out of sight is usual."""
-    return bool(box.at().evaluate("e => !e.parentElement.getClientRects().length"))
+    return bool(_at_once(box, "e => e && e.parentElement && !e.parentElement.getClientRects().length"))
 
 
 def attach_button(box: Box) -> Any:
@@ -519,13 +523,25 @@ def attach_button(box: Box) -> Any:
         const hit = [...p.querySelectorAll('a,button,[role=button],label')].find(x => x.getClientRects().length && getComputedStyle(x).visibility !== 'hidden' && fits.test((x.innerText || '').trim()));
         if (hit || p.tagName === 'FORM') return hit || null; }
       return null; }"""
-    return box.at().evaluate_handle(look, ATTACH).as_element()
+    spot = box.at().element_handles()  # does not wait either
+    return spot[0].evaluate_handle(look, ATTACH).as_element() if spot else None
 
 
 def about(box: Box) -> str:
     """The words round an upload."""
-    climb = "e => { let p = e; for (let i = 0; i < 5 && p.parentElement && (p.innerText || '').trim().length < 25; i++) p = p.parentElement; return (p.innerText || '').replace(/\\s+/g, ' ').slice(0, 600); }"
-    return box.at().evaluate(climb) if box.at().count() else ""
+    return _at_once(box, "e => { if (!e) return ''; let p = e; for (let i = 0; i < 5 && p.parentElement && (p.innerText || '').trim().length < 25; i++) p = p.parentElement; return (p.innerText || '').replace(/\\s+/g, ' ').slice(0, 600); }")
+
+
+def give(box: Box, file: Path) -> bool:
+    """Puts a file into an upload. No means that the page took the upload away in that moment."""
+    _at_once(box, "e => { if (e) e.value = ''; }")  # the same file a second time would not count as a change
+    try:
+        box.at().set_input_files(str(file), timeout=8000)
+    except Error:
+        if box.at().count():
+            raise
+        return False
+    return True
 
 
 ON = "e => e.checked === true || e.getAttribute('aria-checked') === 'true'"

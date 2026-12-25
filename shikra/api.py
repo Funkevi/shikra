@@ -59,16 +59,18 @@ def catch(app) -> None:
 
 
 def _applications() -> dict[str, int]:
-    """How many applications wait for you, are ready, or are out. Counted again only when one changed."""
-    key = db.one("SELECT COUNT(*) AS n, MAX(updated_at) AS at, (SELECT MAX(form_at) FROM jobs) AS asked, (SELECT COUNT(*) FROM jobs WHERE status IN ('applied','interview','offer','rejected')) AS s FROM applications")
+    """How many applications wait for you, are ready, or are out. Counted again only when one changed. `shut` are filled, and their window is closed."""
+    key = _in_window(), db.one("SELECT COUNT(*) AS n, MAX(updated_at) AS at, (SELECT MAX(form_at) FROM jobs) AS asked, (SELECT COUNT(*) FROM jobs WHERE status IN ('applied','interview','offer','rejected')) AS s FROM applications")
     if _tally["key"] != key:
-        out = {"waiting": 0, "ready": 0, "fill": 0, "filled": 0, "stopped": 0, "unconfirmed": 0, "sent": 0, "questions": 0}
+        out = {"waiting": 0, "ready": 0, "fill": 0, "shut": 0, "stopped": 0, "unconfirmed": 0, "sent": 0, "questions": 0}
         for app, job in _latest():
             if app["state"] == "submitted":
                 out["sent"] += 1
-            elif app["state"] != "prepared":
+            elif app["state"] == "filled":
+                out["shut"] += not app["open"]
+            elif app["state"] in ("stopped", "unconfirmed"):
                 out[app["state"]] += 1
-            else:
+            elif app["state"] == "prepared":
                 stands = prepare.readiness(app, job)
                 out["waiting" if stands["waits"] or not stands["cv"] else "ready" if stands["ready"] and way(job["site"]) == "send" else "fill"] += 1
         out["questions"] = len(_questions())
@@ -76,10 +78,22 @@ def _applications() -> dict[str, int]:
     return _tally["value"]
 
 
+def _in_window() -> tuple[int | None, list[int]]:
+    """The application that is being filled or sent right now, and those whose form is open in front of you."""
+    engine = work.loaded()
+    stands = engine.state() if engine else {"now": None, "open": []}
+    return (stands["now"] or {}).get("id"), [o["id"] for o in stands["open"]]
+
+
 def _latest() -> list[tuple[dict[str, Any], dict[str, Any]]]:
     """The newest application of each job, with its job."""
+    live, open_ = _in_window()
     apps = db.query("SELECT * FROM applications WHERE id IN (SELECT MAX(id) FROM applications WHERE state<>'practice' GROUP BY job_id) ORDER BY updated_at DESC")
     jobs = {j["id"]: j for j in db.query(f"SELECT id, title, company, location, region, url, site, score, verdict, status, form, read_state, posted_at FROM jobs WHERE id IN ({','.join('?' * len(apps))})", [a["job_id"] for a in apps])}
+    for a in apps:
+        a["open"] = a["id"] in open_
+        if a["id"] == live and a["state"] == "unconfirmed":
+            a["state"] = "sending"  # Submit was pressed a moment ago, so it is too early to wonder
     return [(a, jobs[a["job_id"]]) for a in apps if a["job_id"] in jobs]
 
 
@@ -128,7 +142,7 @@ def state() -> dict[str, Any]:
     return {
         "version": __version__, "tasks": tasks.everything(), "engine": engine.state() if engine else {"now": None, "line": [], "open": [], "problem": ""}, "applications": _applications(),
         "jobs": jobs,
-        "today": {"sent": work.sent_today(), "cap": config.settings()["apply"]["daily_cap"]}, "last_search": last.get("at"), "missed": sync.missed(last), "found": last.get("found", 0), "new": last.get("new", 0), "auto": config.settings()["apply"]["auto"], "person": profile.load().get("first_name", ""), "demo": config.DEMO_MARK.exists(), "ai": ai.on(),
+        "today": {"sent": len(prepare.sent_today()), "cap": config.settings()["apply"]["daily_cap"]}, "last_search": last.get("at"), "missed": sync.missed(last), "found": last.get("found", 0), "new": last.get("new", 0), "auto": config.settings()["apply"]["auto"], "person": profile.load().get("first_name", ""), "demo": config.DEMO_MARK.exists(), "ai": ai.on(),
     }  # fmt: skip
 
 
@@ -208,7 +222,7 @@ def job(key: str) -> dict[str, Any]:
     out = {k: j[k] for k in ("id", "url", "site", "source", "company", "title", "location", "region", "roles", "level", "min_years", "posted_at", "first_seen", "description", "read_state", "read_at", "score", "verdict", "fit", "status", "notes")} | {"url": page_of(j["url"])}
     others = [r for r in db.query("SELECT id, title, location, score, dupe_key FROM jobs WHERE dupe_key<>'' AND id<>? AND read_state<>'closed'", (key,)) if j["dupe_key"] and r["dupe_key"].rsplit("|", 1)[0] == j["dupe_key"].rsplit("|", 1)[0]]
     return {**out, "way": way(j["site"]), "asks": len(j["form"]) if j["form"] is not None else None, "app": _app_view(app, j) if app else None, "practice": _app_view(trial, j) if trial else None,
-            "sent_before": [{"title": s["title"], "at": s["submitted_at"]} for s in prepare.sent_before(j) if s["job_id"] != key], "also": [{k: o[k] for k in ("id", "location")} for o in others[:12]]}  # fmt: skip
+            "sent_before": [{"title": s["title"], "at": s["at"], "sure": s["state"] == "submitted"} for s in prepare.sent_before(j) if s["job_id"] != key], "also": [{k: o[k] for k in ("id", "location")} for o in others[:12]]}  # fmt: skip
 
 
 class Status(BaseModel):
@@ -305,7 +319,7 @@ def applications() -> list[dict[str, Any]]:
     for app, j in _latest():
         ready = prepare.readiness(app, j)
         out.append({"id": app["id"], "job_id": j["id"], "title": j["title"], "company": j["company"], "location": j["location"], "score": j["score"], "verdict": j["verdict"], "site": j["site"], "way": way(j["site"]), "status": j["status"], "state": app["state"], "why": app["why"],
-                    "updated_at": app["updated_at"], "submitted_at": app["submitted_at"], "ready": ready["ready"], "known": ready["known"], "waits": len(ready["waits"]), "closed": j["read_state"] == "closed", "words": app["evidence"].get("words", "")})  # fmt: skip
+                    "open": app["open"], "updated_at": app["updated_at"], "submitted_at": app["submitted_at"], "ready": ready["ready"], "known": ready["known"], "waits": len(ready["waits"]), "closed": j["read_state"] == "closed", "words": app["evidence"].get("words", "")})  # fmt: skip
     return out
 
 
@@ -488,7 +502,7 @@ def mark(app_id: int, body: Mark) -> dict[str, Any]:
     app, j = _app(app_id)
     now = now_iso()
     if body.state == "submitted":
-        db.update("applications", app_id, {"state": "submitted", "submitted_at": app["submitted_at"] or now, "updated_at": now, "why": "", "evidence": {**app["evidence"], "by": app["evidence"].get("by") or "your word"}})
+        db.update("applications", app_id, {"state": "submitted", "submitted_at": app["submitted_at"] or (app["updated_at"] if app["state"] == "unconfirmed" else now), "updated_at": now, "why": "", "evidence": {**app["evidence"], "by": app["evidence"].get("by") or "your word"}})
         db.update("jobs", j["id"], {"status": "applied"})
     elif body.state == "prepared":
         db.update("applications", app_id, {"state": "prepared", "submitted_at": None, "updated_at": now, "why": ""})
@@ -503,6 +517,8 @@ def drop(app_id: int) -> dict[str, Any]:
     app, _ = _app(app_id)
     if app["state"] == "submitted":
         raise no("A sent application is kept, so that you never apply twice.")
+    if app["state"] == "unconfirmed":
+        raise no("Open it and say first whether it was sent, so that you never apply twice.")
     db.execute("DELETE FROM applications WHERE id=?", (app_id,))
     return {"ok": True}
 

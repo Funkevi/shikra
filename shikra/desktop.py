@@ -223,7 +223,7 @@ def main() -> int:
         window.events.resized += lambda width, height: size.update(width=int(width), height=int(height), maximized=False)
         window.events.maximized += lambda: size.update(maximized=True)
         window.events.closing += tray.closing
-        webview.start(private_mode=False, storage_path=str(config.DATA / "window"), gui="edgechromium" if WINDOWS else None)
+        webview.start(private_mode=False, storage_path=str(config.DATA / "window"), gui="edgechromium" if WINDOWS else None, icon=str(ICON))
         if size.get("maximized"):
             size.update({k: v for k, v in _place().items() if k != "maximized"})
         if size:

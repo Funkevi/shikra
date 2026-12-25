@@ -14,13 +14,22 @@ from typing import Any
 from playwright.sync_api import Browser, BrowserContext, Error, sync_playwright
 
 from .. import config, db, prepare
-from ..textutil import company_key, now_iso
+from ..textutil import company_id, now_iso
 from . import page as pages
 from . import run, way
 
 HEADLESS = os.environ.get("SHIKRA_HEADLESS") == "1"  # for tests
 ON_CONTEXT = None  # tests put their own pages behind every address here
 KEEP_LOOKING = 60 * 60  # seconds a filled form is watched for your own Submit
+
+
+def _count(n: int) -> str:
+    return f"{n} application{'s' if n != 1 else ''}"
+
+
+def _state(app_id: int) -> str | None:
+    """As it is written down now. You may have said something about it since its form was filled."""
+    return (db.one("SELECT state FROM applications WHERE id=?", (app_id,)) or {}).get("state")
 
 
 class Refused(Exception):
@@ -52,6 +61,8 @@ class Engine:
         job = db.one("SELECT * FROM jobs WHERE id=?", (app["job_id"],))
         if app["state"] == "submitted" and mode != "practice":
             raise Refused("You have already applied to this job.")
+        if app["state"] == "unconfirmed" and mode != "practice":
+            raise Refused(prepare.PERHAPS)
         if any(x["id"] == app_id for x in self._line) or (self._now or {}).get("id") == app_id:
             raise Refused("It is in the line already.")
         if way(job["site"]) == "hand":
@@ -64,27 +75,28 @@ class Engine:
                 raise Refused("Shikra does not press Submit on this site, because its form has several steps or needs an account. Use “Fill it for me”.")
             if not ready["ready"]:
                 raise Refused(f"{len(ready['waits'])} required answers still wait for you." if ready["known"] else "Its questions are not known yet, so it cannot be sent without you.")
-            self._limits(job, sum(x["mode"] == "send" for x in self._line))
+            self._limits(job)
         with self._lock:
             self._line.append({"id": app_id, "job_id": job["id"], "title": job["title"], "company": job["company"], "mode": mode})
         self._stop_line = False
         self._work.put(("apply", app_id))
         self._start()
 
-    def _limits(self, job: dict[str, Any], waiting: int) -> None:
-        limits = config.settings()["apply"]
-        sent = run.today_sent()
-        if len(sent) + waiting >= limits["daily_cap"]:
-            raise Refused(f"That would be more than {limits['daily_cap']} applications today, the limit in your settings.")
-        same = prepare.sent_before(job)
-        line = [x for x in self._line if x["mode"] == "send" and company_key(x["company"]) == company_key(job["company"])]
-        if len(same) + len(line) >= limits["per_company"]:
-            raise Refused(f"You have sent {len(same)} application{'s' if len(same) != 1 else ''} to {job['company']} in the last 90 days, and your limit is {limits['per_company']}.")
+    def _limits(self, job: dict[str, Any]) -> None:
+        """Counts what is on its way too, and what may have gone through."""
+        limits, who = config.settings()["apply"], company_id(job["company"])
+        going = {x["id"]: company_id(x["company"]) for x in (*self._line, *filter(None, [self._now])) if x["mode"] == "send"}
+        if len(prepare.sent_today(perhaps=True) | going.keys()) >= limits["daily_cap"]:
+            raise Refused(f"That would be more than {_count(limits['daily_cap'])} today, the limit in your settings.")
+        if who and len({a["id"] for a in prepare.sent_before(job)} | {i for i, company in going.items() if company == who}) >= limits["per_company"]:
+            raise Refused(f"That would be more than {_count(limits['per_company'])} to {job['company']} in 90 days, the limit in your settings.")
 
     def refill(self, app_id: int) -> None:
         """Fills the page that is open now: the next step of a long form, or one you had to open yourself."""
         if app_id not in self._open:
             raise Refused("Its window is not open any more.")
+        if _state(app_id) == "unconfirmed":
+            raise Refused(prepare.PERHAPS)
         self._work.put(("refill", app_id))
 
     def close(self, app_id: int) -> None:
@@ -201,7 +213,8 @@ class Engine:
                 app.say("yours", str(stop))
                 self._open[app.id] = (app, time.time())
         except Error as error:
-            app.keep("stopped" if not practice else "practice", f"The page stopped answering: {str(error).splitlines()[0][:140]}")
+            if app.record["state"] not in ("unconfirmed", "submitted"):  # else Submit was pressed already, and that stays so
+                app.keep("stopped" if not practice else "practice", f"The page stopped answering: {str(error).splitlines()[0][:140]}")
         finally:
             if browser:
                 if not HEADLESS and app.page and not app.page.is_closed():
@@ -263,19 +276,25 @@ class Engine:
     def _watch(self) -> None:
         """Did you press Submit yourself? Then the site says so, and it is written down with a picture."""
         for app_id, (app, since) in list(self._open.items()):
+            state = _state(app_id)
+            if state in ("submitted", None):  # you said so yourself, or threw it away
+                self._open.pop(app_id, None)
+                continue
+            pressed = state == "unconfirmed"  # by Shikra, and without the site's word it stays so
             try:
                 if app.page.is_closed():
-                    del self._open[app_id]
-                    app.keep("filled", "Its window was closed before the site said that it arrived.")
+                    self._open.pop(app_id, None)
+                    if not pressed:
+                        app.keep("filled", "Its window was closed before the site said that it arrived.")
                     continue
                 app.page.wait_for_timeout(50)
                 said = app.arrived()
                 if said:
                     app.say("submitted", said)
-                    app.keep("submitted", "", sent=app.picture("sent"), words=said, by="you")
-                    del self._open[app_id]
+                    app.keep("submitted", "", sent=app.picture("sent"), words=said, by="" if pressed else "you")
+                    self._open.pop(app_id, None)
                 elif time.time() - since > KEEP_LOOKING:
-                    del self._open[app_id]
+                    self._open.pop(app_id, None)
             except Error:
                 self._open.pop(app_id, None)
 

@@ -4,11 +4,12 @@ import time
 from datetime import date
 
 import pytest
+from fastapi import HTTPException
 from playwright.sync_api import Error
 
 os.environ["SHIKRA_HEADLESS"] = "1"
 
-from shikra import config, db, profile  # noqa: E402
+from shikra import api, config, db, prepare, profile, work  # noqa: E402
 from shikra.apply import engine, page as pages, run  # noqa: E402
 from shikra.textutil import now_iso  # noqa: E402
 
@@ -17,15 +18,21 @@ from .conftest import ME  # noqa: E402
 
 engine.ON_CONTEXT = sites.serve
 GREEN = "https://job-boards.greenhouse.test/acme/jobs/"
+ADDED = []
 
 
 @pytest.fixture(scope="module")
 def eng(folder):
+    was = config.read_json(config.SETTINGS_FILE, {})
     config.write_json(config.PROFILE_FILE, ME)
-    config.write_json(config.SETTINGS_FILE, {**config.read_json(config.SETTINGS_FILE, {}), "apply": {"daily_cap": 50, "per_company": 50}})
+    config.write_json(config.SETTINGS_FILE, {**was, "apply": {"daily_cap": 50, "per_company": 50}})
     made = engine.Engine()
     yield made
     made.shut()
+    config.write_json(config.SETTINGS_FILE, was)
+    for key in ADDED:  # the pages that are tested after this read every application there is
+        db.execute("DELETE FROM applications WHERE job_id=?", (key,))
+        db.execute("DELETE FROM jobs WHERE id=?", (key,))
 
 
 @pytest.fixture(autouse=True)
@@ -37,6 +44,7 @@ def clean(folder):
 def add(url, site, answers=(), form=(), title="Software Engineer", company="Acme", cv=True):
     """A job with an application that is ready but for what the test wants."""
     key = f"t{time.time_ns()}"
+    ADDED.append(key)
     db.insert("jobs", {"id": key, "url": url, "site": site, "source": "test", "title": title, "company": company, "location": "Bengaluru, India", "region": "India", "first_seen": now_iso(), "last_seen": now_iso(), "read_state": "read", "form": list(form), "form_at": now_iso()})
     file = config.DATA / "Asha_Testwala_Resume.pdf"
     file.write_bytes(b"%PDF-1.4 a CV for tests")
@@ -62,7 +70,9 @@ def rows(app):
 def practice(eng, app_id):
     eng.ask(app_id, "practice")
     finish(eng, app_id)
-    return db.one("SELECT * FROM applications WHERE state='practice' ORDER BY id DESC LIMIT 1")
+    app = db.one("SELECT * FROM applications WHERE state='practice' ORDER BY id DESC LIMIT 1")
+    print("practice run:", app["why"])  # pytest shows it when a test fails
+    return app
 
 
 def test_practice_fills_and_sends_nothing(eng):
@@ -118,6 +128,89 @@ def test_send_presses_submit_and_keeps_the_proof(eng):
     assert (config.EVIDENCE_DIR / str(app_id) / "sent.png").is_file()
     with pytest.raises(engine.Refused, match="already applied"):
         eng.ask(app_id, "fill")
+
+
+def test_a_server_that_takes_its_time(eng):
+    """It answers nine seconds after Submit. The press itself counted as failed then, and the application as not sent, though it had arrived."""
+    with sites.office("<h1>Thank you for applying</h1>", wait=9) as (url, got):
+        app_id = add(url, "personio")
+        eng.ask(app_id, "send")
+        app = finish(eng, app_id)
+    assert (app["state"], app["why"]) == ("submitted", "") and "Thank you for applying" in app["evidence"]["words"]
+    assert len(got) == 1 and b"asha@example.com" in got[0] and b"Asha_Testwala_Resume.pdf" in got[0]
+
+
+@pytest.fixture
+def impatient(monkeypatch):
+    """Waits three seconds for the site's word, and not thirty."""
+    monkeypatch.setattr(run.Application.wait_for_word, "__defaults__", (3,))
+
+
+def test_a_site_that_never_says_so(eng, impatient, monkeypatch):
+    """Submit was pressed, and nobody knows what came of it. That must stay so until you say, or it could go out twice."""
+    with sites.office("<h1>Careers</h1>") as (url, got):
+        app_id = add(url, "personio")
+        eng.ask(app_id, "send")
+        app = finish(eng, app_id)
+        assert app["state"] == "unconfirmed" and "never said" in app["why"] and not app["submitted_at"] and len(got) == 1
+        for again in (lambda: eng.ask(app_id, "send"), lambda: eng.refill(app_id), lambda: prepare.prepare(app["job_id"])):
+            with pytest.raises((engine.Refused, prepare.NotPossible), match="may have gone through"):
+                again()
+        with pytest.raises(HTTPException, match="say first"):
+            api.drop(app_id)
+        assert app_id in prepare.sent_today(perhaps=True) - prepare.sent_today()  # it counts for your limits, and is not called sent
+        monkeypatch.setattr(eng._open[app_id][0].page, "is_closed", lambda: True)  # you close its window
+        until = time.time() + 10
+        while app_id in eng._open and time.time() < until:
+            time.sleep(0.1)
+    assert app_id not in eng._open and db.one("SELECT state FROM applications WHERE id=?", (app_id,))["state"] == "unconfirmed"
+
+
+def test_from_the_press_on_it_may_have_gone(eng, monkeypatch):
+    """It is written down before the press, so that Shikra may even be closed while the site takes its time."""
+    seen, wait = [], run.Application.wait_for_word
+
+    def look(self):
+        seen.append((db.one("SELECT state FROM applications WHERE id=?", (self.id,))["state"], next(a["state"] for a, _ in api._latest() if a["id"] == self.id), api._applications()["unconfirmed"]))
+        return wait(self)
+
+    monkeypatch.setattr(run.Application, "wait_for_word", look)
+    monkeypatch.setattr(work, "loaded", lambda: eng)
+    with sites.office("<h1>Thank you for applying</h1>") as (url, _):
+        app_id = add(url, "personio")
+        eng.ask(app_id, "send")
+        assert finish(eng, app_id)["state"] == "submitted"
+    assert seen == [("unconfirmed", "sending", 0)]  # the pages do not raise the alarm while it is on its way
+
+
+def test_your_word_counts_more_than_a_closed_window(eng, monkeypatch):
+    app_id = add(GREEN + "1", "greenhouse")
+    eng.ask(app_id, "fill")
+    finish(eng, app_id, "filled")
+    api.mark(app_id, api.Mark(state="submitted"))
+    monkeypatch.setattr(eng._open[app_id][0].page, "is_closed", lambda: True)
+    until = time.time() + 10
+    while app_id in eng._open and time.time() < until:
+        time.sleep(0.1)
+    assert app_id not in eng._open and db.one("SELECT state FROM applications WHERE id=?", (app_id,))["state"] == "submitted"
+
+
+def test_a_word_that_comes_late(eng, impatient):
+    late = "<h1>One moment</h1><script>setTimeout(() => document.body.innerHTML = '<h1>Thank you for applying</h1>', 6000)</script>"
+    with sites.office(late) as (url, _):
+        app_id = add(url, "personio")
+        eng.ask(app_id, "send")
+        assert finish(eng, app_id)["state"] == "unconfirmed"
+        app = finish(eng, app_id, "submitted")
+    assert "Thank you" in app["evidence"]["words"] and "by" not in app["evidence"]  # Shikra pressed it, and not you
+
+
+def test_a_submit_button_out_of_reach(eng):
+    app_id = add("https://covered.test/apply", "personio")
+    eng.ask(app_id, "send")
+    app = finish(eng, app_id)
+    assert app["state"] == "filled" and "could not be pressed" in app["why"] and not sites.SENT
+    eng.close(app_id)
 
 
 def test_send_does_not_send_what_waits_for_you(eng):
@@ -187,10 +280,23 @@ def test_an_upload_that_draws_itself_anew(eng):
     assert [(a["label"], a["in"]) for a in got] == [("Resume", True), ("Full name", True), ("Email", True), ("City", True)]
 
 
-def test_an_upload_that_is_refused_leaves_the_rest_filled(eng):
+@pytest.mark.parametrize("slower", [1, 6])
+def test_an_upload_that_is_refused_leaves_the_rest_filled(eng, monkeypatch, slower):
+    """On a slow computer the page may draw its upload anew between two questions about it. Waiting for the old one then cost the whole form."""
+
+    def serve(context):
+        sites.serve(context)
+        context.on("page", lambda page: context.new_cdp_session(page).send("Emulation.setCPUThrottlingRate", {"rate": slower}))
+
+    monkeypatch.setattr(engine, "ON_CONTEXT", serve)
     got = practice(eng, add("https://refuses.test/apply", "other"))["answers"]
     assert [(a["label"], a["in"]) for a in got] == [("Resume", False), ("Full name", True), ("Email", True), ("City", True)]
     assert got[0]["note"] == "the page could not take the file"
+
+
+def test_an_upload_that_is_drawn_anew_all_the_time(eng):
+    got = rows(practice(eng, add("https://flickers.test/apply", "other")))
+    assert [got[x]["in"] for x in ("Resume", "Full name", "Email", "City")] == [True] * 4
 
 
 def test_a_race_is_never_stated(eng):
@@ -439,15 +545,19 @@ def test_words_of_an_apply_button(words, yes):
     assert bool(run.START.match(words)) is yes
 
 
-def test_limits(eng):
+def test_limits(eng, monkeypatch):
     sent = add(GREEN + "1", "greenhouse", READY)
     db.update("applications", sent, {"state": "submitted", "submitted_at": now_iso()})
     config.write_json(config.SETTINGS_FILE, {**config.read_json(config.SETTINGS_FILE, {}), "apply": {"daily_cap": 50, "per_company": 1}})
     try:
-        with pytest.raises(engine.Refused, match="limit is 1"):
+        with pytest.raises(engine.Refused, match="more than 1 application to Acme"):
             eng.ask(add(GREEN + "1", "greenhouse", READY), "send")
         config.write_json(config.SETTINGS_FILE, {**config.read_json(config.SETTINGS_FILE, {}), "apply": {"daily_cap": 1, "per_company": 50}})
-        with pytest.raises(engine.Refused, match="more than 1 applications today"):
+        with pytest.raises(engine.Refused, match="more than 1 application today"):
+            eng.ask(add(GREEN + "1", "greenhouse", READY, company="Other Co"), "send")
+        db.update("applications", sent, {"state": "prepared", "submitted_at": None})
+        monkeypatch.setattr(eng, "_now", {"id": sent, "mode": "send", "company": "Acme"})  # it is on its way, and counts already
+        with pytest.raises(engine.Refused, match="more than 1 application today"):
             eng.ask(add(GREEN + "1", "greenhouse", READY, company="Other Co"), "send")
     finally:
         config.write_json(config.SETTINGS_FILE, {**config.read_json(config.SETTINGS_FILE, {}), "apply": {"daily_cap": 50, "per_company": 50}})

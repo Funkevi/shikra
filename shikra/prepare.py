@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+from datetime import datetime, timezone
 from typing import Any
 
 from . import answers, config, cv, db, letter, profile, score, sync
@@ -9,6 +10,9 @@ from .forms import Question
 from .sources import posting
 from .sources.base import client
 from .textutil import company_id, days_since, now_iso
+
+
+PERHAPS = "This one may have gone through already. Check your email, then say on its page whether it was sent."
 
 
 class NotPossible(Exception):
@@ -37,10 +41,16 @@ def latest(job_id: str) -> dict[str, Any] | None:
 
 
 def sent_before(job: dict[str, Any], days: int = 90) -> list[dict[str, Any]]:
-    """Applications already sent to this company lately."""
-    rows = db.query("SELECT a.id, a.submitted_at, j.title, j.company, j.id AS job_id FROM applications a JOIN jobs j ON j.id=a.job_id WHERE a.state IN ('submitted', 'unconfirmed') ORDER BY a.id DESC")
+    """Applications already sent to this company lately, and those that may have been."""
+    rows = db.query("SELECT a.id, a.state, COALESCE(a.submitted_at, a.updated_at) AS at, j.title, j.company, j.id AS job_id FROM applications a JOIN jobs j ON j.id=a.job_id WHERE a.state IN ('submitted', 'unconfirmed') ORDER BY a.id DESC")
     who = company_id(job["company"])
-    return [r for r in rows if who and company_id(r["company"]) == who and (days_since(r["submitted_at"]) or 0) <= days]
+    return [r for r in rows if who and company_id(r["company"]) == who and (days_since(r["at"]) or 0) <= days]
+
+
+def sent_today(perhaps: bool = False) -> set[int]:
+    """The applications that went out since midnight here. With `perhaps` also those of which the site never said so, for the limits."""
+    midnight = datetime.now().astimezone().replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc).isoformat(timespec="seconds")
+    return {r["id"] for r in db.query("SELECT id FROM applications WHERE state='submitted' AND submitted_at>=? OR ? AND state='unconfirmed' AND updated_at>=?", (midnight, perhaps, midnight))}
 
 
 def prepare(job_id: str, again: bool = False, pinned: list[str] | None = None, say=lambda text: None) -> dict[str, Any]:
@@ -56,6 +66,8 @@ def prepare(job_id: str, again: bool = False, pinned: list[str] | None = None, s
     old = latest(job_id)
     if old and old["state"] == "submitted":
         raise NotPossible("You have already applied to this job.")
+    if old and old["state"] == "unconfirmed":
+        raise NotPossible(PERHAPS)
     if pinned is None:
         pinned = (old or {}).get("cv", {}).get("pinned") or []
     say("Choosing projects and making the CV")

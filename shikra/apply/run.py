@@ -12,13 +12,13 @@ import re
 import shutil
 import time
 from dataclasses import replace
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import unquote, urlsplit
 from xml.sax.saxutils import escape
 
 from playwright.sync_api import BrowserContext, Error, Page, Response, Route
+from playwright.sync_api import TimeoutError as TooLong
 
 from .. import answers, config, db, profile
 from ..forms import Question, tidy_label
@@ -27,6 +27,7 @@ from ..textutil import now_iso
 from . import page as pages
 
 ORANGE, BLUE = "#d97706", "#2563eb"
+PRESSED = "Submit was pressed, and the site has not said that it arrived. Check your email."
 # An upload that is answered here moves no progress bar, and some pages wait for a full one before they show the file.
 ARRIVED = """(() => { const send = XMLHttpRequest.prototype.send; XMLHttpRequest.prototype.send = function (...sent) {
   this.addEventListener('readystatechange', () => { if (this.readyState === 4 && this.getResponseHeader('etag') === '"practice"') this.upload.dispatchEvent(new ProgressEvent('progress', { lengthComputable: true, loaded: 1, total: 1 })); });
@@ -414,7 +415,16 @@ class Application:
             pass
 
     def _attach(self, box: pages.Box, file: Path) -> dict[str, Any]:
-        """Gives a file to an upload and waits until the page shows it. A page whose script was not ready yet loses the first one, so it gets another try."""
+        """Gives a file to an upload. What goes wrong there costs this one answer, and not the whole form."""
+        try:
+            return self._give(box, file)
+        except Error as error:
+            if self.page.is_closed() or "crash" in str(error).lower():
+                raise
+            return {"in": False, "note": "the page does not show the file"}
+
+    def _give(self, box: pages.Box, file: Path) -> dict[str, Any]:
+        """Waits until the page shows the file. One whose script was not ready yet loses the first, so it gets another try."""
         held, first, now, at, slow = self.net.files if self.net else 0, pages.about(box), "", pages.place(box), len(self.slow)
         for turn, pause in enumerate((0, 1500, 3000)):
             self.page.wait_for_timeout(pause)
@@ -422,9 +432,8 @@ class Application:
                 break
             before = now = pages.about(box)
             others = pages.file_names(box, file.name)[1]
-            if not ((turn == 1 or pages.folded(box)) and self._press_attach(box, file)):
-                box.at().evaluate("e => { e.value = ''; }")  # the same file a second time would not count as a change
-                box.at().set_input_files(str(file), timeout=8000)
+            if not ((turn == 1 or pages.folded(box)) and self._press_attach(box, file)) and not pages.give(box, file):
+                continue
             began = time.monotonic()
             while time.monotonic() - began < (30 if pages.BUSY.search(now) and not pages.BUSY.search(before) else 4):
                 self.page.wait_for_timeout(120)
@@ -517,8 +526,18 @@ class Application:
             raise Stop("The Submit button was not found. Press it yourself in the window.", "filled")
         if button.is_disabled():
             raise Stop("The site keeps its Submit button locked, so something is still missing. Look the form over in the window.", "filled")
-        button.click(timeout=8000)
-        return self.wait_for_word()
+        self.keep("unconfirmed", PRESSED)  # from here on only the site's word can say otherwise, or yours, even if Shikra is closed in this moment
+        try:
+            button.click(timeout=8000, no_wait_after=True)  # else it waits for the site's answer too, and a slow one makes a press that went through look like none
+        except TooLong as late:
+            if "performing click action" not in str(late):
+                raise Stop("The Submit button could not be pressed, as if something lay over it. Press it yourself in the window.", "filled") from None
+        except Error:
+            pass  # the page went away under it, so it may have gone through
+        try:
+            return self.wait_for_word()
+        except Error:
+            return "unconfirmed", PRESSED
 
     def wait_for_word(self, seconds: int = 30) -> tuple[str, str]:
         for turn in range(seconds * 2):
@@ -563,12 +582,6 @@ class Application:
             db.update("jobs", self.job["id"], {"read_state": "closed", "read_at": now})
         db.update("applications", self.id, values)
         self.record.update(values)
-
-
-def today_sent() -> list[dict[str, Any]]:
-    """Applications sent since midnight here."""
-    midnight = datetime.now().astimezone().replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc).isoformat(timespec="seconds")
-    return db.query("SELECT a.id, j.company FROM applications a JOIN jobs j ON j.id=a.job_id WHERE a.state='submitted' AND a.submitted_at>=?", (midnight,))
 
 
 def clear_evidence(app_id: int) -> None:

@@ -172,6 +172,12 @@ class _Actions extends StatelessWidget {
         if (app.m('evidence')['by'] != null) Do('It was not sent after all', () => mark('prepared', 'Taken back'), kind: Kind.bare),
       ]);
     }
+    if (app?.s('state') == 'unconfirmed') {
+      return Say('This one may have gone through', tone: Tone.eye, more: app!.s('why'), children: [
+        Do('It was sent', () => mark('submitted', 'Marked as sent')),
+        Do('It was not sent', () => mark('prepared', 'You can send it again')),
+      ]);
+    }
     if (j.s('read_state') == 'closed') return Say('This posting is closed', tone: Tone.no, more: 'Last looked at ${ago(j.s('read_at'))}.');
     if (j.s('way') == 'hand') {
       return Say('Apply to this one yourself', tone: Tone.eye, more: 'This site forbids programs and bans accounts for using them, so Shikra never opens it. Prepare the application here, then copy your answers across.', children: app == null ? [Do('Prepare application', () => prepare(false), kind: Kind.main)] : [Do('See the answers', () => show('questions')), Do('I applied', () => mark('submitted', 'Marked as sent'))]);
@@ -179,7 +185,7 @@ class _Actions extends StatelessWidget {
     if (app == null) {
       final before = j.maps('sent_before').firstOrNull;
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        if (before != null) Padding(padding: const EdgeInsets.only(bottom: 10), child: Say('You applied to ${j.s('company')} ${ago(before.s('at'))}, for ${before.s('title')}.', tone: Tone.eye)),
+        if (before != null) Padding(padding: const EdgeInsets.only(bottom: 10), child: Say('You ${before['sure'] == false ? 'may have applied' : 'applied'} to ${j.s('company')} ${ago(before.s('at'))}, for ${before.s('title')}.', tone: Tone.eye)),
         group([Do('Prepare application', () => prepare(false), kind: Kind.main)], 'Picks your projects, makes the CV and answers the questions. Nothing is sent.'),
       ]);
     }
@@ -190,7 +196,7 @@ class _Actions extends StatelessWidget {
         Do('Close it', () => act<dynamic>(context, (s) => s.post('/applications/$id/close')), kind: Kind.bare),
       ]);
     }
-    final story = app.s('why').isNotEmpty && app.s('state') != 'prepared' ? Padding(padding: const EdgeInsets.only(bottom: 10), child: Say(app.s('why'), tone: app.s('state') == 'unconfirmed' ? Tone.eye : Tone.no)) : null;
+    final story = app.s('why').isNotEmpty && app.s('state') != 'prepared' ? Padding(padding: const EdgeInsets.only(bottom: 10), child: Say(app.s('why'), tone: Tone.no)) : null;
     final sent = app.s('state') != 'prepared' ? Do('It was sent', () => mark('submitted', 'Marked as sent'), kind: Kind.bare) : null;
     final waits = ready.maps('waits').length;
     final trial = j['practice'] == null ? null : j.m('practice');

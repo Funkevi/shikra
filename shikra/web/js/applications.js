@@ -9,9 +9,9 @@ export function Applications({ beat, now }) {
   const [busy, act] = useAct();
   if (error && !data) return html`<${Failed} error=${error} again=${reload} />`;
   if (!data) return null;
-  const live = data.filter((a) => a.state !== "submitted" && !a.closed).sort((a, b) => b.score - a.score);
-  const open = live.filter((a) => a.state === "filled"), ready = live.filter((a) => a.ready && a.way === "send" && ["prepared", "stopped"].includes(a.state)), wait = live.filter((a) => a.state === "prepared" && !ready.includes(a) && a.waits), fill = live.filter((a) => a.state === "prepared" && !ready.includes(a) && !a.waits), stopped = live.filter((a) => ["stopped", "unconfirmed"].includes(a.state) && !ready.includes(a));
-  const sent = data.filter((a) => a.state === "submitted"), closed = data.filter((a) => a.closed && a.state !== "submitted");
+  const live = data.filter((a) => a.state !== "submitted" && (!a.closed || a.state === "unconfirmed")).sort((a, b) => b.score - a.score);
+  const open = live.filter((a) => a.state === "filled" && a.open), shut = live.filter((a) => a.state === "filled" && !a.open), ready = live.filter((a) => a.ready && a.way === "send" && ["prepared", "stopped"].includes(a.state)), wait = live.filter((a) => a.state === "prepared" && !ready.includes(a) && a.waits), fill = live.filter((a) => a.state === "prepared" && !ready.includes(a) && !a.waits), unsure = live.filter((a) => a.state === "unconfirmed"), stopped = live.filter((a) => a.state === "stopped" && !ready.includes(a));
+  const sent = data.filter((a) => a.state === "submitted"), closed = data.filter((a) => a.closed && a.state !== "submitted" && !unsure.includes(a));
   const chosen = ready.filter((a) => (ticked === null ? true : ticked.includes(a.id)));
   const flip = (id) => tick(chosen.some((a) => a.id === id) ? chosen.filter((a) => a.id !== id).map((a) => a.id) : [...chosen.map((a) => a.id), id]);
   const row = (a, box) => html`<div class="row" key=${a.id}>${box && html`<input type="checkbox" aria-label=${`Send ${a.title}`} checked=${chosen.includes(a)} onChange=${() => flip(a.id)} style="width:17px;height:17px" />`}
@@ -24,6 +24,8 @@ export function Applications({ beat, now }) {
     ${now?.engine.problem && html`<${Note} tone="no">${now.engine.problem}</${Note}>`}
     ${part("Ready to send", "Every required question is answered from your facts or by you.", ready, html`<${Button} kind="main-act" icon="sent" disabled=${!chosen.length} onClick=${() => ask(true)}>Send ${plural(chosen.length, "application")}</${Button}>`)}
     ${part("Open in the Shikra window", "Read them over and press Submit there. Shikra notices when the site confirms.", open)}
+    ${part(shut.length === 1 ? "Did you send this one?" : "Did you send these?", "Their windows were closed before the site confirmed. Open one here and say whether you sent it, or fill it again.", shut)}
+    ${part("May have gone through", "The site never said so. Check your email, then open it here and say whether it was sent.", unsure)}
     ${part("Waiting for your answers", "", wait, html`<a class="btn" href=${to("questions")}>Answer them all</a>`)}
     ${part("Ready to fill", "Shikra fills these and you press Submit.", fill)}
     ${part("Stopped", "", stopped)}

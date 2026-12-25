@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 import re
+import threading
+import time
+from contextlib import contextmanager
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 STYLE = "<style>body{font:14px sans-serif;margin:20px}.field{margin:12px 0}[role=listbox]{border:1px solid #999;max-height:120px;overflow:auto}.error{color:red}.hide{position:absolute;opacity:0;width:1px;height:1px}</style>"
 
@@ -168,6 +172,15 @@ const draw = said => {{ const at = document.getElementById('box'); at.innerHTML 
   at.querySelector('input').onchange = e => {{ const f = e.target.files[0].name; tries++; setTimeout(() => draw(tries <= {fails} ? 'Something went wrong. We are working on this, please try again later.' : f), 120); }}; }}; draw('');</script>"""
 
 
+# An upload that is drawn anew many times a second while it is busy.
+FLICKERS = f"""<!doctype html><title>Engineer</title>{STYLE}<div class="field"><span id="rl">Resume*</span><div id="box"></div></div>{text("n", "Full name", True)}{text("e", "Email", True, "email")}{text("c", "City", True)}
+<script>const draw = said => {{ const at = document.getElementById('box'); at.innerHTML = '<p>' + said + '</p><input class="hide" type="file" aria-labelledby="rl" aria-required="true" id="cv">';
+  at.querySelector('input').onchange = e => {{ const f = e.target.files[0].name, end = Date.now() + 2500, go = () => {{ const busy = Date.now() < end; draw(busy ? 'One moment' : f); if (busy) setTimeout(go, 5); }}; go(); }}; }}; draw('');</script>"""
+
+# Something of the site's lies over the whole page, so that nothing can be pressed.
+COVERED = f"""<!doctype html><title>Engineer</title>{STYLE}<form method="post">{text("n", "Full name", True)}{text("e", "Email", True, "email")}{text("c", "City", True)}<label>Resume <input type="file" name="resume" required></label>
+<button type="submit">Submit application</button></form><div style="position:fixed;inset:0;background:#0001">One moment</div>"""
+
 # Lever's form on equal opportunity: a label round the whole question on race, and a name and a date that show up once the one on disabilities is answered.
 RACES = ["Hispanic or Latino", "White (Not Hispanic or Latino)", "Asian (Not Hispanic or Latino)", "Two or More Races (Not Hispanic or Latino)", "Decline to self-identify"]
 EQUAL = f"""<!doctype html><title>Acme - Engineer</title>{STYLE}{text("n", "Full name", True)}{text("e", "Email", True, "email")}{text("c", "City", True)}
@@ -211,7 +224,7 @@ CALENDAR = f"""<!doctype html><title>Intern</title>{STYLE}{text("n", "Full name"
 document.addEventListener('keydown', e => {{ typed = true; if (e.key === 'Escape' || e.key === 'Tab') cal(false); }}, true); document.addEventListener('input', e => {{ if (e.target.id === 'g' ? !typed : box.children.length) e.target.value = ''; }}, true);</script>"""
 
 PAGES: dict[str, str] = {
-    r"redraws\.test/apply$": redraws(1), r"refuses\.test/apply$": redraws(99), r"equal\.test/apply$": EQUAL, r"squares\.test/apply$": SQUARES, r"slow\.test/apply$": SLOW, r"endless\.test/apply$": ENDLESS, r"vanishes\.test/apply$": VANISHES,
+    r"redraws\.test/apply$": redraws(1), r"refuses\.test/apply$": redraws(99), r"flickers\.test/apply$": FLICKERS, r"covered\.test/apply$": COVERED, r"equal\.test/apply$": EQUAL, r"squares\.test/apply$": SQUARES, r"slow\.test/apply$": SLOW, r"endless\.test/apply$": ENDLESS, r"vanishes\.test/apply$": VANISHES,
     r"picker\.test/apply$": PICKER, r"folded\.test/apply$": FOLDED, r"picked\.test/apply$": PICKED, r"late\.test/apply$": LATE, r"breaks\.test/apply$": BREAKS, r"own\.test/apply$": OWN,
     r"upload\.test/apply$": UPLOAD, r"person\.test/job/1$": PERSON, r"captcha-delivery\.com/": "<!doctype html><h1>Slide to the right</h1>", r"letters\.test/apply$": LETTERS, r"elsewhere\.test/job/1$": ELSEWHERE,
     r"calendar\.test/apply$": CALENDAR, r"moment\.test/job/1$": MOMENT,
@@ -235,11 +248,46 @@ PAGES: dict[str, str] = {
 SENT: list[tuple[str, str, bytes]] = []  # everything that reached a site and was not a plain read
 
 
+@contextmanager
+def office(says: str, wait: float = 0):
+    """An employer's own server, a real one on this computer. It takes its time to answer an application, which the pages above cannot: they would hold up the browser itself."""
+
+    class Desk(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.reply(f"""<!doctype html><title>Engineer</title>{STYLE}<form method="post" enctype="multipart/form-data">{text("n", "Full name", True)}{text("e", "Email", True, "email")}{text("c", "City", True)}
+            <label>Resume <input type="file" name="resume" required></label><button type="submit">Submit application</button></form>""")
+
+        def do_POST(self):
+            got.append(self.rfile.read(int(self.headers["content-length"])))
+            time.sleep(wait)
+            self.reply(says)
+
+        def reply(self, html):
+            self.send_response(200)
+            self.send_header("content-type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(html.encode())
+
+        def log_message(self, *_):
+            pass
+
+    got: list[bytes] = []
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Desk)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        yield f"http://127.0.0.1:{server.server_port}/apply", got
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
 def serve(context) -> None:
     """Puts these pages behind their addresses. Any other address gets nothing."""
 
     def answer(route):
         request = route.request
+        if request.url.startswith("http://127.0.0.1:"):
+            return route.continue_()  # an office of these tests
         if request.method not in ("GET", "HEAD"):
             SENT.append((request.method, request.url, request.post_data_buffer or b""))
         if "places.test" in request.url or "ApiAutocompleteGeoLocation" in request.url:

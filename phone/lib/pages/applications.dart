@@ -24,11 +24,11 @@ class _ApplicationsState extends State<Applications> {
     return Load('/applications', told: true, builder: (context, data, load) {
       final all = [for (final a in data as List) Json.from(a)];
       if (all.isEmpty) return Pages([Nothing('Nothing prepared yet', 'Open a job and choose “Prepare application”, or let Shikra prepare the best five. Nothing is sent by that.', child: Do('Prepare the best 5', () => act<dynamic>(context, (s) => s.post('/prepare', {'best': 5}), (r) => 'Preparing ${plural((r['ids'] as List).length, 'application')}'), kind: Kind.main))]);
-      final live = all.where((a) => a.s('state') != 'submitted' && !a.yes('closed')).toList()..sort((a, b) => b.n('score') - a.n('score'));
+      final live = all.where((a) => a.s('state') != 'submitted' && (!a.yes('closed') || a.s('state') == 'unconfirmed')).toList()..sort((a, b) => b.n('score') - a.n('score'));
       bool at(Json a, List<String> s) => s.contains(a.s('state'));
-      final open = live.where((a) => at(a, ['filled'])).toList(), ready = live.where((a) => a.yes('ready') && a.s('way') == 'send' && at(a, ['prepared', 'stopped'])).toList();
-      final rest = live.where((a) => !ready.contains(a)), wait = rest.where((a) => at(a, ['prepared']) && a.n('waits') > 0).toList(), fill = rest.where((a) => at(a, ['prepared']) && a.n('waits') == 0).toList(), stopped = rest.where((a) => at(a, ['stopped', 'unconfirmed'])).toList();
-      final sent = all.where((a) => a.s('state') == 'submitted').toList(), closed = all.where((a) => a.yes('closed') && a.s('state') != 'submitted').toList();
+      final open = live.where((a) => at(a, ['filled']) && a['open'] != false).toList(), shut = live.where((a) => at(a, ['filled']) && a['open'] == false).toList(), ready = live.where((a) => a.yes('ready') && a.s('way') == 'send' && at(a, ['prepared', 'stopped'])).toList();
+      final rest = live.where((a) => !ready.contains(a)), wait = rest.where((a) => at(a, ['prepared']) && a.n('waits') > 0).toList(), fill = rest.where((a) => at(a, ['prepared']) && a.n('waits') == 0).toList(), unsure = rest.where((a) => at(a, ['unconfirmed'])).toList(), stopped = rest.where((a) => at(a, ['stopped'])).toList();
+      final sent = all.where((a) => a.s('state') == 'submitted').toList(), closed = all.where((a) => a.yes('closed') && !at(a, ['submitted', 'unconfirmed'])).toList();
       final chosen = ready.where((a) => !_off.contains(a.n('id'))).toList();
       Widget part(String title, String note, List<Json> rows, {Widget? beside}) => Part(title, note: note, beside: beside, children: [Sheet([for (final a in rows) _row(context, a, load, ticked: identical(rows, ready) ? chosen.contains(a) : null)])]);
       return Pages([
@@ -42,6 +42,8 @@ class _ApplicationsState extends State<Applications> {
           ]),
         ],
         if (open.isNotEmpty) part('Open on your computer', 'Read them over and press Submit there. Shikra notices when the site confirms.', open),
+        if (shut.isNotEmpty) part(shut.length == 1 ? 'Did you send this one?' : 'Did you send these?', 'Their windows were closed before the site confirmed. Open one here and say whether you sent it, or fill it again.', shut),
+        if (unsure.isNotEmpty) part('May have gone through', 'The site never said so. Check your email, then open it here and say whether it was sent.', unsure),
         if (wait.isNotEmpty) part('Waiting for your answers', '', wait, beside: OutlinedButton(onPressed: () => widget.go(2), child: const Text('Answer'))),
         if (fill.isNotEmpty) part('Ready to fill', 'Shikra fills these on your computer, and you press Submit there.', fill),
         if (stopped.isNotEmpty) part('Stopped', '', stopped),

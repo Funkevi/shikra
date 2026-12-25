@@ -24,6 +24,7 @@ export function Today({ now, beat }) {
     a.questions && [a.questions, a.questions === 1 ? "Question waits for you" : "Questions wait for you", `${plural(a.waiting, "application")} ${a.waiting === 1 ? "needs" : "need"} them. One answer serves every form that asks.`, html`<a class=${a.ready ? "btn" : "btn main-act"} href=${to("questions")}>Answer</a>`, !a.ready],
     a.fill && [a.fill, a.fill === 1 ? "Application is ready to fill" : "Applications are ready to fill", "Shikra fills the form and you press Submit.", html`<a class="btn" href=${to("applications")}>Open</a>`],
     a.stopped && [a.stopped, a.stopped === 1 ? "Application stopped" : "Applications stopped", "Each says why.", html`<a class="btn" href=${to("applications")}>Look</a>`],
+    a.shut && [a.shut, a.shut === 1 ? "Form was filled, and its window is closed" : "Forms were filled, and their windows are closed", "Say whether you sent it, or fill it again.", html`<a class="btn" href=${to("applications")}>Look</a>`],
     a.unconfirmed && [a.unconfirmed, "May have gone through", "The site never said so. Check your email.", html`<a class="btn" href=${to("applications")}>Look</a>`],
     now.jobs.strong && [now.jobs.strong, now.jobs.strong === 1 ? "Strong fit is new" : "Strong fits are open", now.last_search ? `Last searched ${ago(now.last_search)}.` : "", html`<${Button} busy=${busy === "best"} onClick=${() => act("best", () => post("/prepare", { best: 5 }), (r) => `Preparing ${plural(r.ids.length, "application")}`)}>Prepare the best 5</${Button}>`],
   ].filter(Boolean);

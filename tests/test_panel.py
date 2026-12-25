@@ -143,6 +143,34 @@ def test_the_list_goes_to_the_job_that_is_open(tab):
         db.execute("DELETE FROM jobs WHERE id LIKE 'more%'")
 
 
+def test_a_filled_form_whose_window_is_closed(tab):
+    number = db.insert("applications", {"job_id": "panel1", "created_at": now_iso(), "updated_at": now_iso(), "state": "filled", "why": "Its window was closed before the site said that it arrived.", "cv": {"file": "x.pdf"}, "answers": []})
+    try:
+        page = tab(at="today")
+        page.get_by_text("Form was filled, and its window is closed").wait_for()
+        page.get_by_role("link", name="Look").click()
+        page.get_by_role("heading", name="Did you send this one?").wait_for()
+        assert page.locator("h2").count() == 1 and page.wrong == []
+    finally:
+        db.execute("DELETE FROM applications WHERE id=?", (number,))
+
+
+def test_one_that_may_have_gone_through_is_not_offered_again(tab):
+    """Submit was pressed, and the site said nothing. Only you can find out, so the page asks you, and has no button that would send it twice."""
+    number = db.insert("applications", {"job_id": "panel1", "created_at": now_iso(), "updated_at": now_iso(), "state": "unconfirmed", "why": "The site never said that it arrived.", "cv": {"file": "x.pdf"}, "answers": []})
+    try:
+        page = tab(at="applications")
+        assert page.locator("h2").all_inner_texts() == ["May have gone through"]
+        page.get_by_text("Software Engineer").click()
+        page.get_by_text("This one may have gone through").wait_for()
+        assert page.get_by_role("button", name="Send it").count() == page.get_by_role("button", name="Fill it for me").count() == 0
+        page.get_by_role("button", name="It was not sent").click()
+        page.get_by_role("button", name="Send it").wait_for()  # only now, by your word
+        assert db.one("SELECT state FROM applications WHERE id=?", (number,))["state"] == "prepared" and page.wrong == []
+    finally:
+        db.execute("DELETE FROM applications WHERE id=?", (number,))
+
+
 def test_the_switch(tab):
     page = tab("dark")
     kept = lambda: json.loads(Path(config.SETTINGS_FILE).read_text(encoding="utf-8"))["look"]["theme"]  # noqa: E731

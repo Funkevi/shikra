@@ -2,6 +2,7 @@
 import sys
 import threading
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -170,3 +171,26 @@ def test_the_title_bar_follows_the_page(monkeypatch, painted):
     assert shades == ([desktop.BAR[0], desktop.BAR[1], desktop.BAR[0]] if desktop.WINDOWS else [])
     Window.native = object()  # a window of another kind keeps its own bar
     bridge.dark(True)
+
+
+def test_the_window_has_the_hawk_and_keeps_its_size(folder, monkeypatch):
+    """Without an icon of ours, a window started from source would carry Python's."""
+    started = {}
+
+    class Event(list):
+        def __iadd__(self, what):
+            self.append(what)
+            return self
+
+    window = SimpleNamespace(events=SimpleNamespace(before_show=Event(), resized=Event(), maximized=Event(), closing=Event()))
+
+    def start(**how):
+        started.update(how)
+        window.events.resized[0](900.0, 700.0)
+
+    monkeypatch.setitem(sys.modules, "webview", SimpleNamespace(create_window=lambda *_, **__: window, start=start))
+    monkeypatch.setattr(desktop, "_first", lambda show: True)
+    monkeypatch.setattr("shikra.__main__.running", lambda: True)
+    assert desktop.main() == 0
+    assert Path(started["icon"]).read_bytes()[:4] == b"\0\0\1\0", "a real .ico file"
+    assert desktop._place() == {"width": 900, "height": 700, "maximized": False}

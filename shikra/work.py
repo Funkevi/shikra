@@ -109,7 +109,7 @@ def autopilot(task: tasks.Task) -> dict[str, Any]:
     if not limits["auto"]:
         return {"sent": 0, "why": "switched off"}
     engine_ = engine()
-    room = limits["daily_cap"] - _sent_today()
+    room = limits["daily_cap"] - len(prepare.sent_today(perhaps=True))
     asked, waiting, failed = 0, 0, []
     for job in best(max(room, 0) * 3, limits["auto_score"], ("send",)):
         if asked >= room:
@@ -126,17 +126,6 @@ def autopilot(task: tasks.Task) -> dict[str, Any]:
         except (prepare.NotPossible, Refused) as error:
             failed.append(f"{job['title']}, {job['company']}: {error}")
     return {"sent": asked, "waiting": waiting, "failed": failed}
-
-
-def _sent_today() -> int:
-    from datetime import datetime, timezone
-
-    midnight = datetime.now().astimezone().replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc).isoformat(timespec="seconds")
-    return db.one("SELECT COUNT(*) AS n FROM applications WHERE state='submitted' AND submitted_at>=?", (midnight,))["n"]
-
-
-def sent_today() -> int:
-    return _sent_today()
 
 
 def keep_time() -> None:
