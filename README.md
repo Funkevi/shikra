@@ -135,7 +135,7 @@ You need **Windows 10 or 11**, **Google Chrome** to fill forms, and **LaTeX** ([
 
 ### Windows app
 
-Get `Shikra-0.1.0-windows-x64.zip` from the [latest release](https://github.com/Funkevi/shikra/releases/latest), unzip it anywhere and start `Shikra.exe`. The program is not signed, so Windows asks once: choose **More info, Run anyway**.
+Get `Shikra-0.1.1-windows-x64.zip` from the [latest release](https://github.com/Funkevi/shikra/releases/latest), unzip it anywhere and start `Shikra.exe`. The program is not signed, so Windows asks once: choose **More info, Run anyway**.
 
 ### From source
 
@@ -210,7 +210,7 @@ Tools: `jobs`, `job`, `prepare_application`, `open_questions`, `leave_draft`. Th
 
 **How it is measured.** `tools/practice.py` fills in real postings as a made-up person, the way a practice run in the app does. Once a form has loaded, every form post, upload, socket and address with one of the made-up details in it is stopped before it leaves the browser. An answer counts only if the page still shows it at the end, and the CV only if the page shows the file. The counts of every run, without addresses, are in [`docs/practice.json`](docs/practice.json).
 
-**Filling in.** With this version 118 of 130 postings opened a form, and 1,206 of 1,208 answers went in (99.8%). Of the rest, eight had closed since, three wanted an account and one wanted to see a person first. Two answers did not go in: a made-up street that the site's address search does not know, and a CV on a page that hides its upload when the file is held back. Many of these postings had helped to find mistakes along the way. A fairer number is the first attempt on 39 postings Shikra had never tried: 37 opened, and 377 of 384 answers went in (98.2%).
+**Filling in.** With 0.1.0 118 of 130 postings opened a form, and 1,206 of 1,208 answers went in (99.8%). Of the rest, eight had closed since, three wanted an account and one wanted to see a person first. Two answers did not go in: a made-up street that the site's address search does not know, and a CV on a page that hides its upload when the file is held back. Many of these postings had helped to find mistakes along the way. A fairer number is the first attempt on 39 postings Shikra had never tried: 37 opened, and 377 of 384 answers went in (98.2%).
 
 **Right or wrong.** An answer that went in can still be wrong, so the answers for 286 postings it had never seen were read one by one. Contact details and files aside, it gave 1,003 facts, and **17 of them were wrong or imprecise** (1.7%). Four more mistakes were among the personal questions, which it should decline. One of those was serious: on a form about race it ticked the first choice instead of "Decline to self-identify", because the page's label held the whole list. All 21 are fixed, each with a test that has the real wording.
 
@@ -262,7 +262,7 @@ Read the terms of a site before you let a program use it. You are responsible fo
 ```
 shikra/            the program: search, score, projects, CV, answers, form filler, web app
 phone/             the Flutter app
-tests/             376 tests, with copies of the hiring systems' pages
+tests/             394 tests, with copies of the hiring systems' pages
 tools/practice.py  practice runs on real postings, for the numbers above
 tools/demo/        makes the demo with the invented applicant
 tools/desktop/     builds the Windows app

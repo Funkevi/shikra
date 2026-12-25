@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "shikra"
-version = "0.1.0"
+version = "0.1.1"
 description = "Finds jobs, picks your best GitHub projects for each one, and fills in the application. Nothing is sent without your yes."
 readme = "README.md"
 license = "MIT"

@@ -5,7 +5,7 @@ import '../shikra.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
-const version = '0.1.0';
+const version = '0.1.1';
 
 /// The computer this phone is paired with, what is still to set up there, and your projects.
 class More extends StatelessWidget {

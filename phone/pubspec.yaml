@@ -1,7 +1,7 @@
 name: shikra
 description: "Shikra on your phone: see the jobs it found, answer questions and approve applications."
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.1.1+2
 
 environment:
   sdk: ^3.12.2
