@@ -6,6 +6,8 @@ import json
 import os
 import sys
 import threading
+import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -82,6 +84,7 @@ DEFAULTS: dict[str, Any] = {
 CHOICES = {("look", "theme"): ("auto", "light", "dark")}
 
 _lock = threading.Lock()
+_writing = threading.Lock()
 
 
 def make_folders() -> None:
@@ -92,9 +95,21 @@ def make_folders() -> None:
         os.environ[name] = str(TMP_DIR)
 
 
+def _patiently(do: Callable[[], Any]) -> Any:
+    """Windows refuses a file for a moment while someone else reads it or puts a new one in its place."""
+    until = time.monotonic() + 3
+    while True:
+        try:
+            return do()
+        except PermissionError:
+            if time.monotonic() > until:
+                raise
+            time.sleep(0.005)
+
+
 def read_json(path: Path, default: Any) -> Any:
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        return json.loads(_patiently(lambda: path.read_text(encoding="utf-8")))
     except FileNotFoundError:
         return copy.deepcopy(default)
 
@@ -103,8 +118,9 @@ def write_json(path: Path, value: Any) -> None:
     """Written beside the file and moved over it, so a crash never leaves half a profile."""
     path.parent.mkdir(parents=True, exist_ok=True)
     partial = path.with_suffix(path.suffix + ".part")
-    partial.write_text(json.dumps(value, indent=2, ensure_ascii=False), encoding="utf-8")
-    partial.replace(path)
+    with _writing:
+        partial.write_text(json.dumps(value, indent=2, ensure_ascii=False), encoding="utf-8")
+        _patiently(lambda: partial.replace(path))
 
 
 def _merge(base: dict, over: dict) -> dict:

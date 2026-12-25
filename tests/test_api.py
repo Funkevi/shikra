@@ -1,6 +1,7 @@
 """The addresses the apps use, and what they refuse. Nothing goes to the network."""
 import itertools
 import sys
+import threading
 import time
 import types
 
@@ -303,3 +304,28 @@ def test_every_address_for_the_phone_is_meant_for_it():
     """What the phone may do is a short list. Keys, facts and settings are changed at the computer."""
     paths = {r.path for r in api.phone.routes}
     assert not [p for p in paths if any(w in p for w in ("keys", "settings", "profile", "github", "cvs", "/phone"))]
+
+def test_a_settings_file_that_is_being_read_can_still_be_saved(folder):
+    """Windows refuses to put a file in the place of one that is open. The page then said that something went wrong, and the change was lost."""
+    file = config.DATA / "busy.json"
+    config.write_json(file, {"n": 0})
+    over, wrong = threading.Event(), []
+
+    def reads():
+        while not over.is_set():
+            try:
+                config.read_json(file, None)["n"]
+            except Exception as error:
+                wrong.append(repr(error))
+
+    readers = [threading.Thread(target=reads) for _ in range(2)]
+    for r in readers:
+        r.start()
+    try:
+        for n in range(1, 60):
+            config.write_json(file, {"n": n})
+    finally:
+        over.set()
+        for r in readers:
+            r.join()
+    assert not wrong and config.read_json(file, None) == {"n": 59}
