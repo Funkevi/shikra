@@ -8,7 +8,7 @@ import types
 import pytest
 from starlette.testclient import TestClient
 
-from shikra import api, app, config, db, prepare, profile, tasks, work
+from shikra import api, app, config, db, github, prepare, profile, tasks, work
 from shikra.textutil import now_iso
 
 from .conftest import ME
@@ -329,3 +329,29 @@ def test_a_settings_file_that_is_being_read_can_still_be_saved(folder):
         for r in readers:
             r.join()
     assert not wrong and config.read_json(file, None) == {"n": 59}
+
+
+def test_a_github_link_is_used_for_projects_and_forms(web, monkeypatch):
+    read = []
+
+    def found(name):
+        if name == "nobody":
+            raise github.NotConnected("GitHub has no account called nobody. Check the spelling.")
+        return {"user": "Octo-Cat", "public": 3}
+
+    monkeypatch.setattr(github, "look_up", found)
+    monkeypatch.setattr(github, "sync", lambda step, again=False: read.append(config.settings()["github"]["user"]) or {"total": 3})
+    before = config.read_json(config.PROFILE_FILE, {})
+    try:
+        for wrong in ("nobody", "not a link"):
+            assert web.put("/api/github", json={"account": wrong}).status_code == 400
+        assert not read and config.settings()["github"]["user"] == ""
+        assert web.put("/api/github", json={"account": "github.com/octo-cat/hello"}).json()["link"] == "https://github.com/Octo-Cat"
+        done = wait("github")
+        assert done["state"] == "done", done
+        assert read == ["Octo-Cat"] and web.get("/api/settings").json()["github"] == "Octo-Cat"
+        assert profile.load()["github"] == "https://github.com/Octo-Cat"
+        assert profile.save({"github": "@octo-cat"})["github"] == "https://github.com/octo-cat"
+    finally:
+        config.update_settings({"github": {"user": ""}})
+        config.write_json(config.PROFILE_FILE, before)

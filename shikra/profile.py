@@ -8,7 +8,7 @@ import re
 from datetime import date
 from typing import Any
 
-from . import bank, config
+from . import bank, config, github
 
 YES_NO = ["Yes", "No"]
 
@@ -93,6 +93,11 @@ def save(change: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"{KEYS[key][0]}: use a month, such as 2027-05")
         if value and kind == "date" and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
             raise ValueError(f"{KEYS[key][0]}: use a date, such as 2027-06-15")
+        if value and key == "github":
+            try:
+                value = f"https://github.com/{github.name_in(value)}"
+            except ValueError as error:
+                raise ValueError(f"GitHub: {error}") from None
         if value and kind == "url" and not re.match(r"https?://", value):
             value = "https://" + value
         if value and key in ("total_years", "notice_days", "current_ctc", "expected_ctc", "expected_stipend", "cgpa", "cgpa_scale") and not re.fullmatch(r"\d+(?:\.\d+)?", value.replace(",", "")):

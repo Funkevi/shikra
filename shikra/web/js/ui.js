@@ -9,7 +9,7 @@ const PATHS = {
 };
 export const Icon = ({ name }) => html`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d=${PATHS[name]} /></svg>`;
 
-export const Button = ({ kind = "", icon, busy, small, children, class: more = "", ...rest }) => html`<button type="button" class=${`btn ${kind} ${small ? "small" : ""} ${busy ? "spin" : ""} ${more}`} disabled=${busy || rest.disabled} ...${rest}>${icon && !busy && html`<${Icon} name=${icon} />`}${children}</button>`;
+export const Button = ({ kind = "", icon, busy, small, disabled, children, class: more = "", ...rest }) => html`<button type="button" class=${`btn ${kind} ${small ? "small" : ""} ${busy ? "spin" : ""} ${more}`} disabled=${!!busy || disabled} ...${rest}>${icon && !busy && html`<${Icon} name=${icon} />`}${children}</button>`;
 export const Bars = ({ n, verdict = "", wide }) => html`<span class=${`bars ${verdict} ${wide ? "wide" : ""}`} style=${`--n:${n}`} aria-hidden="true"></span>`;
 export const Tag = ({ tone = "", children, title }) => html`<span class=${`tag ${tone}`} title=${title}>${children}</span>`;
 export const Note = ({ tone = "", icon = { ok: "check", eye: "warn", no: "stop", blue: "window" }[tone] || "info", children }) => html`<div class=${`note ${tone}`}><${Icon} name=${icon} /><div>${children}</div></div>`;

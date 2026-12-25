@@ -663,6 +663,28 @@ def github_link() -> dict[str, Any]:
     return github.connection()
 
 
+class Account(BaseModel):
+    account: str
+
+
+@route("PUT", "/github")
+def set_github(body: Account) -> dict[str, Any]:
+    """Whose projects to use, given as an ID or a link. They are read at once, and forms get the link."""
+    if tasks.look("github").get("state") == "running":
+        raise no("Your projects are being read right now. Change the account when that is done.", 409)
+    try:
+        found = github.look_up(github.name_in(body.account))
+    except (ValueError, github.NotConnected) as error:
+        raise no(str(error)) from None
+    config.update_settings({"github": {"user": found["user"]}})
+    link = f"https://github.com/{found['user']}"
+    if (profile.load().get("github") or "").rstrip("/").lower() != link.lower():
+        profile.save({"github": link})
+        _refresh()
+    sync_projects(Again())
+    return {**found, "link": link}
+
+
 class Again(BaseModel):
     again: bool = False
 
@@ -674,7 +696,7 @@ def sync_projects(body: Again) -> dict[str, Any]:
         done = github.sync(task.step, body.again)
         task.stage("Scoring jobs again")
         sync.rescore()
-        return {"projects": len(done["repos"])}
+        return {"projects": done["total"]}
 
     if not tasks.start("github", go_):
         raise no("It is being read already.", 409)
@@ -773,7 +795,7 @@ def _refresh() -> None:
 def settings() -> dict[str, Any]:
     from .filters import ROLES
 
-    return {"settings": config.settings(), "keys": {n: bool(secrets.get(n)) for n in sorted(secrets.NAMES)}, "roles": list(ROLES), "levels": ["Intern", "Fresher", "Junior", "Not stated"], "models": ai.MODELS, "cvs": [{"path": str(c.path), "name": bank.label(c.path), "projects": len(c.projects)} for c in bank.cvs()], "data": str(config.DATA)}
+    return {"settings": config.settings(), "github": config.settings()["github"]["user"] or github.stored().get("user", ""), "keys": {n: bool(secrets.get(n)) for n in sorted(secrets.NAMES)}, "roles": list(ROLES), "levels": ["Intern", "Fresher", "Junior", "Not stated"], "models": ai.MODELS, "cvs": [{"path": str(c.path), "name": bank.label(c.path), "projects": len(c.projects)} for c in bank.cvs()], "data": str(config.DATA)}
 
 
 class Change(BaseModel):

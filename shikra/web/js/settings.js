@@ -1,5 +1,6 @@
 // What to look for, how to apply, and what Shikra may use.
-import { ago, call, cap, desk, drop, html, look, plural, post, put, useAct, useEffect, useLoad, useState, wear } from "./core.js";
+import { ago, call, cap, desk, drop, html, look, plural, post, put, running, useAct, useEffect, useLoad, useState, wear } from "./core.js";
+import { GitHub } from "./projects.js";
 import { Button, Failed, Icon, Note, Switch, Tag } from "./ui.js";
 
 const KEYS = { adzuna_id: ["Adzuna app ID", "https://developer.adzuna.com"], adzuna_key: ["Adzuna app key", "https://developer.adzuna.com"], rapidapi: ["JSearch key from RapidAPI", "https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch"] };
@@ -44,7 +45,7 @@ export function Settings({ beat, now }) {
 
     <section class="stack"><h2>Light or dark</h2><div class="card"><div class="picks" role="radiogroup" aria-label="Light or dark">${[["auto", "Same as this computer", "screen"], ["light", "Light", "sun"], ["dark", "Dark", "moon"]].map(([key, name, icon]) => html`<label class="pick"><input type="radio" name="look" checked=${look() === key} onChange=${() => wear(key)} /><${Icon} name=${icon} />${name}</label>`)}</div></div></section>
     <${Phone} />
-    <section class="stack"><h2>GitHub</h2><div class="card stack"><${Switch} on=${s.github.include_private} set=${(v) => save("github", { include_private: v }, "Saved. Read your projects again to apply it.")} title="Use private projects too">Their code is read on this computer only. Their names may then stand on a CV.</${Switch}></div></section>
+    <section class="stack"><h2>GitHub</h2><div class="card stack"><${GitHub} user=${data.github} busy=${running("github")} done=${reload} /><${Switch} on=${s.github.include_private} set=${(v) => save("github", { include_private: v }, "Saved. Read your projects again to apply it.")} title="Use private projects too">Their code is read on this computer only. Their names may then stand on a CV.</${Switch}></div></section>
     <p class="soft small">Shikra ${document.querySelector('meta[name="shikra-version"]').content}. Everything is kept in ${data.data}, and keys in Windows Credential Manager.</p>
   </div>`;
 }

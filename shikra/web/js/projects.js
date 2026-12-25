@@ -14,6 +14,7 @@ export function Projects({ beat, now }) {
   if (!data.items.length) return html`<div class="page narrow"><h1>Projects</h1><${Connect} busy=${reading || busy === "sync"} sync=${sync} /></div>`;
   return html`<div class="page narrow"><header class="row between wrap"><div class="stack tight"><h1>Projects</h1><p class="soft">${plural(data.items.length, "project")} of ${data.user} on GitHub, read ${ago(data.synced_at)}. For each job, Shikra picks the ones whose code proves what it asks for.</p></div>
       <${Button} icon="again" busy=${reading || busy === "sync"} onClick=${() => sync(false)}>${reading ? `Reading ${now?.tasks.github?.done || 0} of ${now?.tasks.github?.of || "…"}` : "Read again"}</${Button}></header>
+    <div class="card"><${GitHub} user=${data.user} busy=${reading} done=${reload} /></div>
     ${drafts.length > 0 && html`<section class="stack"><div><h2>Descriptions to check</h2><p class="soft small">Written from each README. Once you approve one, that project can stand on a CV.</p></div><div class="card list">${drafts.map((p) => html`<${One} p=${p} reload=${reload} open key=${p.name} />`)}</div></section>`}
     <section class="stack"><div class="row between wrap"><h2>All projects</h2><div class="search" style="width:240px"><${Icon} name="search" /><input class="in" type="search" placeholder="Name or skill" aria-label="Find a project" value=${q} onInput=${(e) => setQ(e.target.value)} /></div></div>
       <div class="card list">${rest.filter(fits).map((p) => html`<${One} p=${p} reload=${reload} key=${p.name} />`)}</div></section>
@@ -24,12 +25,19 @@ export function Projects({ beat, now }) {
 
 function Connect({ busy, sync }) {
   const { data: link } = useLoad("/github");
-  const [user, set] = useState("");
-  const [saving, act] = useAct();
   if (!link) return html`<p class="soft">Looking for your GitHub sign-in.</p>`;
-  return html`<div class="card stack">${link.way === "gh" ? html`<h2>Signed in as ${link.user}</h2><p class="soft">Shikra uses the sign-in of the GitHub CLI on this computer. It only reads: names, READMEs and enough of the code to see what each project uses.</p><div><${Button} kind="main-act" busy=${busy} onClick=${() => sync(false)}>Read my projects</${Button}></div>`
-    : html`<h2>Connect your GitHub</h2><p class="soft">With the <a href="https://cli.github.com" target="_blank" rel="noreferrer">GitHub CLI</a> signed in (<code>gh auth login</code>), Shikra can read all you allow. Without it, your user name is enough for public projects.</p><label class="field"><span>GitHub user name</span><input class="in" value=${user || link.user || ""} onInput=${(e) => set(e.target.value)} /></label>
-      <div><${Button} kind="main-act" busy=${busy || saving} disabled=${!(user || link.user)} onClick=${() => act("user", () => put("/settings", { change: { github: { user: user || link.user } } })).then((r) => r && sync(false))}>Read my projects</${Button}></div>`}</div>`;
+  return html`<div class="card stack"><div class="stack tight"><h2>Connect your GitHub</h2><p class="soft">Shikra only reads: names, READMEs and enough of the code to see what each project uses.${link.signed_in ? ` The GitHub CLI on this computer is signed in as ${link.signed_in}.` : ""}</p></div>
+    <${GitHub} user=${link.user} busy=${busy} />
+    ${link.user && html`<div><${Button} kind="main-act" busy=${busy} onClick=${() => sync(false)}>Read my projects</${Button}></div>`}</div>`;
+}
+
+/** Whose projects to use: an ID or a link. Saving it reads them at once. */
+export function GitHub({ user = "", busy, done }) {
+  const [said, set] = useState(null);
+  const [saving, act] = useAct();
+  const text = said ?? user, same = !text.trim() || text.trim().toLowerCase() === user.toLowerCase();
+  const save = (e) => { e.preventDefault(); if (!same) act("account", () => put("/github", { account: text }), (r) => `Reading ${plural(r.public, "public repository", "public repositories")} of ${r.user}`).then((r) => { if (r) { set(r.user); done?.(); } }); };
+  return html`<form onSubmit=${save}><label class="field"><span>GitHub ID or link</span><div class="row"><input class="in" value=${text} placeholder="github.com/your-id" autocomplete="off" spellcheck=${false} onInput=${(e) => set(e.target.value)} /><${Button} type="submit" busy=${busy || saving} disabled=${same}>Use it</${Button}></div><span class="soft small">Its public projects are read, and forms that ask for your GitHub get this link.</span></label></form>`;
 }
 
 const LEVEL = { 3: ["ok", "In the code"], 2: ["", "Declared in the project"], 1: ["", "Named in the README"] };

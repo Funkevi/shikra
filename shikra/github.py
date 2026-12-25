@@ -6,8 +6,8 @@ A skill is only as good as its proof. Three levels, after career-ops (MIT):
   1  mentioned somewhere in the README
 Forks are never evidence, and private repositories are read only if you switch that on.
 
-The connection is the GitHub CLI you are already signed in to, so no token is ever seen or stored here. Without it, a
-user name is enough to read public repositories. Nothing is run: files are only read as text.
+The connection is the GitHub CLI you are already signed in to, so no token is ever seen or stored here. Without it, or for
+another account, an ID or a link is enough to read public repositories. Nothing is run: files are only read as text.
 """
 from __future__ import annotations
 
@@ -47,13 +47,43 @@ def _gh(*args: str, timeout: int = 60) -> str:
 
 
 def connection() -> dict[str, Any]:
-    """Who the program can read as: the account of the GitHub CLI, or a user name for public work only."""
+    """Whose projects are read, and how: the account you entered, else the one the GitHub CLI is signed in to. Only that one's private work can be seen."""
+    user = config.settings()["github"]["user"]
     try:
         login = _gh("api", "user", "--jq", ".login", timeout=20).strip()
-        return {"way": "gh", "user": login, "private": True}
     except (NotConnected, subprocess.TimeoutExpired) as error:
-        user = config.settings()["github"]["user"]
-        return {"way": "public" if user else "none", "user": user, "private": False, "why": str(error)}
+        return {"way": "public" if user else "none", "user": user, "private": False, "signed_in": "", "why": str(error)}
+    if user and user.lower() != login.lower():
+        return {"way": "public", "user": user, "private": False, "signed_in": login}
+    return {"way": "gh", "user": login, "private": True, "signed_in": login}
+
+
+def name_in(text: str) -> str:
+    """The account in what someone typed: Funkevi, @Funkevi, github.com/Funkevi, or the address of one of its projects."""
+    said = text.strip().strip("<>\"'").strip()
+    link = re.match(r"(?:https?://)?(?:www\.)?github\.com/([^/?#\s]*)", said, re.I)
+    name = link[1] if link else said.removeprefix("@")
+    if not re.fullmatch(r"[A-Za-z0-9](?:-?[A-Za-z0-9])*", name) or len(name) > 39:
+        raise ValueError("That is not a GitHub ID or link. It looks like Funkevi or github.com/Funkevi.")
+    return name
+
+
+def look_up(name: str) -> dict[str, Any]:
+    """Asks GitHub whether the account is there, and how it writes its name."""
+    try:
+        said = json.loads(_gh("api", f"users/{quote(name)}", timeout=20))
+    except (NotConnected, subprocess.TimeoutExpired):  # not signed in, or not known: the open door says which
+        with httpx.Client(timeout=20, headers={"User-Agent": "shikra"}) as http:
+            try:
+                answer = http.get(f"https://api.github.com/users/{quote(name)}")
+            except httpx.HTTPError:
+                raise NotConnected("GitHub cannot be reached. Check the internet connection and try again.") from None
+        if answer.status_code == 404:
+            raise NotConnected(f"GitHub has no account called {name}. Check the spelling.") from None
+        if answer.status_code != 200:
+            raise NotConnected("GitHub does not answer right now, or too many questions were asked in the last hour. Try again later.") from None
+        said = answer.json()
+    return {"user": said["login"], "public": said.get("public_repos") or 0}
 
 
 class Reader:
@@ -62,7 +92,7 @@ class Reader:
         self.http = httpx.Client(timeout=30, follow_redirects=True, headers={"User-Agent": "shikra"})
 
     def api(self, path: str) -> Any:
-        if self.link["way"] == "gh":
+        if self.link.get("signed_in"):  # public work of another account is read this way too, for the higher limit
             return json.loads(_gh("api", path))
         answer = self.http.get(f"https://api.github.com/{path}", headers={"Accept": "application/vnd.github+json"})
         if answer.status_code in (403, 429):
@@ -438,7 +468,7 @@ def sync(progress: Callable[[int, int], None] = lambda done, of: None, again: bo
     with _lock:
         link = connection()
         if link["way"] == "none":
-            raise NotConnected("Sign in with the GitHub CLI (gh auth login), or enter your GitHub user name to use your public projects.")
+            raise NotConnected("Sign in with the GitHub CLI (gh auth login), or enter your GitHub ID or link to use your public projects.")
         reader = Reader(link)
         listed: list[dict] = []
         for page in range(1, 6):

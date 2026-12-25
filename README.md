@@ -154,7 +154,7 @@ The first start sets up a Python environment in the folder and takes a few minut
 ### First steps
 
 1. **Your CV.** Choose the folder with your LaTeX CV. Shikra reads the widespread one-page template with `\resumeSubheading`, `\resumeProjectHeading` and `\resumeItem`.
-2. **Your GitHub.** With the [GitHub CLI](https://cli.github.com) signed in, one click is enough. Without it, a user name reads your public projects.
+2. **Your GitHub.** With the [GitHub CLI](https://cli.github.com) signed in, one click is enough. Or enter any GitHub ID or link under **Projects**, and its public projects are read.
 3. **Facts that forms ask for**: notice period, expected pay, where you may work. Anything you leave empty is asked when a form wants it.
 4. **Search**, open a job, press **Prepare application**, then **Practice run**. It fills the real form and lets nothing leave the page.
 
